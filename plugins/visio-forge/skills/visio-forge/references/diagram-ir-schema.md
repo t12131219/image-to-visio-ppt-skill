@@ -13,8 +13,8 @@
 ## Common Element Fields
 
 - `id`: unique string ID
-- `kind`: `"container"` | `"shape"` | `"connector"` | `"table_grid"` | `"freeform_path"` | `"aux_vector"`
-- `qa_role`: `"background"` | `"container"` | `"node"` | `"connector"` | `"curve"` | `"hatch"` | `"text"` | `"decoration"`
+- `kind`: `"container"` | `"shape"` | `"connector"` | `"table_grid"` | `"freeform_path"` | `"aux_vector"` | `"group"`
+- `qa_role`: `"background"` | `"container"` | `"node"` | `"connector"` | `"curve"` | `"hatch"` | `"text"` | `"decoration"` | `"component"` | `"artwork_group"`
 - `origin`: `"semantic_native"` | `"roi_freeform"` | `"traced_vector"` | `"office_aux_vector"`
 - `layer`: layer ID
 - `z_index`: integer paint order (smaller draws first / behind)
@@ -28,3 +28,4 @@
 - **`table_grid`**: Visio `Group` of independent cell shapes (`cells: [{"id", "bbox", "style", "text_ref"}]`).
 - **`freeform_path`**: single Visio `<Shape>` with multiple `<Section N="Geometry">` subpaths (`[{"closed": bool, "points": [{"a","l","r"}]}]`), normalized by `normalize_ir.py` (outer/island CCW, hole CW, `NoFill=0` on all closed contours).
 - **`aux_vector`**: Word/PPT vector import (`aux_kind: "omml_equation" | "ppt_effect"`, `linear_math`/`latex`/`ppt_spec`, `bbox`). Tagged `User.QA_Origin="office_aux_vector"` to pass the L2 whitelist.
+- **`group`** (v2): reusable nested container (`name`, optional auto-computed `bbox: [x, y, w, h]`, `children: [...]` holding `shape`, `freeform_path`, `connector`, or nested `group` elements). Compiles to Visio `<Shape Type="Group">` (relative `PinX`/`PinY`) and PowerPoint `<p:grpSp>` (`off == chOff`, `ext == chExt`). Standalone `text_elements` may optionally declare `"group_id"` to travel with their owning group.

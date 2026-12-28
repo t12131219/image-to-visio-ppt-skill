@@ -51,6 +51,36 @@ Emit at most one concise sentence per stage (no raw logs, paths, or internal sta
 4. `第 4 步，正在预览核对并修正细节。`
 5. `第 5 步，正在保存最终 {Visio / PPT / Visio 与 PPT} 文件。`
 
+## PDF Vector & Transparent Sprite Input (v2)
+
+When the user supplies a `.pdf` (pure vector or hybrid vector + transparent layered artwork):
+
+1. Run [scripts/pdf_ingest.py](./scripts/pdf_ingest.py) (`--pdf`, `--out-dir`, `--dpi 250`) to extract:
+   - `page_render.png` (crisp high-DPI reference render),
+   - `drawings` (exact PDF vector paths, fills, strokes, dashes), `shadings` (linear gradients),
+   - `texts` (100% exact selectable fonts, sizes, colors, and auto-tagged `sub`/`sup` runs — zero OCR errors!),
+   - `sprites/sprite_XX.png` (lossless RGBA PNGs merged from PDF RGB + SMask with exact page placement bboxes).
+2. Use `render_pdf_crop(...)` at `350–600 DPI` when inspecting dense labels or intricate geometry.
+
+## Hierarchical Adaptive Partition → Agent Tree → Reusable Grouped Composition (v2)
+
+For asymmetric or multi-panel figures (instead of blind uniform grids):
+
+1. Run [scripts/partition_diagram.py](./scripts/partition_diagram.py) with `--propose-tree` (plus optional `--pdf-manifest`) to generate a recursive asymmetric BSP proposal (`layout_tree_proposal.json`) and annotated `tree_proposal_overview.png` (tolerating sparse bridge arrows and thin interior divider lines).
+2. The Agent inspects `tree_proposal_overview.png`, refines it into a semantic `layout_tree.json` (`{id, label, bbox, strategy, children}`), and exports zoomed ruler tiles via `--layout-tree` (passing `--pdf` for crisp vector crop rendering).
+3. Build **3-tier reusable grouped modules** using [scripts/compose_primitives.py](./scripts/compose_primitives.py):
+   - **Tier 1 (Native)**: panels, gradients, banners, pills, block arrows, dividers, dashed connectors, and proofread/PDF-native text.
+   - **Tier 2 (Boolean + Parametric Native Groups)**: assemble structured scientific components (`beaker`, `syringe`, `hydrogel_cube`, `phospholipid_bilayer`, `anp_cluster`, `polymer_network`, `digital_scale`, `colonic_crypt`) via `boolean_op` (`union/subtract/intersect/combine/fragment`) wrapped in named `kind: "group"` elements.
+   - **Tier 3 (Watertight Cutout Sprite Vector Groups)**: convert ultra-detailed organic transparent RGBA sprites via `vectorize_rgba_sprite_to_group` (defaults to `hierarchical="cutout"` with `no_truncate=True`, upstream iterative path-budget tuning, alpha-silhouette overlap guard, `cv2.inpaint(INPAINT_TELEA)` glyph-stroke erasure, and Canny-gated `auto_detail=True` high-frequency scaling — zero corner slabs, zero puncture holes, zero white erase boxes, wrapped as one single-click draggable `group`).
+   - Compilers emit native Visio `<Shape Type="Group">` and PowerPoint `<p:grpSp>` (zero raster bitmaps!), allowing users to select, copy, drag, ungroup, and reuse any module.
+
+## Dual-Stage Micro-Zoom Inspection Loop ("放大" QA)
+
+Full-page previews shrink 20–50 px defects (puncture holes, corner leaks, double rims, unrotated proteins, jagged micro-features) below human visibility. For every complex figure:
+
+1. **Pre-Build Micro-Zoom**: call `export_micro_zoom_crops(...)` from `partition_diagram.py` (`crop_dpi=480` when a source `.pdf` is available, or LANCZOS upscale for raster) on intricate components to confirm exact geometry, tangency, stroke weights, and tilt angles *before* authoring IR groups.
+2. **Post-Build Microscope QA Cards**: after compiling and rendering, call `render_micro_qa_cards(...)` to generate 3×–4× zoomed 3-panel cards (`Source | Rendered | 3x Amplified Diff`, sorted worst-SSIM-first) for the weakest modules (`top_k=6` or explicit `only_ids`). Visually inspect every card at `high` resolution and patch only real defects.
+
 ## Overlapping Partition → Zoomed Inspection → Stitch → Zoomed QA
 
 For dense or multi-panel figures (automatically triggered when `text_count >= 25`, `edge_density >= 0.055`, extreme aspect ratio, or tiny text `< 16px`):
@@ -90,6 +120,6 @@ Deliver silently (headless `Visio.InvisibleApp` / `WithWindow=0` PowerPoint, zer
 ## Key Scripts & References
 
 - References: [references/diagram-ir-schema.md](./references/diagram-ir-schema.md), [references/text-manifest-v2.md](./references/text-manifest-v2.md), [references/pptx-mapping-rules.md](./references/pptx-mapping-rules.md).
-- Shared: [scripts/probe_image.py](./scripts/probe_image.py), [scripts/extract_anchors.py](./scripts/extract_anchors.py), [scripts/partition_diagram.py](./scripts/partition_diagram.py), [scripts/stitch_tiles_ir.py](./scripts/stitch_tiles_ir.py), [scripts/calibrate_text_scale.py](./scripts/calibrate_text_scale.py), [scripts/measure_primitives.py](./scripts/measure_primitives.py), [scripts/remove_text_local.py](./scripts/remove_text_local.py), [scripts/vectorize.py](./scripts/vectorize.py), [scripts/apply_ir_patch.py](./scripts/apply_ir_patch.py), [scripts/merge_master_svg.py](./scripts/merge_master_svg.py), [scripts/com_utils.py](./scripts/com_utils.py), [scripts/normalize_ir.py](./scripts/normalize_ir.py), [scripts/office_aux_bridge.py](./scripts/office_aux_bridge.py).
+- Shared: [scripts/pdf_ingest.py](./scripts/pdf_ingest.py), [scripts/compose_primitives.py](./scripts/compose_primitives.py), [scripts/probe_image.py](./scripts/probe_image.py), [scripts/extract_anchors.py](./scripts/extract_anchors.py), [scripts/partition_diagram.py](./scripts/partition_diagram.py), [scripts/stitch_tiles_ir.py](./scripts/stitch_tiles_ir.py), [scripts/calibrate_text_scale.py](./scripts/calibrate_text_scale.py), [scripts/measure_primitives.py](./scripts/measure_primitives.py), [scripts/remove_text_local.py](./scripts/remove_text_local.py), [scripts/vectorize.py](./scripts/vectorize.py), [scripts/apply_ir_patch.py](./scripts/apply_ir_patch.py), [scripts/merge_master_svg.py](./scripts/merge_master_svg.py), [scripts/com_utils.py](./scripts/com_utils.py), [scripts/normalize_ir.py](./scripts/normalize_ir.py), [scripts/office_aux_bridge.py](./scripts/office_aux_bridge.py).
 - Visio: [scripts/export_visio_seed.py](./scripts/export_visio_seed.py), [scripts/ir_to_vsdx.py](./scripts/ir_to_vsdx.py), [scripts/render_vsdx_preview.py](./scripts/render_vsdx_preview.py), [scripts/verify_vsdx.py](./scripts/verify_vsdx.py).
 - PowerPoint: [scripts/export_pptx_seed.py](./scripts/export_pptx_seed.py), [scripts/ir_to_pptx.py](./scripts/ir_to_pptx.py), [scripts/render_pptx_preview.py](./scripts/render_pptx_preview.py), [scripts/verify_pptx.py](./scripts/verify_pptx.py).

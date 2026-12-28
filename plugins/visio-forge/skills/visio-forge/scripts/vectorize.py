@@ -46,6 +46,12 @@ class VectorizeOptions:
     simplify_tolerance_px: float = 1.5
     filter_speckle: int = 8
     max_paths: int = 2000
+    hierarchical: str = "stacked"
+    color_precision: int = 8
+    layer_difference: int = 16
+    corner_threshold: int = 60
+    length_threshold: float = 4.0
+    no_truncate: bool = False
 
 
 @dataclass
@@ -176,13 +182,13 @@ def _vectorize_vtracer(image_path: Path, output_svg: Path, opts: VectorizeOption
         raw_svg = td_path / "vt_raw.svg"
         cfg = vtracer.Config(
             clustering="color-cluster",
-            hierarchical="stacked",
+            hierarchical=str(opts.hierarchical or "stacked"),
             mode="spline",
-            filter_speckle=opts.filter_speckle,
-            color_precision=8,
-            layer_difference=16,
-            corner_threshold=60,
-            length_threshold=4.0,
+            filter_speckle=int(opts.filter_speckle),
+            color_precision=int(opts.color_precision),
+            layer_difference=int(opts.layer_difference),
+            corner_threshold=int(opts.corner_threshold),
+            length_threshold=float(opts.length_threshold),
             max_iterations=10,
             splice_threshold=45,
             path_precision=3,
@@ -211,7 +217,7 @@ def _vectorize_vtracer(image_path: Path, output_svg: Path, opts: VectorizeOption
             d = node.get("d", "").strip()
             if not d:
                 continue
-            if path_count >= opts.max_paths:
+            if not opts.no_truncate and path_count >= opts.max_paths:
                 warnings.append(f"Reached max_paths={opts.max_paths}; truncated vtracer paths")
                 break
             attrs = {"id": f"vt_{path_count:04d}", "d": d}

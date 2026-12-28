@@ -386,7 +386,7 @@ def _sample_cubic(
     return out
 
 
-def _cust_geom_el(path_el: etree._Element) -> etree._Element:
+def _cust_geom_el(*path_els: etree._Element) -> etree._Element:
     cg = _a("custGeom")
     cg.append(_a("avLst"))
     cg.append(_a("gdLst"))
@@ -394,7 +394,8 @@ def _cust_geom_el(path_el: etree._Element) -> etree._Element:
     cg.append(_a("cxnLst"))
     cg.append(_a("rect", {"l": "l", "t": "t", "r": "r", "b": "b"}))
     pl = _a("pathLst")
-    pl.append(path_el)
+    for p in path_els:
+        pl.append(p)
     cg.append(pl)
     return cg
 
@@ -899,12 +900,186 @@ def compile_ir_to_pptx(
 
     elements_sorted = sorted(norm.get("elements", []), key=lambda e: int(e.get("z_index", 100)))
 
+    # Pre-index standalone texts attached to a group_id so they move with their parent <p:grpSp>
+    grouped_standalone_texts: dict[str, list[dict]] = {}
+    root_standalone_texts: list[dict] = []
+    for _ti in standalone_texts:
+        _gid = _ti.get("group_id")
+        if _gid:
+            grouped_standalone_texts.setdefault(str(_gid), []).append(_ti)
+        else:
+            root_standalone_texts.append(_ti)
+
+    def _emit_pptx_standalone_text_into(t_item: dict, parent_el: etree._Element) -> None:
+        tid = str(t_item["id"])
+        bx, by, bw, bh = [float(v) for v in t_item["source_bbox"]]
+        rot = deg_to_rot(float(t_item.get("rotation_deg", 0.0)))
+        box_style = t_item.get("box_style") or {}
+        t_style: dict = {
+            "fill": box_style.get("fill"),
+            "fill_opacity": float(box_style.get("opacity", 1.0)),
+            "stroke": box_style.get("stroke"),
+            "stroke_width": float(box_style.get("stroke_width", 0.0)),
+        }
+        sid = alloc_id()
+        tmeta = {"qa_source_id": tid, "qa_role": "text", "qa_origin": "semantic_native", "qa_z_index": int(t_item.get("z_index", 400))}
+        geom = _a("prstGeom", {"prst": "rect"})
+        geom.append(_a("avLst"))
+        parent_el.append(
+            _make_sp(
+                sid, tid, tmeta,
+                px_to_x(bx), px_to_y(by), px_len(bw), px_len(bh),
+                geom, t_style, scale, rot=rot,
+                force_no_fill=(t_style["fill"] is None),
+                tx_body=_build_tx_body(t_item, scale, is_interior=False),
+            )
+        )
+
+    def _emit_pptx_group(grp_el: dict) -> etree._Element:
+        geid = str(grp_el["id"])
+        gname = str(grp_el.get("name") or geid)
+        grole = str(grp_el.get("qa_role", "component"))
+        gorigin = str(grp_el.get("origin", "semantic_native"))
+        gz = int(grp_el.get("z_index", 100))
+        gmeta = {"qa_source_id": geid, "qa_role": grole, "qa_origin": gorigin, "qa_z_index": gz}
+        bx, by, bw, bh = [float(v) for v in grp_el["bbox"]]
+        gx, gy, gcx, gcy = px_to_x(bx), px_to_y(by), px_len(bw), px_len(bh)
+        gid = alloc_id()
+        shape_id_map[geid] = gid
+        shape_geom_map[geid] = (gx, gy, gcx, gcy, "rect")
+
+        grp = _p("grpSp")
+        nvg = _p("nvGrpSpPr")
+        nvg.append(_cnvpr_el(gid, gname, gmeta))
+        nvg.append(_p("cNvGrpSpPr"))
+        nvg.append(_p("nvPr"))
+        grp.append(nvg)
+        gsp_pr = _p("grpSpPr")
+        gxf = _a("xfrm")
+        # off == chOff and ext == chExt keeps all nested slide-global EMUs exact
+        gxf.append(_a("off", {"x": str(gx), "y": str(gy)}))
+        gxf.append(_a("ext", {"cx": str(gcx), "cy": str(gcy)}))
+        gxf.append(_a("chOff", {"x": str(gx), "y": str(gy)}))
+        gxf.append(_a("chExt", {"cx": str(gcx), "cy": str(gcy)}))
+        gsp_pr.append(gxf)
+        grp.append(gsp_pr)
+
+        for ch in sorted(grp_el.get("children") or [], key=lambda c: int(c.get("z_index", 0))):
+            ck = ch["kind"]
+            ceid = str(ch["id"])
+            crole = str(ch.get("qa_role", "node"))
+            corigin = str(ch.get("origin", "semantic_native"))
+            cz = int(ch.get("z_index", gz))
+            crot = deg_to_rot(float(ch.get("rotation_deg", 0.0)))
+            cstyle = ch.get("style") or {}
+            cmeta = {"qa_source_id": ceid, "qa_role": crole, "qa_origin": corigin, "qa_z_index": cz}
+            if ck == "group":
+                grp.append(_emit_pptx_group(ch))
+            elif ck in ("shape", "container"):
+                cbx, cby, cbw, cbh = [float(v) for v in ch["bbox"]]
+                csid = alloc_id()
+                cstype = str(ch.get("shape_type", "rect")).lower()
+                shape_id_map[ceid] = csid
+                shape_geom_map[ceid] = (px_to_x(cbx), px_to_y(cby), px_len(cbw), px_len(cbh), cstype)
+                if cstype == "round_rect":
+                    rad_px = float(ch.get("corner_radius_px", min(cbw, cbh) * 0.12))
+                    adj = max(0, min(50000, int(round((rad_px / max(min(cbw, cbh), 1e-4)) * 100000.0))))
+                    cgeom = _a("prstGeom", {"prst": "roundRect"})
+                    cav = _a("avLst")
+                    cav.append(_a("gd", {"name": "adj", "fmla": f"val {adj}"}))
+                    cgeom.append(cav)
+                elif cstype == "ellipse":
+                    cgeom = _a("prstGeom", {"prst": "ellipse"})
+                    cgeom.append(_a("avLst"))
+                else:
+                    cgeom = _a("prstGeom", {"prst": "rect"})
+                    cgeom.append(_a("avLst"))
+                t_ref = ch.get("text_ref")
+                ctx = _build_tx_body(texts_by_id[str(t_ref)], scale, is_interior=True) if (t_ref and str(t_ref) in texts_by_id) else None
+                grp.append(_make_sp(csid, ceid, cmeta, px_to_x(cbx), px_to_y(cby), px_len(cbw), px_len(cbh), cgeom, cstyle, scale, rot=crot, tx_body=ctx))
+            elif ck == "freeform_path":
+                subpaths = ch.get("subpaths") or []
+                all_xy = [
+                    (px_to_x(p[hk][0]), px_to_y(p[hk][1]))
+                    for sp_d in subpaths for p in sp_d.get("points") or [] for hk in ("a", "l", "r") if hk in p
+                ]
+                if len(all_xy) < 2:
+                    continue
+                mnx, mxx = min(pt[0] for pt in all_xy), max(pt[0] for pt in all_xy)
+                mny, mxy = min(pt[1] for pt in all_xy), max(pt[1] for pt in all_xy)
+                cx_e, cy_e = max(1, mxx - mnx), max(1, mxy - mny)
+                has_closed = any(bool(sp_d.get("closed")) for sp_d in subpaths)
+                is_open_only = bool(ch.get("no_fill", False)) or (not has_closed)
+                p_list = []
+                for sp_d in subpaths:
+                    pts = sp_d.get("points") or []
+                    if len(pts) < 2:
+                        continue
+                    is_cl = bool(sp_d.get("closed"))
+                    p_el = _a("path", {"w": str(cx_e), "h": str(cy_e), "fill": "norm" if (is_cl and not is_open_only) else "none"})
+                    mv = _a("moveTo")
+                    mv.append(_a("pt", {"x": str(px_to_x(pts[0]["a"][0]) - mnx), "y": str(px_to_y(pts[0]["a"][1]) - mny)}))
+                    p_el.append(mv)
+                    def _emit_seg_p(prev_p, curr_p, _pel=p_el, _mnx=mnx, _mny=mny):
+                        p0 = (px_to_x(prev_p["a"][0]) - _mnx, px_to_y(prev_p["a"][1]) - _mny)
+                        r0 = (px_to_x(prev_p.get("r", prev_p["a"])[0]) - _mnx, px_to_y(prev_p.get("r", prev_p["a"])[1]) - _mny)
+                        l1 = (px_to_x(curr_p.get("l", curr_p["a"])[0]) - _mnx, px_to_y(curr_p.get("l", curr_p["a"])[1]) - _mny)
+                        p3 = (px_to_x(curr_p["a"][0]) - _mnx, px_to_y(curr_p["a"][1]) - _mny)
+                        if math.hypot(r0[0] - p0[0], r0[1] - p0[1]) < 2 and math.hypot(l1[0] - p3[0], l1[1] - p3[1]) < 2:
+                            ln = _a("lnTo")
+                            ln.append(_a("pt", {"x": str(p3[0]), "y": str(p3[1])}))
+                            _pel.append(ln)
+                        else:
+                            cb = _a("cubicBezTo")
+                            cb.append(_a("pt", {"x": str(r0[0]), "y": str(r0[1])}))
+                            cb.append(_a("pt", {"x": str(l1[0]), "y": str(l1[1])}))
+                            cb.append(_a("pt", {"x": str(p3[0]), "y": str(p3[1])}))
+                            _pel.append(cb)
+                    for si in range(1, len(pts)):
+                        _emit_seg_p(pts[si - 1], pts[si])
+                    if is_cl:
+                        _emit_seg_p(pts[-1], pts[0])
+                        p_el.append(_a("close"))
+                    p_list.append(p_el)
+                if not p_list:
+                    continue
+                csid = alloc_id()
+                cgeom = _cust_geom_el(*p_list)
+                grp.append(_make_sp(csid, ceid, cmeta, mnx, mny, cx_e, cy_e, cgeom, cstyle, scale, rot=crot, force_no_fill=is_open_only))
+            elif ck == "connector":
+                wps = [(float(p[0]), float(p[1])) for p in (ch.get("waypoints") or [])]
+                if len(wps) < 2:
+                    continue
+                pts_emu = [(px_to_x(p[0]), px_to_y(p[1])) for p in wps]
+                mnx = min(p[0] for p in pts_emu)
+                mny = min(p[1] for p in pts_emu)
+                cx_e = max(1, max(p[0] for p in pts_emu) - mnx)
+                cy_e = max(1, max(p[1] for p in pts_emu) - mny)
+                p_el = _a("path", {"w": str(cx_e), "h": str(cy_e), "fill": "none"})
+                mv = _a("moveTo")
+                mv.append(_a("pt", {"x": str(pts_emu[0][0] - mnx), "y": str(pts_emu[0][1] - mny)}))
+                p_el.append(mv)
+                for p in pts_emu[1:]:
+                    ln = _a("lnTo")
+                    ln.append(_a("pt", {"x": str(p[0] - mnx), "y": str(p[1] - mny)}))
+                    p_el.append(ln)
+                cid = alloc_id()
+                grp.append(_make_sp(cid, ceid, cmeta, mnx, mny, cx_e, cy_e, _cust_geom_el(p_el), cstyle, scale, force_no_fill=True))
+
+        for ti in sorted(grouped_standalone_texts.get(geid, []), key=lambda x: int(x.get("z_index", 400))):
+            _emit_pptx_standalone_text_into(ti, grp)
+
+        return grp
+
     with tempfile.TemporaryDirectory(prefix="pptx_aux_") as aux_td:
         aux_dir = Path(aux_td)
 
-        # Pass 1: non-connector shapes
+        # Pass 1: non-connector shapes (and nested groups)
         for el in elements_sorted:
             kind = el["kind"]
+            if kind == "group":
+                sp_tree.append(_emit_pptx_group(el))
+                continue
             if kind == "connector":
                 connectors_to_emit.append(el)
                 continue
@@ -1361,7 +1536,7 @@ def compile_ir_to_pptx(
                 )
 
         # Pass 3: standalone & edge_label rich text boxes
-        for t_item in sorted(standalone_texts, key=lambda x: int(x.get("z_index", 400))):
+        for t_item in sorted(root_standalone_texts, key=lambda x: int(x.get("z_index", 400))):
             tid = str(t_item["id"])
             bx, by, bw, bh = [float(v) for v in t_item["source_bbox"]]
             rot = deg_to_rot(float(t_item.get("rotation_deg", 0.0)))

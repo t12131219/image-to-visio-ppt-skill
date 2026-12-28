@@ -361,10 +361,12 @@ def audit_pptx_static(
                 missing_items = [item for item in expected_texts if item not in haystack][:5]
                 errors.append(f"Text recall {text_recall:.2%} < 98% (missing sample: {missing_items})")
 
+    group_count = sum(1 for el in all_nodes if etree.QName(el.tag).localname == "grpSp")
     return {
         "status": "PASS" if not errors else "FAIL",
         "file": str(pptx_path.resolve()),
         "shape_count": len(seen_ids),
+        "group_count": group_count,
         "aux_vector_count": aux_count,
         "slide_size_emu": [slide_w, slide_h],
         "content_viewport_emu": [content_x, content_y, content_w, content_h],

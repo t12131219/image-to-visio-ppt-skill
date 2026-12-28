@@ -314,14 +314,16 @@ def audit_vsdx_static(
                 out_of_bounds_area += max(0.0, area - inside)
 
                 # Static whiteboard guard: opaque white >80% page area NOT in first 25% of top shapes
-                fill_pat = _cell_val(shape, "FillPattern")
-                fill_fg = (_cell_val(shape, "FillForegnd") or "").upper()
-                fill_tr = float(_cell_val(shape, "FillForegndTrans") or 0.0)
-                is_opaque_white = (fill_pat in ("1", None)) and (fill_fg in ("#FFFFFF", "1")) and fill_tr < 0.05
-                if is_opaque_white and (area / page_area) > 0.80 and idx > max(1, int(total_top * 0.25)):
-                    errors.append(
-                        f"STATIC_WHITEBOARD_RISK: Shape {shape.get('ID')} opaque white ({area/page_area:.1%}) at z-pos {idx}/{total_top}"
-                    )
+                # Skip Group containers (they hold nested shapes without an opaque whiteboard fill)
+                if shape.get("Type") != "Group":
+                    fill_pat = _cell_val(shape, "FillPattern")
+                    fill_fg = (_cell_val(shape, "FillForegnd") or "").upper()
+                    fill_tr = float(_cell_val(shape, "FillForegndTrans") or 0.0)
+                    is_opaque_white = (fill_pat in ("1", None)) and (fill_fg in ("#FFFFFF", "1")) and fill_tr < 0.05
+                    if is_opaque_white and (area / page_area) > 0.80 and idx > max(1, int(total_top * 0.25)):
+                        errors.append(
+                            f"STATIC_WHITEBOARD_RISK: Shape {shape.get('ID')} opaque white ({area/page_area:.1%}) at z-pos {idx}/{total_top}"
+                        )
 
         oob_ratio = out_of_bounds_area / page_area
         if oob_ratio > 0.02 and all_shapes:
@@ -338,10 +340,12 @@ def audit_vsdx_static(
                 missing_items = [item for item in expected_texts if item not in haystack][:5]
                 errors.append(f"Text recall {text_recall:.2%} < 98% (missing sample: {missing_items})")
 
+    group_count = sum(1 for sh in all_shapes if sh.get("Type") == "Group")
     return {
         "status": "PASS" if not errors else "FAIL",
         "file": str(vsdx_path.resolve()),
         "shape_count": shape_count,
+        "group_count": group_count,
         "aux_vector_count": aux_count,
         "page_size_in": [round(page_w, 6), round(page_h, 6)],
         "oob_area_ratio": round(oob_ratio, 6),

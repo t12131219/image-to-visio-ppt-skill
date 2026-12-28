@@ -699,6 +699,229 @@ def compile_ir_to_vsdx(
                 if isinstance(end, dict) and end.get("shape_id"):
                     referenced_by_conn.add(str(end["shape_id"]))
 
+    # Pre-index standalone texts attached to a group_id so they move with their parent group
+    grouped_standalone_texts: dict[str, list[dict]] = {}
+    root_standalone_texts: list[dict] = []
+    for _ti in standalone_texts:
+        _gid = _ti.get("group_id")
+        if _gid:
+            grouped_standalone_texts.setdefault(str(_gid), []).append(_ti)
+        else:
+            root_standalone_texts.append(_ti)
+
+    def _emit_vsdx_standalone_text_into(t_item: dict, parent_shapes: etree._Element, off_x: float = 0.0, off_y: float = 0.0) -> None:
+        tid = str(t_item["id"])
+        runs = t_item.get("runs") or []
+        if not runs:
+            return
+        full_text = "".join(str(r.get("text", "")) for r in runs)
+        lines = full_text.splitlines() or [""]
+        max_fs_px = max(float(r.get("font_size_px", 12.0)) for r in runs)
+        primary_font = str(runs[0].get("font_family", "Arial"))
+        est_w_px = max(estimate_text_width_px(ln, primary_font, max_fs_px, safety_margin=1.10) for ln in lines)
+        est_h_px = max_fs_px * float(t_item.get("line_height", 1.25)) * len(lines)
+        rot_deg = float(t_item.get("rotation_deg", 0.0))
+        angle_rad = -math.radians(rot_deg)
+        src_bbox = t_item.get("source_bbox")
+        anchor = t_item.get("anchor") or {}
+        if src_bbox and len(src_bbox) == 4:
+            sbx, sby, sbw, sbh = (float(v) for v in src_bbox)
+            h_al = str(anchor.get("h_align", "left")).lower()
+            v_al = str(anchor.get("v_align", "middle")).lower()
+            box_w_px = min(max(sbw * 1.04, est_w_px), float(w_px))
+            box_h_px = min(max(sbh * 1.04, est_h_px), float(h_px))
+            if h_al in ("left", "start"):
+                cx_px = sbx + box_w_px * 0.5
+            elif h_al in ("right", "end"):
+                cx_px = (sbx + sbw) - box_w_px * 0.5
+            else:
+                cx_px = sbx + sbw * 0.5
+            if v_al == "top":
+                cy_px = sby + box_h_px * 0.5
+            elif v_al == "bottom":
+                cy_px = (sby + sbh) - box_h_px * 0.5
+            else:
+                cy_px = sby + sbh * 0.5
+            c_abs = abs(math.cos(angle_rad))
+            s_abs = abs(math.sin(angle_rad))
+            half_x = 0.5 * (c_abs * box_w_px + s_abs * box_h_px)
+            half_y = 0.5 * (s_abs * box_w_px + c_abs * box_h_px)
+            if half_x * 2.0 <= float(w_px):
+                cx_px = max(half_x, min(float(w_px) - half_x, cx_px))
+            if half_y * 2.0 <= float(h_px):
+                cy_px = max(half_y, min(float(h_px) - half_y, cy_px))
+        else:
+            ax = float(anchor.get("x", 0.0))
+            ay = float(anchor.get("y", 0.0))
+            box_w_px, box_h_px = est_w_px, est_h_px
+            h_al = str(anchor.get("h_align", "left")).lower()
+            v_al = str(anchor.get("v_align", "baseline")).lower()
+            cx_px = (ax + box_w_px * 0.5) if h_al in ("left", "start") else ((ax - box_w_px * 0.5) if h_al in ("right", "end") else ax)
+            cy_px = (ay + box_h_px * 0.5) if v_al == "top" else ((ay - box_h_px * 0.5) if v_al == "bottom" else ((ay - max_fs_px * 0.30) if v_al == "baseline" else ay))
+        w_in = max(box_w_px * scale, 0.08)
+        h_in = max(box_h_px * scale, 0.08)
+        px_in = cx_px * scale - off_x
+        py_in = (page_h - cy_px * scale) - off_y
+        sid = alloc_id()
+        text_layer_ix_local = layer_ix_map.get("layer-annotations", len(layers_list) - 1)
+        sh = _new_shape_base(sid, tid, px_in, py_in, w_in, h_in, angle_rad=angle_rad, layer_ix=text_layer_ix_local)
+        box_fill = (t_item.get("box_style") or {}).get("fill")
+        if box_fill:
+            _apply_style_cells(sh, {"fill": box_fill, "stroke": None}, scale)
+        else:
+            _apply_style_cells(sh, {"fill": None, "stroke": None}, scale, force_no_fill=True)
+        _add_rect_geom(sh, w_in, h_in, no_fill=box_fill is None, rounding_in=0.0)
+        _attach_rich_text(sh, t_item, scale, zero_margins=True, box_w_in=w_in, box_h_in=h_in)
+        _add_user_section(sh, {"QA_SourceId": (tid, True), "QA_Role": ("text", True), "QA_Origin": ("semantic_native", True), "QA_ZIndex": (str(int(t_item.get("z_index", 400))), False)})
+        parent_shapes.append(sh)
+
+    def _build_vsdx_group_shape(grp_el: dict, parent_left_in: float = 0.0, parent_bottom_in: float = 0.0) -> etree._Element:
+        geid = str(grp_el["id"])
+        gname = str(grp_el.get("name") or geid)
+        grole = str(grp_el.get("qa_role", "component"))
+        gorigin = str(grp_el.get("origin", "semantic_native"))
+        gz = int(grp_el.get("z_index", 100))
+        glayer = layer_ix_map.get(str(grp_el.get("layer", "")), 2)
+        g_rot_rad = -math.radians(float(grp_el.get("rotation_deg", 0.0)))
+        px, py, w, h = px_bbox_to_visio(grp_el["bbox"])
+        g_left = px - w * 0.5
+        g_bottom = py - h * 0.5
+        gid = alloc_id()
+        shape_id_map[geid] = gid
+        shape_geom_map[geid] = (px, py, w, h)
+        grp_sh = _new_shape_base(gid, gname, px - parent_left_in, py - parent_bottom_in, w, h, angle_rad=g_rot_rad, shape_type="Group", layer_ix=glayer)
+        sub_shapes = _el("Shapes")
+
+        for ch in sorted(grp_el.get("children") or [], key=lambda c: int(c.get("z_index", 0))):
+            ck = ch["kind"]
+            ceid = str(ch["id"])
+            crole = str(ch.get("qa_role", "node"))
+            corigin = str(ch.get("origin", "semantic_native"))
+            cz = int(ch.get("z_index", gz))
+            clayer = layer_ix_map.get(str(ch.get("layer", "")), glayer)
+            cstyle = ch.get("style") or {}
+            c_ang = -math.radians(float(ch.get("rotation_deg", 0.0)))
+
+            if ck == "group":
+                sub_shapes.append(_build_vsdx_group_shape(ch, parent_left_in=g_left, parent_bottom_in=g_bottom))
+            elif ck in ("shape", "container"):
+                cpx, cpy, cw, ch_h = px_bbox_to_visio(ch["bbox"])
+                csid = alloc_id()
+                shape_id_map[ceid] = csid
+                shape_geom_map[ceid] = (cpx, cpy, cw, ch_h)
+                csh = _new_shape_base(csid, ceid, cpx - g_left, cpy - g_bottom, cw, ch_h, angle_rad=c_ang, layer_ix=clayer)
+                _apply_style_cells(csh, cstyle, scale)
+                cstype = ch.get("shape_type", "rect")
+                nofill = cstyle.get("fill") is None and cstyle.get("fill_gradient") is None and cstyle.get("hatch") is None
+                if cstype == "round_rect":
+                    r_px = float(ch.get("corner_radius_px", ch.get("corner_radius", 8.0)))
+                    _add_rect_geom(csh, cw, ch_h, no_fill=nofill, rounding_in=min(r_px * scale, min(cw, ch_h) * 0.495))
+                elif cstype == "ellipse":
+                    _add_ellipse_geom(csh, cw, ch_h, no_fill=nofill)
+                else:
+                    _add_rect_geom(csh, cw, ch_h, no_fill=nofill)
+                t_ref = ch.get("text_ref")
+                if t_ref and str(t_ref) in texts_by_id:
+                    _attach_rich_text(csh, texts_by_id[str(t_ref)], scale, box_w_in=cw, box_h_in=ch_h)
+                _add_user_section(csh, {"QA_SourceId": (ceid, True), "QA_Role": (crole, True), "QA_Origin": (corigin, True), "QA_ZIndex": (str(cz), False)})
+                sub_shapes.append(csh)
+            elif ck == "freeform_path":
+                subpaths = ch.get("subpaths") or []
+                all_xy = [
+                    (float(p[hk][0]) * scale, page_h - float(p[hk][1]) * scale)
+                    for sp in subpaths for p in sp.get("points", []) for hk in ("a", "l", "r") if hk in p
+                ]
+                if len(all_xy) < 2:
+                    continue
+                mnx, mxx = min(pt[0] for pt in all_xy), max(pt[0] for pt in all_xy)
+                mny, mxy = min(pt[1] for pt in all_xy), max(pt[1] for pt in all_xy)
+                cw = max(mxx - mnx, 1e-4)
+                ch_h = max(mxy - mny, 1e-4)
+                cpx, cpy = mnx + cw * 0.5, mny + ch_h * 0.5
+                csid = alloc_id()
+                shape_id_map[ceid] = csid
+                shape_geom_map[ceid] = (cpx, cpy, cw, ch_h)
+                csh = _new_shape_base(csid, ceid, cpx - g_left, cpy - g_bottom, cw, ch_h, angle_rad=c_ang, layer_ix=clayer)
+                _apply_style_cells(csh, cstyle, scale, force_no_fill=bool(ch.get("no_fill", False)))
+                for sp_ix, sp in enumerate(subpaths):
+                    pts = sp.get("points") or []
+                    if len(pts) < 2:
+                        continue
+                    is_closed = bool(sp.get("closed"))
+                    sec = _geom_section(sp_ix, no_fill=not is_closed)
+                    def _toloc(xy, _mnx=mnx, _mny=mny):
+                        return float(xy[0]) * scale - _mnx, (page_h - float(xy[1]) * scale) - _mny
+                    pf = _toloc(pts[0]["a"])
+                    _row_xy(sec, "MoveTo", 1, pf[0], pf[1], cw, ch_h)
+                    rix = 2
+                    def _emit_s(prev_p, curr_p, _sec=sec, _cw=cw, _ch=ch_h):
+                        nonlocal rix
+                        p0 = _toloc(prev_p["a"])
+                        r0 = _toloc(prev_p.get("r", prev_p["a"]))
+                        l1 = _toloc(curr_p.get("l", curr_p["a"]))
+                        p3 = _toloc(curr_p["a"])
+                        if math.hypot(r0[0] - p0[0], r0[1] - p0[1]) < 1e-6 and math.hypot(l1[0] - p3[0], l1[1] - p3[1]) < 1e-6:
+                            _row_xy(_sec, "LineTo", rix, p3[0], p3[1], _cw, _ch)
+                            rix += 1
+                        elif polyline_fallback:
+                            for qx, qy in _sample_cubic_local(p0, r0, l1, p3):
+                                _row_xy(_sec, "LineTo", rix, qx, qy, _cw, _ch)
+                                rix += 1
+                        else:
+                            _row_nurbs(_sec, rix, r0, l1, p3, _cw, _ch)
+                            rix += 1
+                    for si in range(1, len(pts)):
+                        _emit_s(pts[si - 1], pts[si])
+                    if is_closed:
+                        _emit_s(pts[-1], pts[0])
+                    csh.append(sec)
+                _add_user_section(csh, {"QA_SourceId": (ceid, True), "QA_Role": (crole, True), "QA_Origin": (corigin, True), "QA_ZIndex": (str(cz), False)})
+                sub_shapes.append(csh)
+            elif ck == "connector":
+                wps = [(float(p[0]), float(p[1])) for p in (ch.get("waypoints") or [])]
+                if len(wps) < 2:
+                    continue
+                bx_in, by_in = wps[0][0] * scale - g_left, (page_h - wps[0][1] * scale) - g_bottom
+                ex_in, ey_in = wps[-1][0] * scale - g_left, (page_h - wps[-1][1] * scale) - g_bottom
+                cw_c, ch_c = ex_in - bx_in, ey_in - by_in
+                cid = alloc_id()
+                csh = _el("Shape", {"ID": str(cid), "NameU": ceid, "IsCustomNameU": "1", "Name": ceid, "IsCustomName": "1", "Type": "Shape", "LineStyle": "0", "FillStyle": "0", "TextStyle": "0"})
+                _cell(csh, "PinX", fmt_num((bx_in + ex_in) * 0.5), formula="GUARD((BeginX+EndX)/2)")
+                _cell(csh, "PinY", fmt_num((by_in + ey_in) * 0.5), formula="GUARD((BeginY+EndY)/2)")
+                _cell(csh, "Width", fmt_num(cw_c), formula="GUARD(EndX-BeginX)")
+                _cell(csh, "Height", fmt_num(ch_c), formula="GUARD(EndY-BeginY)")
+                _cell(csh, "LocPinX", fmt_num(cw_c * 0.5), formula="GUARD(Width*0.5)")
+                _cell(csh, "LocPinY", fmt_num(ch_c * 0.5), formula="GUARD(Height*0.5)")
+                _cell(csh, "Angle", "0", formula="GUARD(0DA)")
+                _cell(csh, "FlipX", "0", formula="GUARD(FALSE)")
+                _cell(csh, "FlipY", "0", formula="GUARD(FALSE)")
+                _cell(csh, "ResizeMode", "0")
+                _cell(csh, "LayerMember", str(clayer))
+                _cell(csh, "BeginX", fmt_num(bx_in))
+                _cell(csh, "BeginY", fmt_num(by_in))
+                _cell(csh, "EndX", fmt_num(ex_in))
+                _cell(csh, "EndY", fmt_num(ey_in))
+                _cell(csh, "ObjType", "2")
+                _apply_style_cells(csh, cstyle, scale, force_no_fill=True)
+                sec = _geom_section(0, no_fill=True)
+                _row_xy(sec, "MoveTo", 1, 0.0, 0.0, 0.0, 0.0, use_formula=False)
+                rix = 2
+                for wpx, wpy in wps[1:-1]:
+                    _row_xy(sec, "LineTo", rix, (wpx * scale - g_left) - bx_in, ((page_h - wpy * scale) - g_bottom) - by_in, 0.0, 0.0, use_formula=False)
+                    rix += 1
+                _row_xy(sec, "LineTo", rix, cw_c, ch_c, 0.0, 0.0, use_formula=False)
+                csh.append(sec)
+                _add_user_section(csh, {"QA_SourceId": (ceid, True), "QA_Role": (crole, True), "QA_Origin": (corigin, True), "QA_ZIndex": (str(cz), False)})
+                sub_shapes.append(csh)
+
+        # Attach any standalone texts whose group_id == geid
+        for ti in sorted(grouped_standalone_texts.get(geid, []), key=lambda x: int(x.get("z_index", 400))):
+            _emit_vsdx_standalone_text_into(ti, sub_shapes, off_x=g_left, off_y=g_bottom)
+
+        grp_sh.append(sub_shapes)
+        _add_user_section(grp_sh, {"QA_SourceId": (geid, True), "QA_Role": (grole, True), "QA_Origin": (gorigin, True), "QA_ZIndex": (str(gz), False)})
+        return grp_sh
+
     for el in norm["elements"]:
         kind = el["kind"]
         eid = str(el["id"])
@@ -710,6 +933,9 @@ def compile_ir_to_vsdx(
         rot_deg = float(el.get("rotation_deg", 0.0))
         angle_rad = -math.radians(rot_deg)
 
+        if kind == "group":
+            queue_shape(z_idx, _build_vsdx_group_shape(el, 0.0, 0.0))
+            continue
         if kind == "connector":
             connectors_to_emit.append(el)
             continue
@@ -732,8 +958,8 @@ def compile_ir_to_vsdx(
             if stype == "rect":
                 _add_rect_geom(sh, w, h, no_fill=style.get("fill") is None and style.get("fill_gradient") is None and style.get("hatch") is None)
             elif stype == "round_rect":
-                r_px = float(el.get("corner_radius", 8.0))
-                r_in = min(r_px * scale, min(w, h) * 0.45)
+                r_px = float(el.get("corner_radius_px", el.get("corner_radius", 8.0)))
+                r_in = min(r_px * scale, min(w, h) * 0.495)
                 _add_rect_geom(sh, w, h, no_fill=style.get("fill") is None and style.get("fill_gradient") is None and style.get("hatch") is None, rounding_in=r_in)
             elif stype == "ellipse":
                 _add_ellipse_geom(sh, w, h, no_fill=style.get("fill") is None and style.get("fill_gradient") is None and style.get("hatch") is None)
@@ -1073,7 +1299,7 @@ def compile_ir_to_vsdx(
 
     # Third pass: emit standalone & edge_label rich text boxes
     text_layer_ix = layer_ix_map.get("layer-annotations", len(layers_list) - 1)
-    for t_item in sorted(standalone_texts, key=lambda x: int(x.get("z_index", 400))):
+    for t_item in sorted(root_standalone_texts, key=lambda x: int(x.get("z_index", 400))):
         tid = str(t_item["id"])
         runs = t_item.get("runs") or []
         if not runs:

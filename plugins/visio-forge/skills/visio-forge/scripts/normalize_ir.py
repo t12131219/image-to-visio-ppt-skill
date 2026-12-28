@@ -33,6 +33,8 @@ VALID_QA_ROLES = {
     "hatch",
     "text",
     "decoration",
+    "component",
+    "artwork_group",
 }
 VALID_ORIGINS = {
     "semantic_native",
@@ -47,6 +49,7 @@ VALID_KINDS = {
     "table_grid",
     "freeform_path",
     "aux_vector",
+    "group",
 }
 VALID_SHAPE_TYPES = {
     "rect",
@@ -725,7 +728,35 @@ def normalize_ir(
     ids: set[str] = set()
     normalized_elements: list[dict[str, Any]] = []
 
-    for idx, raw in enumerate(raw_elements):
+    def _element_extent_px(e: dict[str, Any]) -> tuple[float, float, float, float] | None:
+        ek = str(e.get("kind", ""))
+        if e.get("bbox") and len(e["bbox"]) == 4 and ek != "freeform_path":
+            bx, by, bw, bh = (float(v) for v in e["bbox"])
+            return (bx, by, bx + bw, by + bh)
+        if ek == "freeform_path":
+            xs: list[float] = []
+            ys: list[float] = []
+            for sp in e.get("subpaths") or []:
+                for p in sp.get("points") or []:
+                    for hkey in ("a", "l", "r"):
+                        if hkey in p:
+                            xs.append(float(p[hkey][0]))
+                            ys.append(float(p[hkey][1]))
+            if xs and ys:
+                return (min(xs), min(ys), max(xs), max(ys))
+        if ek == "connector":
+            pts = e.get("waypoints") or []
+            if pts:
+                xs = [float(p[0]) for p in pts]
+                ys = [float(p[1]) for p in pts]
+                return (min(xs), min(ys), max(xs), max(ys))
+        if ek == "group":
+            boxes = [b for ch in (e.get("children") or []) if (b := _element_extent_px(ch)) is not None]
+            if boxes:
+                return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+        return None
+
+    def _normalize_element(raw: dict[str, Any], idx: int) -> dict[str, Any]:
         el = copy.deepcopy(raw)
         eid = str(el.get("id", ""))
         if not eid:
@@ -737,7 +768,7 @@ def normalize_ir(
         kind = str(el.get("kind", ""))
         if kind not in VALID_KINDS:
             raise ValueError(f"{eid}: unsupported kind {kind!r}")
-        role = str(el.get("qa_role", "node"))
+        role = str(el.get("qa_role", "component" if kind == "group" else "node"))
         if role not in VALID_QA_ROLES:
             raise ValueError(f"{eid}: invalid qa_role {role!r}")
         origin = str(el.get("origin", "semantic_native"))
@@ -770,7 +801,6 @@ def normalize_ir(
             subpaths = el.get("subpaths") or []
             if not subpaths:
                 raise ValueError(f"{eid}: freeform_path requires non-empty subpaths")
-            # Validate all coordinates finite
             for sp in subpaths:
                 for p in sp.get("points", []):
                     for handle in ("a", "l", "r"):
@@ -801,17 +831,44 @@ def normalize_ir(
                 cell["bbox"] = [float(fmt_num(v)) for v in (cbx, cby, max(cbw, min_extent_px), max(cbh, min_extent_px))]
                 cell["style"] = normalize_style(cell.get("style") or {}, warnings, cid)
 
-        normalized_elements.append(el)
+        if kind == "group":
+            raw_children = el.get("children") or []
+            norm_children = [_normalize_element(ch, cidx) for cidx, ch in enumerate(raw_children)]
+            norm_children.sort(key=lambda item: int(item["z_index"]))
+            el["children"] = norm_children
+            if not el.get("bbox"):
+                ext = _element_extent_px(el)
+                if ext is not None:
+                    ex0, ey0, ex1, ey1 = ext
+                    el["bbox"] = [
+                        float(fmt_num(ex0)),
+                        float(fmt_num(ey0)),
+                        float(fmt_num(max(ex1 - ex0, min_extent_px))),
+                        float(fmt_num(max(ey1 - ey0, min_extent_px))),
+                    ]
+                else:
+                    el["bbox"] = [0.0, 0.0, float(fmt_num(min_extent_px)), float(fmt_num(min_extent_px))]
+            if "name" not in el or not str(el.get("name", "")).strip():
+                el["name"] = eid
 
-    # Validate connector endpoints
-    for el in normalized_elements:
-        if el["kind"] == "connector":
-            for side in ("source", "target"):
-                end = el.get(side)
-                if isinstance(end, dict) and end.get("shape_id"):
-                    ref_id = str(end["shape_id"])
-                    if ref_id not in ids:
-                        raise ValueError(f"{el['id']}: connector {side} shape_id {ref_id!r} not found")
+        return el
+
+    for idx, raw in enumerate(raw_elements):
+        normalized_elements.append(_normalize_element(raw, idx))
+
+    def _validate_connectors(elems: list[dict[str, Any]]) -> None:
+        for el in elems:
+            if el["kind"] == "connector":
+                for side in ("source", "target"):
+                    end = el.get(side)
+                    if isinstance(end, dict) and end.get("shape_id"):
+                        ref_id = str(end["shape_id"])
+                        if ref_id not in ids:
+                            raise ValueError(f"{el['id']}: connector {side} shape_id {ref_id!r} not found")
+            elif el["kind"] == "group":
+                _validate_connectors(el.get("children") or [])
+
+    _validate_connectors(normalized_elements)
 
     # Sort back-to-front by z_index (stable)
     normalized_elements.sort(key=lambda item: int(item["z_index"]))
