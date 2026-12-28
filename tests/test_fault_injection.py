@@ -290,9 +290,14 @@ def test_m4_dual_platform_packaging_and_install_cli(tmp_path: Path):
         "SKILL.md",
         "agents/openai.yaml",
         "resources/base_template.vsdx",
+        "resources/base_template.pptx",
         "references/diagram-ir-schema.md",
         "references/text-manifest-v2.md",
+        "references/pptx-mapping-rules.md",
         "scripts/ir_to_vsdx.py",
+        "scripts/ir_to_pptx.py",
+        "scripts/render_pptx_preview.py",
+        "scripts/verify_pptx.py",
     ):
         assert (installed / rel).is_file(), f"Missing installed file: {rel}"
     assert list(installed.rglob("__pycache__")) == []

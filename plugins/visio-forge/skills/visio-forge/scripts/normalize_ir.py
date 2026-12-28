@@ -357,6 +357,11 @@ def normalize_gradient(gradient: dict[str, Any], warnings: list[str], elem_id: s
         else:
             deduped.append(item)
 
+    full_stops = [
+        {"offset": float(fmt_num(o)), "color": c, "opacity": float(fmt_num(a))}
+        for o, c, a in deduped
+    ]
+
     if len(deduped) > 10:
         warnings.append(f"{elem_id}: gradient had {len(deduped)} stops; resampled to 10 (Visio limit)")
         # Preserve endpoints and choose 8 evenly-spaced interior stops by max error/uniformity
@@ -376,6 +381,7 @@ def normalize_gradient(gradient: dict[str, Any], warnings: list[str], elem_id: s
             {"offset": float(fmt_num(o)), "color": c, "opacity": float(fmt_num(a))}
             for o, c, a in deduped
         ],
+        "full_stops": full_stops,
     }
     if kind == "linear":
         angle = float(gradient.get("angle_deg", 0.0))
@@ -385,6 +391,8 @@ def normalize_gradient(gradient: dict[str, Any], warnings: list[str], elem_id: s
     else:
         cx = float(gradient.get("cx", 0.5))
         cy = float(gradient.get("cy", 0.5))
+        if not (math.isfinite(cx) and math.isfinite(cy)):
+            raise ValueError(f"{elem_id}: non-finite radial gradient center ({cx}, {cy})")
         # Visio radial FillGradientDir presets: 1=TL, 2=TR, 3=Center, 4=BL, 5=BR
         presets = {
             1: (0.0, 0.0),
@@ -402,6 +410,8 @@ def normalize_gradient(gradient: dict[str, Any], warnings: list[str], elem_id: s
         out["visio_dir"] = best_dir
         out["cx"] = px
         out["cy"] = py
+        out["raw_cx"] = float(fmt_num(max(0.0, min(1.0, cx))))
+        out["raw_cy"] = float(fmt_num(max(0.0, min(1.0, cy))))
     return out
 
 

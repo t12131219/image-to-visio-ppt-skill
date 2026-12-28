@@ -1,7 +1,7 @@
 {
   "name": "visio-forge",
-  "version": "0.1.0",
-  "description": "Reconstruct raster scientific, architecture, timeline, and illustration images into editable Microsoft Visio (.vsdx) diagrams with Agent-led modeling, OCR anchor assistance, and Word/PPT vector formula bridge.",
+  "version": "0.2.0",
+  "description": "Reconstruct raster scientific, architecture, timeline, and illustration images into editable Microsoft Visio (.vsdx) and/or PowerPoint (.pptx) diagrams with Agent-led modeling, OCR anchor assistance, and Word/PPT vector/OMML equation bridge.",
   "author": {
     "name": "Visio-skill"
   },
@@ -9,6 +9,9 @@
   "keywords": [
     "visio",
     "vsdx",
+    "powerpoint",
+    "pptx",
+    "slide-diagram",
     "scientific-figure",
     "vector",
     "diagram",
@@ -17,14 +20,14 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "VisioForge (visio-forge)",
-    "shortDescription": "全品类图片转可编辑 Microsoft Visio (.vsdx)，支持双质量档位与真机校验",
-    "longDescription": "Convert PNG/JPG/WebP diagrams, architectures, mechanism plots, dense timelines, and illustrations into native editable Microsoft Visio (.vsdx) files. Supports fidelity_first (default) and editability_first profiles, local rapidocr anchors, vtracer vectorization, and optional Word/PPT vector equation bridge.",
+    "displayName": "VisioForge (visio-forge · VSDX & PPTX)",
+    "shortDescription": "全品类图片转可编辑 Microsoft Visio (.vsdx) 与 PowerPoint (.pptx)，支持双质量档位与真机校验",
+    "longDescription": "Convert PNG/JPG/WebP diagrams, architectures, mechanism plots, dense timelines, and illustrations into native editable Microsoft Visio (.vsdx) and/or PowerPoint (.pptx) files from one shared IR. Supports fidelity_first (default) and editability_first profiles, auto_standard PPTX slide presets (16:9 / A4), local rapidocr anchors, vtracer vectorization, native OMML equations, and real Office COM verification.",
     "category": "Productivity",
     "capabilities": [
       "Interactive",
       "Write"
     ],
-    "defaultPrompt": "Use visio-forge to convert this image into a faithful, editable Microsoft Visio (.vsdx) file."
+    "defaultPrompt": "Use visio-forge to convert this image into a faithful, editable Microsoft Visio (.vsdx) or PowerPoint (.pptx) file."
   }
 }

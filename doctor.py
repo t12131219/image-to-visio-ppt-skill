@@ -99,6 +99,8 @@ def main() -> int:
     skill = root / "plugins" / "visio-forge" / "skills" / "visio-forge"
     seed = skill / "resources" / "base_template.vsdx"
     seed_sha_file = skill / "resources" / "base_template.sha256"
+    pptx_seed = skill / "resources" / "base_template.pptx"
+    pptx_seed_sha_file = skill / "resources" / "base_template.pptx.sha256"
 
     errors: list[str] = []
     if not ((3, 10) <= sys.version_info[:2] < (3, 15)):
@@ -138,15 +140,32 @@ def main() -> int:
     elif not args.skip_seed:
         errors.append("Missing resources/base_template.vsdx or base_template.sha256")
 
+    pptx_seed_info: dict[str, object] = {"path": str(pptx_seed), "exists": pptx_seed.is_file(), "sha256_match": False}
+    if pptx_seed.is_file() and pptx_seed_sha_file.is_file():
+        actual_p = sha256_file(pptx_seed)
+        expected_p = pptx_seed_sha_file.read_text(encoding="utf-8").strip().split()[0].lower()
+        pptx_seed_info["actual_sha256"] = actual_p
+        pptx_seed_info["expected_sha256"] = expected_p
+        pptx_seed_info["sha256_match"] = actual_p.lower() == expected_p
+        if not pptx_seed_info["sha256_match"]:
+            errors.append("base_template.pptx SHA-256 mismatch")
+    elif not args.skip_seed:
+        errors.append("Missing resources/base_template.pptx or base_template.pptx.sha256")
+
     fonts = check_installed_fonts()
     required_files = [
         skill / "SKILL.md",
+        skill / "references" / "pptx-mapping-rules.md",
         skill / "scripts" / "com_utils.py",
         skill / "scripts" / "normalize_ir.py",
         skill / "scripts" / "ir_to_vsdx.py",
         skill / "scripts" / "office_aux_bridge.py",
         skill / "scripts" / "render_vsdx_preview.py",
         skill / "scripts" / "verify_vsdx.py",
+        skill / "scripts" / "export_pptx_seed.py",
+        skill / "scripts" / "ir_to_pptx.py",
+        skill / "scripts" / "render_pptx_preview.py",
+        skill / "scripts" / "verify_pptx.py",
     ]
     missing_files = [str(p) for p in required_files if not p.is_file()]
     if missing_files and not args.skip_seed:
@@ -161,6 +180,7 @@ def main() -> int:
         "packages": packages,
         "office_com": com_status,
         "seed": seed_info,
+        "pptx_seed": pptx_seed_info,
         "fonts": fonts,
         "errors": errors,
     }
@@ -168,7 +188,10 @@ def main() -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         status = "DOCTOR_OK" if result["ok"] else "DOCTOR_FAIL"
-        print(f"{status}|python={result['python_version']}|seed_ok={seed_info['sha256_match']}|errors={len(errors)}")
+        print(
+            f"{status}|python={result['python_version']}|seed_ok={seed_info['sha256_match']}"
+            f"|pptx_seed_ok={pptx_seed_info['sha256_match']}|errors={len(errors)}"
+        )
         for err in errors:
             print(f"  ERROR: {err}", file=sys.stderr)
         missing_fonts = [k for k, v in fonts.items() if not v]

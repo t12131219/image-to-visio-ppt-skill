@@ -13,7 +13,7 @@ FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from com_utils import list_office_pids, visio_app_session
+from com_utils import list_office_pids, powerpoint_app_session, visio_app_session
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -42,6 +42,20 @@ def visio_session():
         finally:
             try:
                 keep_alive.Saved = True
+                keep_alive.Close()
+            except Exception:
+                pass
+
+
+@pytest.fixture(scope="session")
+def ppt_session():
+    """Session-scoped headless PowerPoint.Application instance with keep-alive presentation."""
+    with powerpoint_app_session() as (app, pid):
+        keep_alive = app.Presentations.Add(WithWindow=False)
+        try:
+            yield app, pid
+        finally:
+            try:
                 keep_alive.Close()
             except Exception:
                 pass

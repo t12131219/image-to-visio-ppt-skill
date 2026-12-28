@@ -147,6 +147,71 @@ def export_omml_equation_emf(
         return {"ok": True, "emf_path": str(output_emf.resolve()), "method": method}
 
 
+def export_omml_equation_xml(
+    linear_math: str,
+    *,
+    font_size_pt: float = 14.0,
+    color_hex: str = "#111111",
+    word_app=None,
+) -> str | None:
+    """Build an OMML equation via Word COM and extract <m:oMathPara>/<m:oMath> XML string.
+
+    Returns UTF-8 XML string suitable for embedding directly inside PowerPoint <a14:m>,
+    or None if Word OMML extraction fails (caller falls back to EMF).
+    """
+    import zipfile
+    from lxml import etree
+
+    MATH_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+    with tempfile.TemporaryDirectory(prefix="ppt_omml_") as td:
+        docx_path = Path(td) / "eq.docx"
+
+        def _build_and_save(wapp) -> bool:
+            doc = wapp.Documents.Add()
+            try:
+                rng = doc.Range(0, 0)
+                rng.Text = linear_math
+                rng.Font.Name = "Cambria Math"
+                rng.Font.Size = float(font_size_pt)
+                rng.Font.Color = _rgb_ole(color_hex)
+                omaths = doc.OMaths
+                omaths.Add(rng)
+                omaths.BuildUp()
+                doc.SaveAs2(str(docx_path.resolve()), FileFormat=16)  # wdFormatXMLDocument
+                return docx_path.is_file() and docx_path.stat().st_size > 0
+            except Exception:
+                return False
+            finally:
+                try:
+                    doc.Close(SaveChanges=0)
+                except Exception:
+                    pass
+
+        ok = False
+        try:
+            if word_app is not None:
+                ok = _build_and_save(word_app)
+            else:
+                with word_app_session() as (wapp, _pid):
+                    ok = _build_and_save(wapp)
+        except Exception:
+            return None
+
+        if not ok or not docx_path.is_file():
+            return None
+        try:
+            with zipfile.ZipFile(docx_path, "r") as zf:
+                root = etree.fromstring(zf.read("word/document.xml"))
+            node = root.find(f".//{{{MATH_NS}}}oMathPara")
+            if node is None:
+                node = root.find(f".//{{{MATH_NS}}}oMath")
+            if node is None:
+                return None
+            return etree.tostring(node, encoding="unicode")
+        except Exception:
+            return None
+
+
 def export_ppt_effect_emf(
     spec: dict,
     output_emf: Path,
