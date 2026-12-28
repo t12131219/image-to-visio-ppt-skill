@@ -32,7 +32,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from normalize_ir import fmt_num, normalize_hex_color
+from normalize_ir import estimate_text_width_px, fmt_num, normalize_hex_color
 
 
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -300,11 +300,12 @@ def build_trace_ir(
         cleaned_png = wd / f"{image_path.stem}_clean.png"
         traced_svg = wd / f"{image_path.stem}_traced.svg"
         remove_text_local(image_path, anchors, cleaned_png, dilate_px=1)
+        eff_speckle = min(int(filter_speckle), max(3, int(round(min(iw, ih) / 140.0))))
         vec_res = vectorize(
             cleaned_png,
             traced_svg,
             backend=backend,
-            opts=VectorizeOptions(filter_speckle=filter_speckle, max_paths=max_paths),
+            opts=VectorizeOptions(filter_speckle=eff_speckle, max_paths=max_paths),
         )
         freeform_elems = svg_to_ir_freeform_elements(
             vec_res.svg_path,
@@ -334,6 +335,7 @@ def build_trace_ir(
         bx, by, bw, bh = [float(v) for v in bbox]
         rot = float(tb.get("rotation_deg") or 0.0)
         quad = tb.get("quad")
+        long_edge = max(bw, bh)
         if isinstance(quad, list) and len(quad) == 4:
             e_top = math.hypot(float(quad[1][0]) - float(quad[0][0]), float(quad[1][1]) - float(quad[0][1]))
             e_side = math.hypot(float(quad[3][0]) - float(quad[0][0]), float(quad[3][1]) - float(quad[0][1]))
@@ -348,6 +350,10 @@ def build_trace_ir(
             fs_px = max(10, min(42, int(round(short_edge * 0.78))))
         else:
             fs_px = max(10, min(42, int(round(float(tb.get("font_size_px_est") or (min(bw, bh) * 0.72))))))
+        # Constrain font size horizontally so OCR text never overflows box bounds
+        est_w = estimate_text_width_px(txt, "Arial", float(fs_px), safety_margin=1.04)
+        if est_w > long_edge * 1.06 and long_edge > 4.0:
+            fs_px = max(8, int(round(fs_px * (long_edge * 1.06) / est_w)))
         fg_raw = str(tb.get("fg_hex") or "#111111")
         try:
             fg_hex = normalize_hex_color(fg_raw)
@@ -358,7 +364,7 @@ def build_trace_ir(
                 "id": f"t_ocr_{idx:03d}",
                 "binding": {"mode": "standalone"},
                 "source_bbox": [round(bx, 2), round(by, 2), round(bw, 2), round(bh, 2)],
-                "anchor": {"h_align": "left", "v_align": "middle"},
+                "anchor": {"h_align": "center", "v_align": "middle"},
                 "rotation_deg": rot,
                 "line_height": 1.1,
                 "z_index": 400 + idx,

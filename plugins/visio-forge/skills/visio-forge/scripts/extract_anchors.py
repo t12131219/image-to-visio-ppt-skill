@@ -7,6 +7,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+import tempfile
 import numpy as np
 from PIL import Image
 from skimage.measure import label, regionprops
@@ -16,26 +17,56 @@ def _rgb_to_hex(rgb) -> str:
     return f"#{int(round(rgb[0])):02X}{int(round(rgb[1])):02X}{int(round(rgb[2])):02X}"
 
 
+def _luminance(rgb: np.ndarray) -> float:
+    return float(0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2])
+
+
+def _interior_mode_rgb(patch: np.ndarray) -> tuple[np.ndarray, float]:
+    """Estimate dominant background color inside a text bbox via 4-bit quantized mode bin."""
+    flat = patch.reshape(-1, 3)
+    if len(flat) == 0:
+        return np.array([255.0, 255.0, 255.0], dtype=np.float32), 0.0
+    q = (flat >> 4).astype(np.int32)
+    keys = (q[:, 0] << 8) | (q[:, 1] << 4) | q[:, 2]
+    uniq, counts = np.unique(keys, return_counts=True)
+    best_idx = int(np.argmax(counts))
+    mode_key = uniq[best_idx]
+    mask = keys == mode_key
+    mode_rgb = np.median(flat[mask], axis=0).astype(np.float32)
+    mode_frac = float(counts[best_idx] / len(flat))
+    return mode_rgb, mode_frac
+
+
 def _sample_fg_bg(arr: np.ndarray, x: int, y: int, w: int, h: int) -> tuple[str, str]:
     ih, iw = arr.shape[:2]
     x1, y1 = max(0, x), max(0, y)
     x2, y2 = min(iw, x + max(1, w)), min(ih, y + max(1, h))
-    # Border ring for background
-    ox1, oy1 = max(0, x1 - 3), max(0, y1 - 3)
-    ox2, oy2 = min(iw, x2 + 3), min(ih, y2 + 3)
-    outer = arr[oy1:oy2, ox1:ox2].copy()
-    mask = np.ones(outer.shape[:2], dtype=bool)
-    mask[y1 - oy1 : y2 - oy1, x1 - ox1 : x2 - ox1] = False
-    bg_pixels = outer[mask] if mask.any() else outer.reshape(-1, 3)
-    bg_rgb = np.median(bg_pixels, axis=0)
+    patch = arr[y1:y2, x1:x2]
+    flat = patch.reshape(-1, 3)
+    if len(flat) == 0:
+        return "#111111", "#FFFFFF"
 
-    patch = arr[y1:y2, x1:x2].reshape(-1, 3)
-    if len(patch) == 0:
-        return "#000000", _rgb_to_hex(bg_rgb)
-    dists = np.linalg.norm(patch.astype(np.float32) - bg_rgb.astype(np.float32), axis=1)
-    top_k = max(1, int(len(patch) * 0.08))
+    bg_rgb, _mode_frac = _interior_mode_rgb(patch)
+    dists = np.linalg.norm(flat.astype(np.float32) - bg_rgb, axis=1)
+    top_k = max(1, int(len(flat) * 0.08))
     idx = np.argsort(-dists)[:top_k]
-    fg_rgb = np.median(patch[idx], axis=0)
+    fg_rgb = np.median(flat[idx], axis=0).astype(np.float32)
+
+    bg_lum = _luminance(bg_rgb)
+    fg_lum = _luminance(fg_rgb)
+
+    # Guard against pale/inverted fg sampling on light pastel boxes (e.g. near dark borders)
+    if bg_lum > 175.0 and fg_lum > (bg_lum - 25.0):
+        lums = 0.299 * flat[:, 0] + 0.587 * flat[:, 1] + 0.114 * flat[:, 2]
+        dark_idx = np.argsort(lums)[:top_k]
+        cand_fg = np.median(flat[dark_idx], axis=0).astype(np.float32)
+        if float(np.linalg.norm(cand_fg - bg_rgb)) >= 45.0:
+            fg_rgb = cand_fg
+        else:
+            fg_rgb = np.array([17.0, 17.0, 17.0], dtype=np.float32)
+    elif float(np.linalg.norm(fg_rgb - bg_rgb)) < 45.0:
+        fg_rgb = np.array([17.0, 17.0, 17.0] if bg_lum >= 128.0 else [255.0, 255.0, 255.0], dtype=np.float32)
+
     return _rgb_to_hex(fg_rgb), _rgb_to_hex(bg_rgb)
 
 
@@ -115,13 +146,22 @@ def extract_anchors(image_path: Path, *, min_score: float = 0.5) -> dict:
     arr = np.asarray(im, dtype=np.uint8)
 
     ocr = RapidOCR()
-    raw_res, _elapsed = ocr(str(image_path.resolve()))
+    scale_up = 2.0 if min(w, h) < 1100 else 1.0
+    if scale_up > 1.0:
+        with tempfile.TemporaryDirectory(prefix="visio_ocr_") as td:
+            up_path = Path(td) / "upscaled.png"
+            up_im = im.resize((int(round(w * scale_up)), int(round(h * scale_up))), Image.Resampling.LANCZOS)
+            up_im.save(up_path)
+            raw_res, _elapsed = ocr(str(up_path))
+    else:
+        raw_res, _elapsed = ocr(str(image_path.resolve()))
     text_boxes: list[dict] = []
     if raw_res:
         for idx, item in enumerate(raw_res, start=1):
-            quad, text, score = item[0], str(item[1]), float(item[2])
+            raw_quad, text, score = item[0], str(item[1]), float(item[2])
             if score < min_score or not text.strip():
                 continue
+            quad = [[float(p[0]) / scale_up, float(p[1]) / scale_up] for p in raw_quad]
             xs = [float(p[0]) for p in quad]
             ys = [float(p[1]) for p in quad]
             x1, y1 = max(0.0, min(xs)), max(0.0, min(ys))
@@ -150,6 +190,7 @@ def extract_anchors(image_path: Path, *, min_score: float = 0.5) -> dict:
         "ok": True,
         "image": str(image_path.resolve()),
         "source_canvas": {"width": int(w), "height": int(h)},
+        "ocr_upscale_factor": scale_up,
         "text_count": len(text_boxes),
         "text_boxes": text_boxes,
         "shape_candidate_count": len(shape_candidates),

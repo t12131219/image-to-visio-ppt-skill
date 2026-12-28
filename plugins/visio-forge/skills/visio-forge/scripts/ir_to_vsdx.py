@@ -674,6 +674,13 @@ def compile_ir_to_vsdx(
     shape_geom_map: dict[str, tuple[float, float, float, float]] = {}  # (pin_x, pin_y, w, h)
     connectors_to_emit: list[dict] = []
     aux_elements: list[dict] = []
+    ordered_shapes: list[tuple[int, int, etree._Element]] = []
+    emit_seq = 0
+
+    def queue_shape(z_val: int, shape_el: etree._Element) -> None:
+        nonlocal emit_seq
+        ordered_shapes.append((int(z_val), emit_seq, shape_el))
+        emit_seq += 1
 
     def px_bbox_to_visio(bbox: list[float]) -> tuple[float, float, float, float]:
         bx, by, bw, bh = (float(v) for v in bbox)
@@ -765,7 +772,7 @@ def compile_ir_to_vsdx(
                     "QA_ZIndex": (str(z_idx), False),
                 },
             )
-            shapes_container.append(sh)
+            queue_shape(z_idx, sh)
 
         elif kind == "table_grid":
             px, py, w, h = px_bbox_to_visio(el["bbox"])
@@ -807,7 +814,7 @@ def compile_ir_to_vsdx(
                     "QA_ZIndex": (str(z_idx), False),
                 },
             )
-            shapes_container.append(grp)
+            queue_shape(z_idx, grp)
 
         elif kind == "freeform_path":
             subpaths = el["subpaths"]
@@ -883,7 +890,7 @@ def compile_ir_to_vsdx(
                     "QA_ZIndex": (str(z_idx), False),
                 },
             )
-            shapes_container.append(sh)
+            queue_shape(z_idx, sh)
 
     # Second pass: emit 1D connectors with zero-rotation paradigm & Static Glue
     for el in connectors_to_emit:
@@ -1057,7 +1064,12 @@ def compile_ir_to_vsdx(
                 "QA_ZIndex": (str(z_idx), False),
             },
         )
-        shapes_container.append(sh)
+        queue_shape(z_idx, sh)
+
+    # Flush shapes and connectors in strict unified z_index order (matching PPTX)
+    ordered_shapes.sort(key=lambda item: (item[0], item[1]))
+    for _zv, _seq, shape_el in ordered_shapes:
+        shapes_container.append(shape_el)
 
     # Third pass: emit standalone & edge_label rich text boxes
     text_layer_ix = layer_ix_map.get("layer-annotations", len(layers_list) - 1)
@@ -1073,15 +1085,38 @@ def compile_ir_to_vsdx(
         est_w_px = max(estimate_text_width_px(ln, primary_font, max_fs_px, safety_margin=1.10) for ln in lines)
         est_h_px = max_fs_px * float(t_item.get("line_height", 1.25)) * len(lines)
 
+        rot_deg = float(t_item.get("rotation_deg", 0.0))
+        angle_rad = -math.radians(rot_deg)
         src_bbox = t_item.get("source_bbox")
+        anchor = t_item.get("anchor") or {}
         if src_bbox and len(src_bbox) == 4:
             sbx, sby, sbw, sbh = (float(v) for v in src_bbox)
-            box_w_px = max(sbw * 1.08, est_w_px)
-            box_h_px = max(sbh * 1.08, est_h_px)
-            cx_px = sbx + sbw * 0.5
-            cy_px = sby + sbh * 0.5
+            h_al = str(anchor.get("h_align", "left")).lower()
+            v_al = str(anchor.get("v_align", "middle")).lower()
+            box_w_px = min(max(sbw * 1.04, est_w_px), float(w_px))
+            box_h_px = min(max(sbh * 1.04, est_h_px), float(h_px))
+            if h_al in ("left", "start"):
+                cx_px = sbx + box_w_px * 0.5
+            elif h_al in ("right", "end"):
+                cx_px = (sbx + sbw) - box_w_px * 0.5
+            else:
+                cx_px = sbx + sbw * 0.5
+            if v_al == "top":
+                cy_px = sby + box_h_px * 0.5
+            elif v_al == "bottom":
+                cy_px = (sby + sbh) - box_h_px * 0.5
+            else:
+                cy_px = sby + sbh * 0.5
+            # Clamp standalone text box using its ROTATED half-extents so 90° labels are not shifted
+            c_abs = abs(math.cos(angle_rad))
+            s_abs = abs(math.sin(angle_rad))
+            half_x = 0.5 * (c_abs * box_w_px + s_abs * box_h_px)
+            half_y = 0.5 * (s_abs * box_w_px + c_abs * box_h_px)
+            if half_x * 2.0 <= float(w_px):
+                cx_px = max(half_x, min(float(w_px) - half_x, cx_px))
+            if half_y * 2.0 <= float(h_px):
+                cy_px = max(half_y, min(float(h_px) - half_y, cy_px))
         else:
-            anchor = t_item.get("anchor") or {}
             ax = float(anchor.get("x", 0.0))
             ay = float(anchor.get("y", 0.0))
             box_w_px = est_w_px
@@ -1103,8 +1138,6 @@ def compile_ir_to_vsdx(
             else:
                 cy_px = ay
 
-        rot_deg = float(t_item.get("rotation_deg", 0.0))
-        angle_rad = -math.radians(rot_deg)
         w_in = max(box_w_px * scale, 0.08)
         h_in = max(box_h_px * scale, 0.08)
         px_in = cx_px * scale

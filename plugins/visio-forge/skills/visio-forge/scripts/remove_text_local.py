@@ -61,18 +61,17 @@ def remove_text_local(
         if x2 - x1 < 3 or y2 - y1 < 3:
             continue
 
-        # Outer padding for border background sampling
-        pad = 4
-        ox1, oy1 = max(0, x1 - pad), max(0, y1 - pad)
-        ox2, oy2 = min(iw, x2 + pad), min(ih, y2 + pad)
-        outer = arr[oy1:oy2, ox1:ox2]
-        ring_mask = np.ones(outer.shape[:2], dtype=bool)
-        ring_mask[y1 - oy1 : y2 - oy1, x1 - ox1 : x2 - ox1] = False
-        bg_pixels = outer[ring_mask] if ring_mask.any() else outer.reshape(-1, 3)
-        bg_med = np.median(bg_pixels, axis=0)
-        bg_std = float(np.std(bg_pixels, axis=0).mean())
-
+        # Estimate background from interior 4-bit quantized mode bin (never contaminated by outer dark borders)
         patch = arr[y1:y2, x1:x2]
+        flat_p = patch.reshape(-1, 3)
+        if len(flat_p) == 0:
+            continue
+        q = (flat_p >> 4).astype(np.int32)
+        keys = (q[:, 0] << 8) | (q[:, 1] << 4) | q[:, 2]
+        uniq, counts = np.unique(keys, return_counts=True)
+        mode_key = uniq[int(np.argmax(counts))]
+        bg_med = np.median(flat_p[keys == mode_key], axis=0)
+
         dist = np.linalg.norm(patch.astype(np.float32) - bg_med.astype(np.float32), axis=2)
         if dist.max() < 15.0:
             continue
@@ -100,10 +99,17 @@ def remove_text_local(
         cleaned_boxes += 1
         masked_pixels_total += int(glyph_mask.sum())
 
-        if bg_std < 12.0:
+        non_glyph = patch[~glyph_mask]
+        interior_bg_std = float(np.std(non_glyph, axis=0).mean()) if len(non_glyph) > 0 else 0.0
+
+        if interior_bg_std < 14.0:
             patch[glyph_mask] = np.round(bg_med).astype(np.uint8)
         else:
-            # Local biharmonic inpainting on padded crop
+            # Tight padded local biharmonic inpainting for genuine gradient/textured backgrounds
+            pad = 2
+            ox1, oy1 = max(0, x1 - pad), max(0, y1 - pad)
+            ox2, oy2 = min(iw, x2 + pad), min(ih, y2 + pad)
+            outer = arr[oy1:oy2, ox1:ox2]
             full_mask = np.zeros(outer.shape[:2], dtype=bool)
             full_mask[y1 - oy1 : y2 - oy1, x1 - ox1 : x2 - ox1] = glyph_mask
             inpainted = inpaint_biharmonic(outer.astype(np.float64) / 255.0, full_mask, channel_axis=-1)

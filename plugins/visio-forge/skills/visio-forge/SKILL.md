@@ -36,6 +36,12 @@ Local-first, Agent-led pipeline for turning raster images into verified, editabl
 2. **`hybrid`**: Algorithm mechanism plots with axes, labels, tables, plus smooth curves/error ribbons. Structure and text stay native; irregular curve ROIs go through local vectorization.
 3. **`trace`**: Bio/medical illustrations, 3D gradients, and irregular artwork. Use text removal + local `vtracer` (free default) or optional paid cloud API adapter (explicit user opt-in only).
 
+### Dual-Layer Auto-Routing & Proofreading Contract
+
+1. Always run [scripts/probe_image.py](./scripts/probe_image.py) first and follow `recommended_route` (`semantic`, `hybrid` using `hybrid_rois`, or `trace`). Never downgrade `semantic`/`hybrid` block or architecture diagrams to raw `trace`.
+2. Always visually proofread `text-manifest.json` against the source image before compiling: fix OCR spacing, math/Greek symbols, subscripts/superscripts, and ensure legible text contrast.
+3. Automatically escalate `trace` → `hybrid`/`semantic` if L4 visual checks or preview inspection reveal garbled OCR text, box blotches, or blurry traced primitives.
+
 ## User Progress Reporting
 
 Emit at most one concise sentence per stage (no raw logs, paths, or internal stats unless asked):
@@ -44,6 +50,15 @@ Emit at most one concise sentence per stage (no raw logs, paths, or internal sta
 3. `第 3 步，正在规范化并生成可编辑 {Visio / PPT / Visio 与 PPT} 文件。`
 4. `第 4 步，正在预览核对并修正细节。`
 5. `第 5 步，正在保存最终 {Visio / PPT / Visio 与 PPT} 文件。`
+
+## Overlapping Partition → Zoomed Inspection → Stitch → Zoomed QA
+
+For dense or multi-panel figures (automatically triggered when `text_count >= 25`, `edge_density >= 0.055`, extreme aspect ratio, or tiny text `< 16px`):
+
+1. Run [scripts/partition_diagram.py](./scripts/partition_diagram.py) to split the image into overlapping zoomed tiles with **non-occluding outer global pixel coordinate rulers** (`structural_gutters` first, `overlapping_grid` fallback, `single_view` for simple figures).
+2. Inspect every zoomed tile (`tile_XX.png`) and its global-coordinate anchor subset (`tile_XX_anchors.json`) before writing native `semantic`/`hybrid` geometry per tile (`tile_XX_ir.json`, `tile_XX_tm.json`). Do NOT rely on raw `trace` smudging for solid-fill blocks, arrows, or formulas.
+3. Stitch overlapping tiles via [scripts/stitch_tiles_ir.py](./scripts/stitch_tiles_ir.py): deduplicates overlapping shapes/text (keeping the copy furthest from clipped tile edges) and fuses cross-partition connectors meeting in the shared overlap zone.
+4. After compilation, call `render_zoomed_qa_tiles(...)` from `partition_diagram.py` to inspect side-by-side zoomed diff strips (`qa_tile_XX.png`, sorted worst SSIM first) and patch only the weak tiles via `apply_ir_patch.py`.
 
 ## Core Workflow
 
@@ -72,6 +87,6 @@ Deliver silently (headless `Visio.InvisibleApp` / `WithWindow=0` PowerPoint, zer
 ## Key Scripts & References
 
 - References: [references/diagram-ir-schema.md](./references/diagram-ir-schema.md), [references/text-manifest-v2.md](./references/text-manifest-v2.md), [references/pptx-mapping-rules.md](./references/pptx-mapping-rules.md).
-- Shared: [scripts/probe_image.py](./scripts/probe_image.py), [scripts/extract_anchors.py](./scripts/extract_anchors.py), [scripts/measure_primitives.py](./scripts/measure_primitives.py), [scripts/remove_text_local.py](./scripts/remove_text_local.py), [scripts/vectorize.py](./scripts/vectorize.py), [scripts/apply_ir_patch.py](./scripts/apply_ir_patch.py), [scripts/merge_master_svg.py](./scripts/merge_master_svg.py), [scripts/com_utils.py](./scripts/com_utils.py), [scripts/normalize_ir.py](./scripts/normalize_ir.py), [scripts/office_aux_bridge.py](./scripts/office_aux_bridge.py).
+- Shared: [scripts/probe_image.py](./scripts/probe_image.py), [scripts/extract_anchors.py](./scripts/extract_anchors.py), [scripts/partition_diagram.py](./scripts/partition_diagram.py), [scripts/stitch_tiles_ir.py](./scripts/stitch_tiles_ir.py), [scripts/measure_primitives.py](./scripts/measure_primitives.py), [scripts/remove_text_local.py](./scripts/remove_text_local.py), [scripts/vectorize.py](./scripts/vectorize.py), [scripts/apply_ir_patch.py](./scripts/apply_ir_patch.py), [scripts/merge_master_svg.py](./scripts/merge_master_svg.py), [scripts/com_utils.py](./scripts/com_utils.py), [scripts/normalize_ir.py](./scripts/normalize_ir.py), [scripts/office_aux_bridge.py](./scripts/office_aux_bridge.py).
 - Visio: [scripts/export_visio_seed.py](./scripts/export_visio_seed.py), [scripts/ir_to_vsdx.py](./scripts/ir_to_vsdx.py), [scripts/render_vsdx_preview.py](./scripts/render_vsdx_preview.py), [scripts/verify_vsdx.py](./scripts/verify_vsdx.py).
 - PowerPoint: [scripts/export_pptx_seed.py](./scripts/export_pptx_seed.py), [scripts/ir_to_pptx.py](./scripts/ir_to_pptx.py), [scripts/render_pptx_preview.py](./scripts/render_pptx_preview.py), [scripts/verify_pptx.py](./scripts/verify_pptx.py).
