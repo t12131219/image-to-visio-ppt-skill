@@ -1,0 +1,1773 @@
+{
+  "ir": {
+    "schema_version": "1.0",
+    "mode": "semantic",
+    "canvas": {
+      "width_px": 911,
+      "height_px": 777
+    },
+    "elements": [
+      {
+        "id": "cloud_bg",
+        "kind": "container",
+        "shape_type": "rect",
+        "qa_role": "background",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 5,
+        "bbox": [
+          40,
+          28,
+          857,
+          355
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#CCDFE6",
+          "fill_opacity": 1.0,
+          "stroke": "#000000",
+          "stroke_width": 2.2,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "edge_bg",
+        "kind": "container",
+        "shape_type": "rect",
+        "qa_role": "background",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 5,
+        "bbox": [
+          40,
+          480,
+          857,
+          280
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#DEE9E6",
+          "fill_opacity": 1.0,
+          "stroke": "#000000",
+          "stroke_width": 2.2,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "c_slide",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          251,
+          79,
+          233,
+          37
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_c_slide"
+      },
+      {
+        "id": "c_final",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          693,
+          75,
+          171,
+          43
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_c_final"
+      },
+      {
+        "id": "c_pred_data",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          122,
+          144,
+          146,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_c_pred_data"
+      },
+      {
+        "id": "c_confirm",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          390,
+          144,
+          204,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#D8F2D0",
+          "fill_opacity": 1.0,
+          "stroke": "#2E9E44",
+          "stroke_width": 2.8,
+          "dash": "dashed"
+        },
+        "text_ref": "t_c_confirm"
+      },
+      {
+        "id": "c_restore",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          689,
+          144,
+          173,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_c_restore"
+      },
+      {
+        "id": "c_pred_mech",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          122,
+          286,
+          175,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_c_pred_mech"
+      },
+      {
+        "id": "c_train",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          627,
+          288,
+          139,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_c_train"
+      },
+      {
+        "id": "m_freq",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          266,
+          408,
+          296,
+          51
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#D8D8D8",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_m_freq"
+      },
+      {
+        "id": "m_real",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          738,
+          405,
+          149,
+          48
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#D8D8D8",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_m_real"
+      },
+      {
+        "id": "e_samp",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          56,
+          533,
+          168,
+          50
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_e_samp"
+      },
+      {
+        "id": "e_prep",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          249,
+          534,
+          224,
+          49
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_e_prep"
+      },
+      {
+        "id": "e_real",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          500,
+          534,
+          151,
+          49
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_e_real"
+      },
+      {
+        "id": "e_confirm",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          677,
+          556,
+          198,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#D8F2D0",
+          "fill_opacity": 1.0,
+          "stroke": "#2E9E44",
+          "stroke_width": 2.8,
+          "dash": "dashed"
+        },
+        "text_ref": "t_e_confirm"
+      },
+      {
+        "id": "e_pred_mech",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          131,
+          596,
+          172,
+          87
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_e_pred_mech"
+      },
+      {
+        "id": "e_pred_data",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          412,
+          616,
+          215,
+          42
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_e_pred_data"
+      },
+      {
+        "id": "e_slide",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          263,
+          698,
+          230,
+          38
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": null,
+          "stroke_width": 0.0,
+          "dash": "solid"
+        },
+        "text_ref": "t_e_slide"
+      },
+      {
+        "id": "conn_c_pred_up",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            209,
+            286
+          ],
+          [
+            209,
+            231
+          ]
+        ],
+        "style": {
+          "stroke": "#000000",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_pred_mech",
+          "port": "top"
+        },
+        "target": {
+          "shape_id": "c_pred_data",
+          "port": "bottom"
+        }
+      },
+      {
+        "id": "conn_c_pred_conf",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            268,
+            187
+          ],
+          [
+            390,
+            187
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_pred_data",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "c_confirm",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_c_conf_rest",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            594,
+            187
+          ],
+          [
+            689,
+            187
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_confirm",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "c_restore",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_c_rest_fin",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            775,
+            144
+          ],
+          [
+            775,
+            118
+          ]
+        ],
+        "style": {
+          "stroke": "#000000",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_restore",
+          "port": "top"
+        },
+        "target": {
+          "shape_id": "c_final",
+          "port": "bottom"
+        }
+      },
+      {
+        "id": "conn_c_fin_slide",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            693,
+            97
+          ],
+          [
+            484,
+            97
+          ]
+        ],
+        "style": {
+          "stroke": "#000000",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_final",
+          "port": "left"
+        },
+        "target": {
+          "shape_id": "c_slide",
+          "port": "right"
+        }
+      },
+      {
+        "id": "conn_c_slide_pred",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            251,
+            97
+          ],
+          [
+            98,
+            97
+          ],
+          [
+            98,
+            330
+          ],
+          [
+            122,
+            330
+          ]
+        ],
+        "style": {
+          "stroke": "#000000",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_slide",
+          "port": "left"
+        },
+        "target": {
+          "shape_id": "c_pred_mech",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_c_conf_freq",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            492,
+            231
+          ],
+          [
+            492,
+            320
+          ],
+          [
+            414,
+            320
+          ],
+          [
+            414,
+            408
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.6,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_confirm",
+          "port": "bottom"
+        },
+        "target": {
+          "shape_id": "m_freq",
+          "port": "top"
+        }
+      },
+      {
+        "id": "conn_c_conf_train",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            492,
+            231
+          ],
+          [
+            492,
+            265
+          ],
+          [
+            696.5,
+            265
+          ],
+          [
+            696.5,
+            288
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.4,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_confirm",
+          "port": "bottom"
+        },
+        "target": {
+          "shape_id": "c_train",
+          "port": "top"
+        }
+      },
+      {
+        "id": "conn_c_train_pred",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            627,
+            330
+          ],
+          [
+            297,
+            330
+          ]
+        ],
+        "style": {
+          "stroke": "#000000",
+          "stroke_width": 2.4,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "c_train",
+          "port": "left"
+        },
+        "target": {
+          "shape_id": "c_pred_mech",
+          "port": "right"
+        }
+      },
+      {
+        "id": "conn_e_samp_prep",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            224,
+            558
+          ],
+          [
+            249,
+            558
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_samp",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "e_prep",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_e_prep_real",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            473,
+            558
+          ],
+          [
+            500,
+            558
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_prep",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "e_real",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_e_real_conf",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            651,
+            558
+          ],
+          [
+            677,
+            558
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_real",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "e_confirm",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_e_conf_slide",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            776,
+            643
+          ],
+          [
+            776,
+            717
+          ],
+          [
+            493,
+            717
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_confirm",
+          "port": "bottom"
+        },
+        "target": {
+          "shape_id": "e_slide",
+          "port": "right"
+        }
+      },
+      {
+        "id": "conn_e_slide_pred",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            263,
+            717
+          ],
+          [
+            96,
+            717
+          ],
+          [
+            96,
+            640
+          ],
+          [
+            131,
+            640
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_slide",
+          "port": "left"
+        },
+        "target": {
+          "shape_id": "e_pred_mech",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_e_pred_data",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            303,
+            640
+          ],
+          [
+            412,
+            640
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_pred_mech",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "e_pred_data",
+          "port": "left"
+        }
+      },
+      {
+        "id": "conn_e_conf_realup",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            812,
+            556
+          ],
+          [
+            812,
+            453
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.6,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_confirm",
+          "port": "top"
+        },
+        "target": {
+          "shape_id": "m_real",
+          "port": "bottom"
+        }
+      },
+      {
+        "id": "conn_m_real_rest",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            812,
+            405
+          ],
+          [
+            812,
+            231
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.6,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "m_real",
+          "port": "top"
+        },
+        "target": {
+          "shape_id": "c_restore",
+          "port": "bottom"
+        }
+      },
+      {
+        "id": "conn_m_freq_samp",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            266,
+            434
+          ],
+          [
+            140,
+            434
+          ],
+          [
+            140,
+            533
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.4,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "m_freq",
+          "port": "left"
+        },
+        "target": {
+          "shape_id": "e_samp",
+          "port": "top"
+        }
+      },
+      {
+        "id": "conn_e_real_c_conf",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            575.5,
+            534
+          ],
+          [
+            575.5,
+            390
+          ],
+          [
+            492,
+            390
+          ],
+          [
+            492,
+            231
+          ]
+        ],
+        "style": {
+          "stroke": "#1F77B4",
+          "stroke_width": 2.4,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_real",
+          "port": "top"
+        },
+        "target": {
+          "shape_id": "c_confirm",
+          "port": "bottom"
+        }
+      },
+      {
+        "id": "conn_c_pred_rest_g",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "orthogonal",
+        "waypoints": [
+          [
+            268,
+            210
+          ],
+          [
+            340,
+            210
+          ],
+          [
+            340,
+            250
+          ],
+          [
+            640,
+            250
+          ],
+          [
+            640,
+            205
+          ],
+          [
+            689,
+            205
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.4,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        }
+      }
+    ]
+  },
+  "text_manifest": {
+    "schema_version": "2.0",
+    "source_canvas": {
+      "width": 911,
+      "height": 777
+    },
+    "text_elements": [
+      {
+        "id": "t_cloud",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          48,
+          36,
+          110,
+          40
+        ],
+        "anchor": {
+          "h_align": "left",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Cloud",
+            "font_family": "Times New Roman",
+            "font_size_px": 28,
+            "fill": "#111111",
+            "bold": true,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_edge",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          48,
+          486,
+          100,
+          40
+        ],
+        "anchor": {
+          "h_align": "left",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Edge",
+            "font_family": "Times New Roman",
+            "font_size_px": 28,
+            "fill": "#111111",
+            "bold": true,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_slide",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          251,
+          79,
+          233,
+          37
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Slide window",
+            "font_family": "Times New Roman",
+            "font_size_px": 23,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_final",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          693,
+          75,
+          171,
+          43
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Final data",
+            "font_family": "Times New Roman",
+            "font_size_px": 24,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_pred_data",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          122,
+          144,
+          146,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Predicted\ndata",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_confirm",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          390,
+          144,
+          204,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Confirmation\nmechanism",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_restore",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          689,
+          144,
+          173,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Restoration\nmechanism",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_pred_mech",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          122,
+          286,
+          175,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Prediction\nmechanism",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_c_train",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          627,
+          288,
+          139,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Model\ntraining",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_m_freq",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          266,
+          408,
+          296,
+          51
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Modified Frequency",
+            "font_family": "Times New Roman",
+            "font_size_px": 24,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_m_real",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          738,
+          405,
+          149,
+          48
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Real data",
+            "font_family": "Times New Roman",
+            "font_size_px": 24,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_samp",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          56,
+          533,
+          168,
+          50
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Sampling",
+            "font_family": "Times New Roman",
+            "font_size_px": 23,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_prep",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          249,
+          534,
+          224,
+          49
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Proprecessing",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_real",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          500,
+          534,
+          151,
+          49
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Real data",
+            "font_family": "Times New Roman",
+            "font_size_px": 23,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_confirm",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          677,
+          556,
+          198,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Confirmation\nmechanism",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_pred_mech",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          131,
+          596,
+          172,
+          87
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Prediction\nmechanism",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_pred_data",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          412,
+          616,
+          215,
+          42
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Predicted data",
+            "font_family": "Times New Roman",
+            "font_size_px": 21,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_e_slide",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          263,
+          698,
+          230,
+          38
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Slide window",
+            "font_family": "Times New Roman",
+            "font_size_px": 23,
+            "fill": "#000000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "lbl_if_top",
+        "binding": {
+          "mode": "edge_label"
+        },
+        "source_bbox": [
+          423,
+          273,
+          128,
+          38
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "if: Δ > λ",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#C00000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ],
+        "box_style": {
+          "fill": "#FFC4C4"
+        }
+      },
+      {
+        "id": "lbl_if_bot",
+        "binding": {
+          "mode": "edge_label"
+        },
+        "source_bbox": [
+          755,
+          488,
+          128,
+          38
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "if: Δ > λ",
+            "font_family": "Times New Roman",
+            "font_size_px": 22,
+            "fill": "#C00000",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ],
+        "box_style": {
+          "fill": "#FFC4C4"
+        }
+      }
+    ]
+  }
+}

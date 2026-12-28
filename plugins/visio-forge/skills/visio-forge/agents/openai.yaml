@@ -1,0 +1,4 @@
+interface:
+  display_name: "VisioForge (visio-forge)"
+  short_description: "全品类图片转可编辑 Microsoft Visio (.vsdx)，支持双质量档位、OCR 锚点与 Word/PPT 公式矢量桥"
+  default_prompt: "Use $visio-forge to reconstruct this image into an editable Microsoft Visio (.vsdx) file with real Visio COM verification."

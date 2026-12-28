@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "mode": "hybrid",
+  "canvas": {"width_px": 1000, "height_px": 600},
+  "elements": [
+    {
+      "id": "rounded_shadow",
+      "kind": "shape",
+      "shape_type": "round_rect",
+      "qa_role": "node",
+      "origin": "semantic_native",
+      "layer": "layer-shapes",
+      "z_index": 10,
+      "bbox": [100, 140, 320, 220],
+      "corner_radius": 24,
+      "style": {
+        "fill": "#FFF8E7",
+        "stroke": "#D9822B",
+        "stroke_width": 2.5,
+        "shadow": {"color": "#000000", "opacity": 0.25, "offset_x_px": 6, "offset_y_px": 6}
+      }
+    },
+    {
+      "id": "curved_hatch",
+      "kind": "freeform_path",
+      "qa_role": "hatch",
+      "origin": "roi_freeform",
+      "layer": "layer-curves",
+      "z_index": 20,
+      "style": {
+        "hatch": {
+          "pattern": "diagonal_up",
+          "fg": "#1464B4",
+          "fg_opacity": 1.0,
+          "bg": "#C8E6FF",
+          "bg_opacity": 0.4
+        },
+        "stroke": "#1464B4",
+        "stroke_width": 2.0
+      },
+      "subpaths": [
+        {
+          "closed": true,
+          "points": [
+            {"a": [500, 420], "l": [500, 420], "r": [620, 100]},
+            {"a": [900, 420], "l": [780, 100], "r": [900, 420]},
+            {"a": [900, 480], "l": [900, 480], "r": [780, 220]},
+            {"a": [500, 480], "l": [620, 220], "r": [500, 480]}
+          ]
+        }
+      ]
+    }
+  ]
+}

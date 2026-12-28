@@ -1,0 +1,12 @@
+pywin32
+lxml
+Pillow
+numpy
+scipy
+scikit-image
+fonttools
+matplotlib
+rapidocr-onnxruntime
+vtracer
+pytest
+pytest-timeout

@@ -1,0 +1,76 @@
+{
+  "ir": {
+    "schema_version": "1.0",
+    "mode": "semantic",
+    "canvas": {"width_px": 1000, "height_px": 600},
+    "elements": [
+      {
+        "id": "txt_card",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 5,
+        "bbox": [80, 80, 840, 440],
+        "style": {"fill": "#F8F9FA", "stroke": "#CCCCCC", "stroke_width": 1.5}
+      }
+    ]
+  },
+  "text_manifest": {
+    "schema_version": "2.0",
+    "source_canvas": {"width": 1000, "height": 600},
+    "text_elements": [
+      {
+        "id": "t_chem",
+        "binding": {"mode": "standalone"},
+        "source_bbox": [140, 140, 280, 60],
+        "rotation_deg": 0,
+        "runs": [
+          {"text": "H", "font_family": "Times New Roman", "font_size_px": 28, "fill": "#111111", "script": "normal"},
+          {"text": "2", "font_family": "Times New Roman", "font_size_px": 28, "fill": "#111111", "script": "sub"},
+          {"text": "O + 10", "font_family": "Times New Roman", "font_size_px": 28, "fill": "#111111", "script": "normal"},
+          {"text": "-3", "font_family": "Times New Roman", "font_size_px": 28, "fill": "#111111", "script": "sup"}
+        ]
+      },
+      {
+        "id": "t_strike",
+        "binding": {"mode": "standalone"},
+        "source_bbox": [140, 240, 320, 60],
+        "rotation_deg": 0,
+        "runs": [
+          {"text": "deprecated", "font_family": "Arial", "font_size_px": 26, "fill": "#0044CC", "strikethrough": true, "script": "normal"}
+        ]
+      },
+      {
+        "id": "t_mixed",
+        "binding": {"mode": "standalone"},
+        "source_bbox": [140, 340, 360, 60],
+        "rotation_deg": 0,
+        "runs": [
+          {"text": "科研图表 Test ", "font_family": "Microsoft YaHei", "font_size_px": 26, "fill": "#222222", "bold": true},
+          {"text": "x", "font_family": "Times New Roman", "font_size_px": 26, "fill": "#222222", "italic": true},
+          {"text": "2", "font_family": "Times New Roman", "font_size_px": 26, "fill": "#222222", "script": "sup"}
+        ]
+      },
+      {
+        "id": "t_vert",
+        "binding": {"mode": "standalone"},
+        "source_bbox": [650, 240, 220, 50],
+        "rotation_deg": -90,
+        "runs": [
+          {"text": "Components", "font_family": "Arial", "font_size_px": 24, "fill": "#1F77B4", "bold": true}
+        ]
+      },
+      {
+        "id": "t_slant",
+        "binding": {"mode": "standalone"},
+        "source_bbox": [460, 150, 220, 50],
+        "rotation_deg": -15,
+        "runs": [
+          {"text": "Feasible Cone", "font_family": "Times New Roman", "font_size_px": 22, "fill": "#C05000"}
+        ]
+      }
+    ]
+  }
+}

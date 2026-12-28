@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "mode": "semantic",
+  "canvas": {"width_px": 1000, "height_px": 600},
+  "elements": [
+    {
+      "id": "white_box",
+      "kind": "shape",
+      "shape_type": "rect",
+      "qa_role": "background",
+      "origin": "semantic_native",
+      "layer": "layer-bg",
+      "z_index": 1,
+      "bbox": [60, 60, 260, 220],
+      "style": {"fill": "#FFFFFF", "stroke": "#000000", "stroke_width": 2.0}
+    },
+    {
+      "id": "alpha_red",
+      "kind": "shape",
+      "shape_type": "rect",
+      "qa_role": "node",
+      "origin": "semantic_native",
+      "layer": "layer-shapes",
+      "z_index": 10,
+      "bbox": [380, 100, 240, 240],
+      "style": {"fill": "#FF0000", "fill_opacity": 0.5, "stroke": null}
+    },
+    {
+      "id": "alpha_blue",
+      "kind": "shape",
+      "shape_type": "rect",
+      "qa_role": "node",
+      "origin": "semantic_native",
+      "layer": "layer-shapes",
+      "z_index": 20,
+      "bbox": [500, 200, 240, 240],
+      "style": {"fill": "#0000FF", "fill_opacity": 0.5, "stroke": null}
+    },
+    {
+      "id": "rot_dashed_ellipse",
+      "kind": "shape",
+      "shape_type": "ellipse",
+      "qa_role": "decoration",
+      "origin": "semantic_native",
+      "layer": "layer-shapes",
+      "z_index": 30,
+      "bbox": [660, 80, 240, 120],
+      "rotation_deg": -25,
+      "style": {"fill": null, "stroke": "#2E8B63", "stroke_width": 3.0, "dash": "dashed"}
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "mode": "semantic",
+  "canvas": {"width_px": 1000, "height_px": 600},
+  "elements": [
+    {
+      "id": "node_a",
+      "kind": "shape",
+      "shape_type": "round_rect",
+      "qa_role": "node",
+      "origin": "semantic_native",
+      "layer": "layer-shapes",
+      "z_index": 10,
+      "bbox": [100, 150, 200, 100],
+      "corner_radius": 12,
+      "style": {"fill": "#E8F4FA", "stroke": "#1F77B4", "stroke_width": 2.0}
+    },
+    {
+      "id": "node_b",
+      "kind": "shape",
+      "shape_type": "round_rect",
+      "qa_role": "node",
+      "origin": "semantic_native",
+      "layer": "layer-shapes",
+      "z_index": 20,
+      "bbox": [650, 320, 220, 110],
+      "corner_radius": 12,
+      "style": {"fill": "#EDF7F2", "stroke": "#2E8B63", "stroke_width": 2.0}
+    },
+    {
+      "id": "conn_ab",
+      "kind": "connector",
+      "qa_role": "connector",
+      "origin": "semantic_native",
+      "layer": "layer-connectors",
+      "z_index": 30,
+      "routing": "orthogonal",
+      "source": {"shape_id": "node_a", "port": "right"},
+      "target": {"shape_id": "node_b", "port": "left"},
+      "waypoints": [[300, 200], [475, 200], [475, 375], [650, 375]],
+      "style": {"stroke": "#C00000", "stroke_width": 2.5, "dash": "dashed", "end_arrow": "filled_arrow"}
+    }
+  ]
+}

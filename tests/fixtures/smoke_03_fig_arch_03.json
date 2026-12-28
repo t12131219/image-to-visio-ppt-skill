@@ -1,0 +1,2163 @@
+{
+  "ir": {
+    "schema_version": "1.0",
+    "mode": "semantic",
+    "canvas": {
+      "width_px": 1344,
+      "height_px": 756
+    },
+    "elements": [
+      {
+        "id": "lane_comp",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "background",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 5,
+        "bbox": [
+          41,
+          141,
+          1263,
+          368
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#8E9BA8",
+          "stroke_width": 2.0,
+          "dash": "solid"
+        },
+        "corner_radius": 10
+      },
+      {
+        "id": "lane_pipe",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "background",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 5,
+        "bbox": [
+          41,
+          525,
+          1263,
+          192
+        ],
+        "style": {
+          "fill": "#F9FAFC",
+          "fill_opacity": 1.0,
+          "stroke": "#8E9BA8",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10
+      },
+      {
+        "id": "bar_comp",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 15,
+        "bbox": [
+          44,
+          144,
+          38,
+          362
+        ],
+        "style": {
+          "fill": "#E8EDF1",
+          "fill_opacity": 1.0,
+          "stroke": "#9AA5B1",
+          "stroke_width": 1.2,
+          "dash": "solid"
+        },
+        "corner_radius": 6
+      },
+      {
+        "id": "bar_pipe",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 15,
+        "bbox": [
+          44,
+          528,
+          38,
+          186
+        ],
+        "style": {
+          "fill": "#E8EDF1",
+          "fill_opacity": 1.0,
+          "stroke": "#9AA5B1",
+          "stroke_width": 1.2,
+          "dash": "solid"
+        },
+        "corner_radius": 6
+      },
+      {
+        "id": "col_data",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 20,
+        "bbox": [
+          105,
+          175,
+          195,
+          310
+        ],
+        "style": {
+          "fill": "#F1F7F5",
+          "fill_opacity": 1.0,
+          "stroke": "#2E8F7D",
+          "stroke_width": 2.0,
+          "dash": "dashed"
+        },
+        "corner_radius": 12
+      },
+      {
+        "id": "col_codec",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 20,
+        "bbox": [
+          322,
+          175,
+          402,
+          310
+        ],
+        "style": {
+          "fill": "#FFF6ED",
+          "fill_opacity": 1.0,
+          "stroke": "#C87C35",
+          "stroke_width": 2.0,
+          "dash": "dashed"
+        },
+        "corner_radius": 12
+      },
+      {
+        "id": "col_eval",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 20,
+        "bbox": [
+          744,
+          175,
+          336,
+          310
+        ],
+        "style": {
+          "fill": "#F1F4F9",
+          "fill_opacity": 1.0,
+          "stroke": "#3E70A4",
+          "stroke_width": 2.0,
+          "dash": "dashed"
+        },
+        "corner_radius": 12
+      },
+      {
+        "id": "col_rep",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 20,
+        "bbox": [
+          1100,
+          175,
+          186,
+          310
+        ],
+        "style": {
+          "fill": "#FCF1EF",
+          "fill_opacity": 1.0,
+          "stroke": "#CA5237",
+          "stroke_width": 2.0,
+          "dash": "dashed"
+        },
+        "corner_radius": 12
+      },
+      {
+        "id": "h_data",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 140,
+        "bbox": [
+          135,
+          159,
+          131,
+          34
+        ],
+        "style": {
+          "fill": "#2E8F7D",
+          "fill_opacity": 1.0,
+          "stroke": "#2E8F7D",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 16,
+        "text_ref": "t_h_data"
+      },
+      {
+        "id": "h_codec",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 140,
+        "bbox": [
+          446,
+          159,
+          150,
+          34
+        ],
+        "style": {
+          "fill": "#C87C35",
+          "fill_opacity": 1.0,
+          "stroke": "#C87C35",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 16,
+        "text_ref": "t_h_codec"
+      },
+      {
+        "id": "h_eval",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 140,
+        "bbox": [
+          824,
+          159,
+          182,
+          34
+        ],
+        "style": {
+          "fill": "#3E70A4",
+          "fill_opacity": 1.0,
+          "stroke": "#3E70A4",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 16,
+        "text_ref": "t_h_eval"
+      },
+      {
+        "id": "h_rep",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 140,
+        "bbox": [
+          1110,
+          159,
+          163,
+          34
+        ],
+        "style": {
+          "fill": "#CA5237",
+          "fill_opacity": 1.0,
+          "stroke": "#CA5237",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 16,
+        "text_ref": "t_h_rep"
+      },
+      {
+        "id": "d_corpus",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          122,
+          213,
+          160,
+          74
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#318D7C",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_d_corpus"
+      },
+      {
+        "id": "d_tax",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          122,
+          301,
+          160,
+          74
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#318D7C",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_d_tax"
+      },
+      {
+        "id": "d_pool",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          122,
+          403,
+          160,
+          59
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#318D7C",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_d_pool"
+      },
+      {
+        "id": "cd1",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            202,
+            287
+          ],
+          [
+            202,
+            301
+          ]
+        ],
+        "style": {
+          "stroke": "#318D7C",
+          "stroke_width": 1.8,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "cd2",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            202,
+            375
+          ],
+          [
+            202,
+            403
+          ]
+        ],
+        "style": {
+          "stroke": "#318D7C",
+          "stroke_width": 1.8,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "cc_pw",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          339,
+          222,
+          81,
+          53
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_pw"
+      },
+      {
+        "id": "cc_pr",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          433,
+          222,
+          81,
+          53
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_pr"
+      },
+      {
+        "id": "cc_tr",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          527,
+          222,
+          76,
+          53
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_tr"
+      },
+      {
+        "id": "cc_by",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          616,
+          222,
+          91,
+          53
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_by"
+      },
+      {
+        "id": "cc_nu",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          339,
+          291,
+          102,
+          54
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_nu"
+      },
+      {
+        "id": "cc_pt",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          457,
+          291,
+          102,
+          54
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_pt"
+      },
+      {
+        "id": "cc_sy",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          576,
+          291,
+          102,
+          54
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.6,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_sy"
+      },
+      {
+        "id": "cc_uni",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          339,
+          403,
+          368,
+          59
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CC7D33",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_cc_uni"
+      },
+      {
+        "id": "cc_a1",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            390,
+            345
+          ],
+          [
+            500,
+            403
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "cc_a2",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            508,
+            345
+          ],
+          [
+            516,
+            403
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "cc_a3",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            627,
+            345
+          ],
+          [
+            542,
+            403
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "e_fair",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          764,
+          280,
+          137,
+          105
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#3E70A4",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_e_fair"
+      },
+      {
+        "id": "e_met",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          921,
+          280,
+          137,
+          105
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#3E70A4",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_e_met"
+      },
+      {
+        "id": "r_aud",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          1116,
+          245,
+          151,
+          77
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CA5237",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_r_aud"
+      },
+      {
+        "id": "r_cau",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          1116,
+          342,
+          151,
+          77
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#CA5237",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_r_cau"
+      },
+      {
+        "id": "pipe_iso",
+        "kind": "container",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-bg",
+        "z_index": 25,
+        "bbox": [
+          304,
+          558,
+          586,
+          132
+        ],
+        "style": {
+          "fill": "#EDF0F5",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 2.2,
+          "dash": "dashed"
+        },
+        "corner_radius": 14
+      },
+      {
+        "id": "p_load",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          127,
+          579,
+          150,
+          68
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_p_load"
+      },
+      {
+        "id": "p_pre",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          325,
+          579,
+          150,
+          68
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_p_pre"
+      },
+      {
+        "id": "p_cmp",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          523,
+          579,
+          150,
+          68
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_p_cmp"
+      },
+      {
+        "id": "p_post",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          721,
+          579,
+          150,
+          68
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_p_post"
+      },
+      {
+        "id": "p_met",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          919,
+          579,
+          149,
+          68
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_p_met"
+      },
+      {
+        "id": "p_rep",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 120,
+        "bbox": [
+          1117,
+          579,
+          149,
+          68
+        ],
+        "style": {
+          "fill": "#FFFFFF",
+          "fill_opacity": 1.0,
+          "stroke": "#24303F",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "corner_radius": 10,
+        "text_ref": "t_p_rep"
+      },
+      {
+        "id": "pa_0",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            277,
+            613
+          ],
+          [
+            325,
+            613
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "p_load",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "p_pre",
+          "port": "left"
+        }
+      },
+      {
+        "id": "pa_1",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            475,
+            613
+          ],
+          [
+            523,
+            613
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "p_pre",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "p_cmp",
+          "port": "left"
+        }
+      },
+      {
+        "id": "pa_2",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            673,
+            613
+          ],
+          [
+            721,
+            613
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "p_cmp",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "p_post",
+          "port": "left"
+        }
+      },
+      {
+        "id": "pa_3",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            871,
+            613
+          ],
+          [
+            919,
+            613
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "p_post",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "p_met",
+          "port": "left"
+        }
+      },
+      {
+        "id": "pa_4",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            1068,
+            613
+          ],
+          [
+            1117,
+            613
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.0,
+          "dash": "solid",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "p_met",
+          "port": "right"
+        },
+        "target": {
+          "shape_id": "p_rep",
+          "port": "left"
+        }
+      },
+      {
+        "id": "v_data",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            202,
+            462
+          ],
+          [
+            202,
+            579
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.2,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "d_pool",
+          "port": "bottom"
+        },
+        "target": {
+          "shape_id": "p_load",
+          "port": "top"
+        }
+      },
+      {
+        "id": "v_codec",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            598,
+            462
+          ],
+          [
+            598,
+            579
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.2,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "v_eval1",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            832,
+            385
+          ],
+          [
+            832,
+            558
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.2,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        }
+      },
+      {
+        "id": "v_eval2",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            990,
+            385
+          ],
+          [
+            990,
+            579
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.2,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "e_met",
+          "port": "bottom"
+        },
+        "target": {
+          "shape_id": "p_met",
+          "port": "top"
+        }
+      },
+      {
+        "id": "v_rep",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 250,
+        "routing": "straight",
+        "waypoints": [
+          [
+            1191,
+            419
+          ],
+          [
+            1191,
+            579
+          ]
+        ],
+        "style": {
+          "stroke": "#24303F",
+          "stroke_width": 2.2,
+          "dash": "dashed",
+          "end_arrow": "filled_triangle"
+        },
+        "source": {
+          "shape_id": "r_cau",
+          "port": "bottom"
+        },
+        "target": {
+          "shape_id": "p_rep",
+          "port": "top"
+        }
+      }
+    ]
+  },
+  "text_manifest": {
+    "schema_version": "2.0",
+    "source_canvas": {
+      "width": 1344,
+      "height": 756
+    },
+    "text_elements": [
+      {
+        "id": "t_main_title",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          90,
+          42,
+          1164,
+          46
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "TSCompBench (TSCB) Architecture: Modular Components & Execution Pipeline",
+            "font_family": "Segoe UI",
+            "font_size_px": 29,
+            "fill": "#08213C",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_lane_comp",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          -27,
+          305,
+          180,
+          32
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": -90,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Components",
+            "font_family": "Segoe UI",
+            "font_size_px": 18,
+            "fill": "#061526",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_lane_pipe",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          -17,
+          605,
+          160,
+          32
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": -90,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Pipeline",
+            "font_family": "Segoe UI",
+            "font_size_px": 18,
+            "fill": "#061526",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_h_data",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          135,
+          159,
+          131,
+          34
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Data Layer",
+            "font_family": "Segoe UI",
+            "font_size_px": 16.5,
+            "fill": "#FFFFFF",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_h_codec",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          446,
+          159,
+          150,
+          34
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Codec Layer",
+            "font_family": "Segoe UI",
+            "font_size_px": 16.5,
+            "fill": "#FFFFFF",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_h_eval",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          824,
+          159,
+          182,
+          34
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Evaluation Layer",
+            "font_family": "Segoe UI",
+            "font_size_px": 16.5,
+            "fill": "#FFFFFF",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_h_rep",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          1110,
+          159,
+          163,
+          34
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Reporting Layer",
+            "font_family": "Segoe UI",
+            "font_size_px": 16.5,
+            "fill": "#FFFFFF",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_d_corpus",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          122,
+          213,
+          160,
+          74
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Multi-Domain\nCorpus\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "99 Sources · 11 dtypes",
+            "font_family": "Segoe UI",
+            "font_size_px": 11.5,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_d_tax",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          122,
+          301,
+          160,
+          74
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Taxonomy &\n153 Features\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "10+1 Domains",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_d_pool",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          122,
+          403,
+          160,
+          59
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Canonical\nData Pool",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_pw",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          339,
+          222,
+          81,
+          53
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Piecewise\n(23)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_pr",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          433,
+          222,
+          81,
+          53
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Predictive\n& XOR (19)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_tr",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          527,
+          222,
+          76,
+          53
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Transform\n(13)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_by",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          616,
+          222,
+          91,
+          53
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Byte-General\n(12)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_nu",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          339,
+          291,
+          102,
+          54
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Numeric\nCoding (8)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_pt",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          457,
+          291,
+          102,
+          54
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Point\nSelection (8)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_sy",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          576,
+          291,
+          102,
+          54
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Symbol &\nDict (5)",
+            "font_family": "Segoe UI",
+            "font_size_px": 13.5,
+            "fill": "#111111",
+            "bold": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_cc_uni",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          339,
+          403,
+          368,
+          59
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Universal Native Interface\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.5,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "88 Codecs · 7 Families",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.5,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_e_fair",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          764,
+          280,
+          137,
+          105
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Fairness &\nIsolation\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "3-Track · V/TV ·\nParallel/SIMD",
+            "font_family": "Segoe UI",
+            "font_size_px": 11.5,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_e_met",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          921,
+          280,
+          137,
+          105
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Multi-Tier\nMetrics\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Tier 0–4 ·\nError Structure",
+            "font_family": "Segoe UI",
+            "font_size_px": 11.5,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_r_aud",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          1116,
+          245,
+          151,
+          77
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "De-biased Audit\n& Logging",
+            "font_family": "Segoe UI",
+            "font_size_px": 14.5,
+            "fill": "#111111",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_r_cau",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          1116,
+          342,
+          151,
+          77
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Causal Modeling\n& Visualization",
+            "font_family": "Segoe UI",
+            "font_size_px": 14.5,
+            "fill": "#111111",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_pipe_iso",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          450,
+          656,
+          300,
+          26
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Three-Track Isolated Evaluation",
+            "font_family": "Segoe UI",
+            "font_size_px": 14.0,
+            "fill": "#08213C",
+            "bold": true,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_p_load",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          127,
+          579,
+          150,
+          68
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Data Loader\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Type-Preserving",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_p_pre",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          325,
+          579,
+          150,
+          68
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Pre-Processing\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Compat & Plan",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_p_cmp",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          523,
+          579,
+          150,
+          68
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Compression\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Encode & Recover",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_p_post",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          721,
+          579,
+          150,
+          68
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Post-Processing\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Integrity & Align",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_p_met",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          919,
+          579,
+          149,
+          68
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Metrics\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Tier 0–4",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      },
+      {
+        "id": "t_p_rep",
+        "binding": {
+          "mode": "shape_interior"
+        },
+        "source_bbox": [
+          1117,
+          579,
+          149,
+          68
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0,
+        "line_height": 1.15,
+        "z_index": 400,
+        "runs": [
+          {
+            "text": "Report\n",
+            "font_family": "Segoe UI",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": true
+          },
+          {
+            "text": "Audit & Insights",
+            "font_family": "Segoe UI",
+            "font_size_px": 12.0,
+            "fill": "#555555"
+          }
+        ]
+      }
+    ]
+  }
+}

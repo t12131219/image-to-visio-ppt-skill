@@ -1,0 +1,22 @@
+# Local reference & scratch directories (not committed)
+cell_su7/
+Pictures/
+outputs/
+.agents/
+_tmp_*/
+
+# Python & pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.tmp
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

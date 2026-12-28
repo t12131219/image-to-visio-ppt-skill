@@ -1,0 +1,30 @@
+{
+  "name": "visio-forge",
+  "version": "0.1.0",
+  "description": "Reconstruct raster scientific, architecture, timeline, and illustration images into editable Microsoft Visio (.vsdx) diagrams with Agent-led modeling, OCR anchor assistance, and Word/PPT vector formula bridge.",
+  "author": {
+    "name": "Visio-skill"
+  },
+  "license": "MIT",
+  "keywords": [
+    "visio",
+    "vsdx",
+    "scientific-figure",
+    "vector",
+    "diagram",
+    "codex-skill",
+    "antigravity-skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "VisioForge (visio-forge)",
+    "shortDescription": "全品类图片转可编辑 Microsoft Visio (.vsdx)，支持双质量档位与真机校验",
+    "longDescription": "Convert PNG/JPG/WebP diagrams, architectures, mechanism plots, dense timelines, and illustrations into native editable Microsoft Visio (.vsdx) files. Supports fidelity_first (default) and editability_first profiles, local rapidocr anchors, vtracer vectorization, and optional Word/PPT vector equation bridge.",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use visio-forge to convert this image into a faithful, editable Microsoft Visio (.vsdx) file."
+  }
+}

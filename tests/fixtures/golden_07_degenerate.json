@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "mode": "hybrid",
+  "canvas": {"width_px": 1000, "height_px": 600},
+  "elements": [
+    {
+      "id": "h_zero_line",
+      "kind": "connector",
+      "qa_role": "decoration",
+      "origin": "semantic_native",
+      "layer": "layer-connectors",
+      "z_index": 10,
+      "routing": "straight",
+      "waypoints": [[100, 150], [800, 150]],
+      "style": {"stroke": "#222222", "stroke_width": 2.0}
+    },
+    {
+      "id": "v_zero_line",
+      "kind": "connector",
+      "qa_role": "decoration",
+      "origin": "semantic_native",
+      "layer": "layer-connectors",
+      "z_index": 11,
+      "routing": "straight",
+      "waypoints": [[250, 80], [250, 520]],
+      "style": {"stroke": "#222222", "stroke_width": 2.0}
+    },
+    {
+      "id": "tiny_seg",
+      "kind": "connector",
+      "qa_role": "decoration",
+      "origin": "semantic_native",
+      "layer": "layer-connectors",
+      "z_index": 12,
+      "routing": "straight",
+      "waypoints": [[400, 200], [400.6, 200.4]],
+      "style": {"stroke": "#FF0000", "stroke_width": 1.0}
+    },
+    {
+      "id": "open_bezier",
+      "kind": "freeform_path",
+      "qa_role": "curve",
+      "origin": "roi_freeform",
+      "layer": "layer-curves",
+      "z_index": 15,
+      "style": {"fill": "#000000", "stroke": "#0066CC", "stroke_width": 3.0},
+      "subpaths": [
+        {
+          "closed": false,
+          "points": [
+            {"a": [350, 420], "l": [350, 420], "r": [500, 180]},
+            {"a": [820, 420], "l": [680, 180], "r": [820, 420]}
+          ]
+        }
+      ]
+    }
+  ]
+}

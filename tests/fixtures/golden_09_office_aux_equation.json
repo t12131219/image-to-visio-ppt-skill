@@ -1,0 +1,49 @@
+{
+  "ir": {
+    "schema_version": "1.0",
+    "mode": "hybrid",
+    "canvas": {"width_px": 1000, "height_px": 600},
+    "elements": [
+      {
+        "id": "eq_frame",
+        "kind": "shape",
+        "shape_type": "round_rect",
+        "qa_role": "container",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 5,
+        "bbox": [180, 160, 640, 260],
+        "corner_radius": 16,
+        "style": {"fill": "#F4F7FB", "stroke": "#336699", "stroke_width": 2.0}
+      },
+      {
+        "id": "omml_eq_1",
+        "kind": "aux_vector",
+        "aux_kind": "omml_equation",
+        "qa_role": "decoration",
+        "origin": "office_aux_vector",
+        "layer": "layer-annotations",
+        "z_index": 50,
+        "bbox": [260, 210, 480, 140],
+        "linear_math": "a = (b + c) / d",
+        "latex": "a = \\frac{b + c}{d}",
+        "font_size_px": 36,
+        "color": "#111111"
+      }
+    ]
+  },
+  "text_manifest": {
+    "schema_version": "2.0",
+    "source_canvas": {"width": 1000, "height": 600},
+    "text_elements": [
+      {
+        "id": "eq_caption",
+        "binding": {"mode": "standalone"},
+        "source_bbox": [300, 460, 400, 45],
+        "runs": [
+          {"text": "OMML Vector Equation", "font_family": "Arial", "font_size_px": 22, "fill": "#333333"}
+        ]
+      }
+    ]
+  }
+}
