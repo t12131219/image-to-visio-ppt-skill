@@ -1464,3 +1464,241 @@ def vectorize_rgba_sprite_to_group(
         origin="roi_freeform",
         layer="layer-curves",
     )
+
+
+# ---------------------------------------------------------------------------
+# Universal Scientific Diagram Primitives (Axes, Right-Angle, Bracket Bus, Waves)
+# ---------------------------------------------------------------------------
+
+def build_axis_ticks_elements(
+    id_prefix: str,
+    origin_xy: tuple[float, float],
+    x_len: float,
+    y_len: float,
+    *,
+    x_ticks: list[tuple[float, str]] | None = None,
+    y_ticks: list[tuple[float, str]] | None = None,
+    stroke: str = "#111827",
+    stroke_width: float = 1.4,
+    tick_len: float = 4.5,
+    x_arrow: bool = False,
+    y_arrow: bool = False,
+    font_family: str = "Times New Roman",
+    font_size_px: float = 13.0,
+    z_index: int = 120,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Emit (ir_elements, text_elements) for crisp X/Y axes with optional ticks & labels.
+
+    `x_ticks`: list of `(frac_0_to_1, label_text)` along +X from `origin_xy`.
+    `y_ticks`: list of `(frac_0_to_1, label_text)` upward (-Y in screen px) from `origin_xy`.
+    """
+    ox, oy = float(origin_xy[0]), float(origin_xy[1])
+    els: list[dict[str, Any]] = [
+        _mk_conn(
+            f"{id_prefix}_x", [(ox, oy), (ox + x_len, oy)],
+            stroke=stroke, stroke_width=stroke_width,
+            end_arrow="triangle" if x_arrow else "none", z_index=z_index,
+        ),
+        _mk_conn(
+            f"{id_prefix}_y", [(ox, oy), (ox, oy - y_len)],
+            stroke=stroke, stroke_width=stroke_width,
+            end_arrow="triangle" if y_arrow else "none", z_index=z_index,
+        ),
+    ]
+    txts: list[dict[str, Any]] = []
+    for i, (frac, lbl) in enumerate(x_ticks or []):
+        tx = ox + x_len * float(frac)
+        els.append(_mk_conn(f"{id_prefix}_xt{i}", [(tx, oy), (tx, oy + tick_len)], stroke=stroke, stroke_width=max(1.0, stroke_width * 0.8), z_index=z_index + 1))
+        if lbl:
+            tw = max(18.0, len(lbl) * font_size_px * 0.65 + 4.0)
+            txts.append({
+                "id": f"{id_prefix}_xl{i}",
+                "binding": {"mode": "standalone"},
+                "source_bbox": [round(tx - tw * 0.5, 2), round(oy + tick_len + 2.0, 2), round(tw, 2), round(font_size_px * 1.35, 2)],
+                "anchor": {"h_align": "center", "v_align": "top"},
+                "rotation_deg": 0.0,
+                "z_index": z_index + 200 + i,
+                "runs": [{"text": lbl, "font_family": font_family, "font_size_px": font_size_px, "fill": stroke, "bold": False, "italic": False, "script": "normal"}],
+            })
+    for i, (frac, lbl) in enumerate(y_ticks or []):
+        ty = oy - y_len * float(frac)
+        els.append(_mk_conn(f"{id_prefix}_yt{i}", [(ox - tick_len, ty), (ox, ty)], stroke=stroke, stroke_width=max(1.0, stroke_width * 0.8), z_index=z_index + 1))
+        if lbl:
+            tw = max(22.0, len(lbl) * font_size_px * 0.65 + 6.0)
+            th = font_size_px * 1.3
+            txts.append({
+                "id": f"{id_prefix}_yl{i}",
+                "binding": {"mode": "standalone"},
+                "source_bbox": [round(ox - tick_len - 3.0 - tw, 2), round(ty - th * 0.5, 2), round(tw, 2), round(th, 2)],
+                "anchor": {"h_align": "right", "v_align": "middle"},
+                "rotation_deg": 0.0,
+                "z_index": z_index + 250 + i,
+                "runs": [{"text": lbl, "font_family": font_family, "font_size_px": font_size_px, "fill": stroke, "bold": False, "italic": False, "script": "normal"}],
+            })
+    return els, txts
+
+
+def build_right_angle_marker_element(
+    el_id: str,
+    corner_xy: tuple[float, float],
+    *,
+    size: float = 9.0,
+    dx_sign: float = -1.0,
+    dy_sign: float = -1.0,
+    stroke: str = "#334155",
+    stroke_width: float = 1.3,
+    z_index: int = 160,
+) -> dict[str, Any]:
+    """Crisp perpendicular corner square (∟) anchored at `corner_xy`."""
+    cx, cy = float(corner_xy[0]), float(corner_xy[1])
+    sx = size * (1.0 if dx_sign >= 0 else -1.0)
+    sy = size * (1.0 if dy_sign >= 0 else -1.0)
+    pts = [(cx + sx, cy), (cx + sx, cy + sy), (cx, cy + sy)]
+    return _mk_path(el_id, _poly_subpath(pts, closed=False), fill=None, stroke=stroke, stroke_width=stroke_width, z_index=z_index)
+
+
+def build_bracket_bus_connectors(
+    id_prefix: str,
+    src_points: list[tuple[float, float]],
+    bus_y: float,
+    target_xy: tuple[float, float],
+    *,
+    stroke: str = "#1E293B",
+    stroke_width: float = 1.6,
+    end_arrow: str = "triangle",
+    z_index: int = 150,
+) -> list[dict[str, Any]]:
+    """Multi-branch converging square-bracket bus combining multiple vertical drops into one arrow."""
+    if not src_points:
+        return []
+    els: list[dict[str, Any]] = []
+    xs = [float(p[0]) for p in src_points]
+    for i, (px, py) in enumerate(src_points):
+        els.append(_mk_conn(f"{id_prefix}_d{i}", [(float(px), float(py)), (float(px), float(bus_y))], stroke=stroke, stroke_width=stroke_width, z_index=z_index))
+    if len(xs) >= 2:
+        els.append(_mk_conn(f"{id_prefix}_bar", [(min(xs), float(bus_y)), (max(xs), float(bus_y))], stroke=stroke, stroke_width=stroke_width, z_index=z_index + 1))
+    els.append(_mk_conn(f"{id_prefix}_out", [(float(target_xy[0]), float(bus_y)), (float(target_xy[0]), float(target_xy[1]))], stroke=stroke, stroke_width=stroke_width, end_arrow=end_arrow, z_index=z_index + 2))
+    return els
+
+
+def build_damped_wave_element(
+    el_id: str,
+    bbox: list[float],
+    *,
+    cycles: float = 6.5,
+    stroke: str = "#2F855A",
+    stroke_width: float = 1.8,
+    samples: int = 96,
+    z_index: int = 150,
+) -> dict[str, Any]:
+    """Smooth parametric damped oscillation / wavelet residual curve inside `bbox`."""
+    x, y, w, h = (float(v) for v in bbox)
+    cy = y + h * 0.5
+    amp_max = h * 0.44
+    pts: list[tuple[float, float]] = []
+    for k in range(max(16, int(samples))):
+        t = k / float(max(16, int(samples)) - 1)
+        # Gaussian-enveloped sinusoid peaking near center
+        env = math.exp(-((t - 0.5) / 0.28) ** 2)
+        val = env * math.sin(2.0 * math.pi * cycles * t)
+        pts.append((x + t * w, cy - val * amp_max))
+    return _mk_path(el_id, _poly_subpath(pts, closed=False), fill=None, stroke=stroke, stroke_width=stroke_width, z_index=z_index, qa_role="curve")
+
+
+class PlotFrame:
+    """Exact linear data-to-pixel coordinate frame for quantitative plots, bars & curves."""
+
+    def __init__(
+        self,
+        bbox: list[float],
+        x_domain: tuple[float, float],
+        y_domain: tuple[float, float],
+    ) -> None:
+        self.x, self.y, self.w, self.h = (float(v) for v in bbox)
+        self.x0, self.x1 = float(x_domain[0]), float(x_domain[1])
+        self.y0, self.y1 = float(y_domain[0]), float(y_domain[1])
+
+    def px_x(self, vx: float) -> float:
+        span = self.x1 - self.x0
+        t = 0.0 if abs(span) < 1e-9 else (float(vx) - self.x0) / span
+        return self.x + t * self.w
+
+    def px_y(self, vy: float) -> float:
+        span = self.y1 - self.y0
+        t = 0.0 if abs(span) < 1e-9 else (float(vy) - self.y0) / span
+        return (self.y + self.h) - t * self.h
+
+    def pt(self, vx: float, vy: float) -> tuple[float, float]:
+        return (round(self.px_x(vx), 2), round(self.px_y(vy), 2))
+
+    def bar_bbox(
+        self,
+        x_center: float,
+        y_val: float,
+        bar_width_px: float,
+        *,
+        y_base: float = 0.0,
+    ) -> list[float]:
+        cx = self.px_x(x_center)
+        yv = self.px_y(y_val)
+        yb = self.px_y(y_base)
+        top = min(yv, yb)
+        bh = max(0.5, abs(yb - yv))
+        return [round(cx - bar_width_px * 0.5, 2), round(top, 2), round(bar_width_px, 2), round(bh, 2)]
+
+    def axis_elements_and_ticks(
+        self,
+        id_prefix: str,
+        *,
+        closed_box: bool = False,
+        x_ticks: list[tuple[float, str]] | None = None,
+        y_ticks: list[tuple[float, str]] | None = None,
+        stroke: str = "#111827",
+        stroke_width: float = 1.4,
+        tick_len: float = 4.5,
+        x_arrow: bool = False,
+        y_arrow: bool = False,
+        font_family: str = "Times New Roman",
+        font_size_px: float = 12.5,
+        z_index: int = 120,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        els: list[dict[str, Any]] = []
+        txts: list[dict[str, Any]] = []
+        if closed_box:
+            els.append(_mk_shape(f"{id_prefix}_box", self.x, self.y, self.w, self.h, fill=None, stroke=stroke, stroke_width=stroke_width, z_index=z_index, qa_role="container"))
+        else:
+            els.append(_mk_conn(f"{id_prefix}_x", [(self.x, self.y + self.h), (self.x + self.w, self.y + self.h)], stroke=stroke, stroke_width=stroke_width, end_arrow="triangle" if x_arrow else "none", z_index=z_index))
+            els.append(_mk_conn(f"{id_prefix}_y", [(self.x, self.y + self.h), (self.x, self.y)], stroke=stroke, stroke_width=stroke_width, end_arrow="triangle" if y_arrow else "none", z_index=z_index))
+
+        for i, (vx, lbl) in enumerate(x_ticks or []):
+            tx = self.px_x(vx)
+            by = self.y + self.h
+            els.append(_mk_conn(f"{id_prefix}_xt{i}", [(tx, by), (tx, by + tick_len)], stroke=stroke, stroke_width=max(1.0, stroke_width * 0.8), z_index=z_index + 1))
+            if lbl:
+                tw = max(18.0, len(lbl) * font_size_px * 0.65 + 4.0)
+                txts.append({
+                    "id": f"{id_prefix}_xl{i}",
+                    "binding": {"mode": "standalone"},
+                    "source_bbox": [round(tx - tw * 0.5, 2), round(by + tick_len + 1.5, 2), round(tw, 2), round(font_size_px * 1.35, 2)],
+                    "anchor": {"h_align": "center", "v_align": "top"},
+                    "rotation_deg": 0.0,
+                    "z_index": z_index + 200 + i,
+                    "runs": [{"text": lbl, "font_family": font_family, "font_size_px": font_size_px, "fill": stroke, "bold": False, "italic": False, "script": "normal"}],
+                })
+
+        for i, (vy, lbl) in enumerate(y_ticks or []):
+            ty = self.px_y(vy)
+            els.append(_mk_conn(f"{id_prefix}_yt{i}", [(self.x - tick_len, ty), (self.x, ty)], stroke=stroke, stroke_width=max(1.0, stroke_width * 0.8), z_index=z_index + 1))
+            if lbl:
+                tw = max(22.0, len(lbl) * font_size_px * 0.65 + 6.0)
+                th = font_size_px * 1.3
+                txts.append({
+                    "id": f"{id_prefix}_yl{i}",
+                    "binding": {"mode": "standalone"},
+                    "source_bbox": [round(self.x - tick_len - 3.0 - tw, 2), round(ty - th * 0.5, 2), round(tw, 2), round(th, 2)],
+                    "anchor": {"h_align": "right", "v_align": "middle"},
+                    "rotation_deg": 0.0,
+                    "z_index": z_index + 250 + i,
+                    "runs": [{"text": lbl, "font_family": font_family, "font_size_px": font_size_px, "fill": stroke, "bold": False, "italic": False, "script": "normal"}],
+                })
+        return els, txts

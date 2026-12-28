@@ -62,10 +62,10 @@
         "layer": "layer-bg",
         "z_index": 15,
         "bbox": [
-          44,
-          144,
-          38,
-          362
+          41,
+          141,
+          48.0,
+          368
         ],
         "style": {
           "fill": "#E8EDF1",
@@ -85,10 +85,10 @@
         "layer": "layer-bg",
         "z_index": 15,
         "bbox": [
-          44,
-          528,
-          38,
-          186
+          41,
+          525,
+          48.0,
+          192
         ],
         "style": {
           "fill": "#E8EDF1",
@@ -118,7 +118,7 @@
           "fill_opacity": 1.0,
           "stroke": "#2E8F7D",
           "stroke_width": 2.0,
-          "dash": "dashed"
+          "dash": "short_dash"
         },
         "corner_radius": 12
       },
@@ -141,7 +141,7 @@
           "fill_opacity": 1.0,
           "stroke": "#C87C35",
           "stroke_width": 2.0,
-          "dash": "dashed"
+          "dash": "short_dash"
         },
         "corner_radius": 12
       },
@@ -164,7 +164,7 @@
           "fill_opacity": 1.0,
           "stroke": "#3E70A4",
           "stroke_width": 2.0,
-          "dash": "dashed"
+          "dash": "short_dash"
         },
         "corner_radius": 12
       },
@@ -187,7 +187,7 @@
           "fill_opacity": 1.0,
           "stroke": "#CA5237",
           "stroke_width": 2.0,
-          "dash": "dashed"
+          "dash": "short_dash"
         },
         "corner_radius": 12
       },
@@ -360,31 +360,6 @@
         "text_ref": "t_d_pool"
       },
       {
-        "id": "cd1",
-        "kind": "connector",
-        "qa_role": "connector",
-        "origin": "semantic_native",
-        "layer": "layer-connectors",
-        "z_index": 250,
-        "routing": "straight",
-        "waypoints": [
-          [
-            202,
-            287
-          ],
-          [
-            202,
-            301
-          ]
-        ],
-        "style": {
-          "stroke": "#318D7C",
-          "stroke_width": 1.8,
-          "dash": "solid",
-          "end_arrow": "filled_triangle"
-        }
-      },
-      {
         "id": "cd2",
         "kind": "connector",
         "qa_role": "connector",
@@ -403,7 +378,7 @@
           ]
         ],
         "style": {
-          "stroke": "#318D7C",
+          "stroke": "#1E293B",
           "stroke_width": 1.8,
           "dash": "solid",
           "end_arrow": "filled_triangle"
@@ -514,7 +489,7 @@
         "layer": "layer-shapes",
         "z_index": 120,
         "bbox": [
-          339,
+          355.0,
           291,
           102,
           54
@@ -538,7 +513,7 @@
         "layer": "layer-shapes",
         "z_index": 120,
         "bbox": [
-          457,
+          472.0,
           291,
           102,
           54
@@ -562,7 +537,7 @@
         "layer": "layer-shapes",
         "z_index": 120,
         "bbox": [
-          576,
+          589.0,
           291,
           102,
           54
@@ -611,12 +586,12 @@
         "routing": "straight",
         "waypoints": [
           [
-            390,
-            345
+            406.0,
+            345.0
           ],
           [
-            500,
-            403
+            448.0,
+            403.0
           ]
         ],
         "style": {
@@ -636,12 +611,12 @@
         "routing": "straight",
         "waypoints": [
           [
-            508,
-            345
+            523.0,
+            345.0
           ],
           [
-            516,
-            403
+            523.0,
+            403.0
           ]
         ],
         "style": {
@@ -661,12 +636,12 @@
         "routing": "straight",
         "waypoints": [
           [
-            627,
-            345
+            640.0,
+            345.0
           ],
           [
-            542,
-            403
+            598.0,
+            403.0
           ]
         ],
         "style": {
@@ -791,7 +766,7 @@
           "fill_opacity": 1.0,
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed"
+          "dash": "short_dash"
         },
         "corner_radius": 14
       },
@@ -1125,7 +1100,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         },
         "source": {
@@ -1158,7 +1133,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
@@ -1183,7 +1158,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
@@ -1208,7 +1183,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         },
         "source": {
@@ -1241,7 +1216,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         },
         "source": {
@@ -1314,8 +1289,8 @@
             "text": "Components",
             "font_family": "Segoe UI",
             "font_size_px": 18,
-            "fill": "#061526",
-            "bold": true,
+            "fill": "#334155",
+            "bold": false,
             "script": "normal"
           }
         ]
@@ -1343,8 +1318,8 @@
             "text": "Pipeline",
             "font_family": "Segoe UI",
             "font_size_px": 18,
-            "fill": "#061526",
-            "bold": true,
+            "fill": "#334155",
+            "bold": false,
             "script": "normal"
           }
         ]
@@ -1487,15 +1462,15 @@
           {
             "text": "Multi-Domain\nCorpus\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "99 Sources · 11 dtypes",
             "font_family": "Segoe UI",
-            "font_size_px": 11.5,
-            "fill": "#555555"
+            "font_size_px": 12.5,
+            "fill": "#334155"
           }
         ]
       },
@@ -1521,15 +1496,15 @@
           {
             "text": "Taxonomy &\n153 Features\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "10+1 Domains",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       },
@@ -1555,7 +1530,7 @@
           {
             "text": "Canonical\nData Pool",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true,
             "script": "normal"
@@ -1584,7 +1559,7 @@
           {
             "text": "Piecewise\n(23)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1613,7 +1588,7 @@
           {
             "text": "Predictive\n& XOR (19)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1642,7 +1617,7 @@
           {
             "text": "Transform\n(13)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1671,7 +1646,7 @@
           {
             "text": "Byte-General\n(12)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1684,7 +1659,7 @@
           "mode": "shape_interior"
         },
         "source_bbox": [
-          339,
+          355.0,
           291,
           102,
           54
@@ -1700,7 +1675,7 @@
           {
             "text": "Numeric\nCoding (8)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1713,7 +1688,7 @@
           "mode": "shape_interior"
         },
         "source_bbox": [
-          457,
+          472.0,
           291,
           102,
           54
@@ -1729,7 +1704,7 @@
           {
             "text": "Point\nSelection (8)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1742,7 +1717,7 @@
           "mode": "shape_interior"
         },
         "source_bbox": [
-          576,
+          589.0,
           291,
           102,
           54
@@ -1758,7 +1733,7 @@
           {
             "text": "Symbol &\nDict (5)",
             "font_family": "Segoe UI",
-            "font_size_px": 13.5,
+            "font_size_px": 14.5,
             "fill": "#111111",
             "bold": false,
             "script": "normal"
@@ -1794,8 +1769,8 @@
           {
             "text": "88 Codecs · 7 Families",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
-            "fill": "#555555"
+            "font_size_px": 13.5,
+            "fill": "#334155"
           }
         ]
       },
@@ -1821,15 +1796,15 @@
           {
             "text": "Fairness &\nIsolation\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "3-Track · V/TV ·\nParallel/SIMD",
             "font_family": "Segoe UI",
-            "font_size_px": 11.5,
-            "fill": "#555555"
+            "font_size_px": 12.5,
+            "fill": "#334155"
           }
         ]
       },
@@ -1855,15 +1830,15 @@
           {
             "text": "Multi-Tier\nMetrics\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Tier 0–4 ·\nError Structure",
             "font_family": "Segoe UI",
-            "font_size_px": 11.5,
-            "fill": "#555555"
+            "font_size_px": 12.5,
+            "fill": "#334155"
           }
         ]
       },
@@ -1889,7 +1864,7 @@
           {
             "text": "De-biased Audit\n& Logging",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": true,
             "script": "normal"
@@ -1918,7 +1893,7 @@
           {
             "text": "Causal Modeling\n& Visualization",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": true,
             "script": "normal"
@@ -1947,7 +1922,7 @@
           {
             "text": "Three-Track Isolated Evaluation",
             "font_family": "Segoe UI",
-            "font_size_px": 14.0,
+            "font_size_px": 15.0,
             "fill": "#08213C",
             "bold": true,
             "script": "normal"
@@ -1976,15 +1951,15 @@
           {
             "text": "Data Loader\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Type-Preserving",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       },
@@ -2010,15 +1985,15 @@
           {
             "text": "Pre-Processing\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Compat & Plan",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       },
@@ -2044,15 +2019,15 @@
           {
             "text": "Compression\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Encode & Recover",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       },
@@ -2078,15 +2053,15 @@
           {
             "text": "Post-Processing\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Integrity & Align",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       },
@@ -2112,15 +2087,15 @@
           {
             "text": "Metrics\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Tier 0–4",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       },
@@ -2146,15 +2121,15 @@
           {
             "text": "Report\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#111111",
             "bold": true
           },
           {
             "text": "Audit & Insights",
             "font_family": "Segoe UI",
-            "font_size_px": 12.0,
-            "fill": "#555555"
+            "font_size_px": 13.0,
+            "fill": "#334155"
           }
         ]
       }

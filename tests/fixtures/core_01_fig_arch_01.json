@@ -145,7 +145,7 @@
           ],
           [
             229,
-            160
+            138
           ]
         ],
         "style": {
@@ -170,7 +170,7 @@
           ],
           [
             229,
-            190
+            212
           ]
         ],
         "style": {
@@ -238,11 +238,27 @@
         "layer": "layer-curves",
         "z_index": 15,
         "style": {
-          "fill": "#DFEDF7",
+          "fill": null,
           "fill_opacity": 1.0,
           "stroke": null,
           "stroke_width": 0,
-          "dash": "solid"
+          "dash": "solid",
+          "fill_gradient": {
+            "kind": "linear",
+            "angle_deg": 0.0,
+            "stops": [
+              {
+                "offset": 0.0,
+                "color": "#F0F6FC",
+                "opacity": 1.0
+              },
+              {
+                "offset": 1.0,
+                "color": "#CBE0F4",
+                "opacity": 1.0
+              }
+            ]
+          }
         },
         "subpaths": [
           {
@@ -370,7 +386,7 @@
           "fill_opacity": 1.0,
           "stroke": "#1A2634",
           "stroke_width": 2.5,
-          "dash": "dashed"
+          "dash": "short_dash"
         },
         "corner_radius": 14
       },
@@ -783,11 +799,11 @@
         "waypoints": [
           [
             278,
-            562
+            562.0
           ],
           [
             330,
-            578
+            562.0
           ]
         ],
         "style": {
@@ -808,11 +824,11 @@
         "waypoints": [
           [
             278,
-            603
+            603.0
           ],
           [
             330,
-            603
+            603.0
           ]
         ],
         "style": {
@@ -833,11 +849,11 @@
         "waypoints": [
           [
             278,
-            645
+            645.0
           ],
           [
             330,
-            635
+            645.0
           ]
         ],
         "style": {
@@ -858,11 +874,11 @@
         "waypoints": [
           [
             278,
-            687
+            687.0
           ],
           [
             330,
-            670
+            687.0
           ]
         ],
         "style": {
@@ -883,11 +899,11 @@
         "waypoints": [
           [
             590,
-            580
+            580.0
           ],
           [
             538,
-            590
+            580.0
           ]
         ],
         "style": {
@@ -908,11 +924,11 @@
         "waypoints": [
           [
             590,
-            624
+            624.0
           ],
           [
             538,
-            624
+            624.0
           ]
         ],
         "style": {
@@ -933,11 +949,11 @@
         "waypoints": [
           [
             590,
-            668
+            668.0
           ],
           [
             538,
-            655
+            668.0
           ]
         ],
         "style": {
@@ -1018,7 +1034,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
@@ -1033,7 +1049,7 @@
         "waypoints": [
           [
             722,
-            241
+            265.0
           ],
           [
             722,
@@ -1043,7 +1059,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
@@ -1058,7 +1074,7 @@
         "waypoints": [
           [
             890,
-            241
+            265.0
           ],
           [
             890,
@@ -1068,7 +1084,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
@@ -1082,18 +1098,18 @@
         "routing": "straight",
         "waypoints": [
           [
-            527,
-            493
+            527.0,
+            488.0
           ],
           [
-            527,
-            445
+            527.0,
+            412.0
           ]
         ],
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
@@ -1118,7 +1134,7 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.2,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       }
@@ -1248,7 +1264,7 @@
           {
             "text": "(99 Sources · 11 dtypes)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#333333"
           }
         ]
@@ -1282,7 +1298,7 @@
           {
             "text": "(10+1 Domains · 153 Metrics)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#333333"
           }
         ]
@@ -1316,7 +1332,7 @@
           {
             "text": "(3-Track · V/TV · Parallel/SIMD)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#333333"
           }
         ]
@@ -1350,7 +1366,7 @@
           {
             "text": "(Tier 0–4 · Error Structure)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#333333"
           }
         ]
@@ -1437,14 +1453,14 @@
           {
             "text": "Data Loader\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#081C30",
-            "bold": true
+            "bold": false
           },
           {
             "text": "(Type-Preserving)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#1A2F42"
           }
         ]
@@ -1471,14 +1487,14 @@
           {
             "text": "Pre-Processing\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#081C30",
-            "bold": true
+            "bold": false
           },
           {
             "text": "(Compat & Plan)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#1A2F42"
           }
         ]
@@ -1505,14 +1521,14 @@
           {
             "text": "Compression\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#081C30",
-            "bold": true
+            "bold": false
           },
           {
             "text": "(Encode & Recover)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#1A2F42"
           }
         ]
@@ -1539,14 +1555,14 @@
           {
             "text": "Post-Processing\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#081C30",
-            "bold": true
+            "bold": false
           },
           {
             "text": "(Integrity & Align)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#1A2F42"
           }
         ]
@@ -1573,14 +1589,14 @@
           {
             "text": "Metrics\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#081C30",
-            "bold": true
+            "bold": false
           },
           {
             "text": "(Tier 0–4)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#1A2F42"
           }
         ]
@@ -1607,14 +1623,14 @@
           {
             "text": "Report\n",
             "font_family": "Segoe UI",
-            "font_size_px": 15.0,
+            "font_size_px": 16.0,
             "fill": "#081C30",
-            "bold": true
+            "bold": false
           },
           {
             "text": "(Audit & Insights)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#1A2F42"
           }
         ]
@@ -1701,7 +1717,7 @@
           {
             "text": "Piecewise (23)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1729,7 +1745,7 @@
           {
             "text": "Predictive & XOR (19)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1757,7 +1773,7 @@
           {
             "text": "Transform (13)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1785,7 +1801,7 @@
           {
             "text": "Byte-General (12)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1813,7 +1829,7 @@
           {
             "text": "Numeric Coding (8)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1841,7 +1857,7 @@
           {
             "text": "Point Selection (8)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1869,7 +1885,7 @@
           {
             "text": "Symbol & Dict (5)",
             "font_family": "Segoe UI",
-            "font_size_px": 14.5,
+            "font_size_px": 15.5,
             "fill": "#111111",
             "bold": false
           }
@@ -1904,7 +1920,7 @@
           {
             "text": "(88 Codecs · 7 Families)",
             "font_family": "Segoe UI",
-            "font_size_px": 12.5,
+            "font_size_px": 13.5,
             "fill": "#333333"
           }
         ]

@@ -39,8 +39,33 @@ Local-first, Agent-led pipeline for turning raster images into verified, editabl
 ### Dual-Layer Auto-Routing & Proofreading Contract
 
 1. Always run [scripts/probe_image.py](./scripts/probe_image.py) first and follow `recommended_route` (`semantic`, `hybrid` using `hybrid_rois`, or `trace`). Never downgrade `semantic`/`hybrid` block or architecture diagrams to raw `trace`.
-2. Always visually proofread `text-manifest.json` against the source image before compiling: fix OCR spacing, math/Greek symbols, subscripts/superscripts, and ensure legible text contrast.
+2. Always visually proofread `text-manifest.json` against the source image before compiling: fix OCR spacing, math/Greek symbols, subscripts/superscripts (use real `script="sub"`/`"sup"` runs — never raw `_` underscores), and ensure legible text contrast.
 3. Automatically escalate `trace` → `hybrid`/`semantic` if L4 visual checks or preview inspection reveal garbled OCR text, box blotches, or blurry traced primitives.
+4. **Never blindly re-compile stale test fixtures for user delivery** without running L4 visual diff (checking `l4_warnings`: `LOW_SSIM`, `LOW_EDGE_F1`, `HIGH_DELTA_E`) and inspecting `render_micro_qa_cards` for missing labels, collapsed arcs, wrapping, or collisions.
+5. **General compiler guarantees**:
+   - Curved arch connectors (`routing="curved"` with 2 `control_points`) work identically for **horizontal (`ch == 0`), vertical (`cw == 0`), and diagonal** paths in both Visio and PowerPoint.
+   - Math operator glyphs (`≤≥≈≠⊥⌈⌉⌊⌋⊕⊖⊗∈∉⊂⊃∪∩∞√∑∏∫∂∇✓✗✕`) and combining accents (`\u0302`–`\u0305`, e.g., `x̂`, `v̂`) auto-split to `Cambria Math` runs during `normalize_ir.py` (100% native editable text, zero wide CJK fallback).
+   - Single-line standalone labels compute per-run padded width with anti-wrap protection (`wrap="none"` in PPTX; `safety_margin=1.22` + short-label padding in Visio).
+   - `normalize_ir.py` automatically warns on `RAW_UNDERSCORE_SUBSCRIPT`, `TEXT_CONNECTOR_COLLISION`, and `CONNECTOR_CONTAINER_TRUNCATION`.
+   - Non-CJK text runs automatically set `LangID="1033"` + `AsianFont` in Visio (and `lang="en-US"` in PPTX) so Greek letters (`ε, δ, Δ, τ`), primes (`′`), `±`, `−`, and math brackets (`⌈ ⌉`) never fall back to wide CJK SimSun.
+   - `short_dash` / `fine_dash` map consistently to Visio `LinePattern=10` and PPTX `sysDash` for crisp high-density dashed frames and arrows.
+
+## Perception Anchoring, Quantitative Plots & Visual Style Calibration
+
+- **CV Measurement ([scripts/measure_primitives.py](./scripts/measure_primitives.py))**:
+  - `detect_structural_lines_and_frames(...)`: detects panel dividers and closed frames directly from source pixels (never omit vertical/horizontal separators).
+  - `trace_curve_roi_centerline(...)`: extracts true curve centerlines from plot ROIs instead of hand-coding approximate `sin()` waves.
+  - `measure_text_span_highlight_bbox(...)`: computes exact `fontTools` advance-width highlight boxes for substrings inside text runs.
+- **Quantitative Plot Mapping ([scripts/compose_primitives.py](./scripts/compose_primitives.py))**:
+  - Use `PlotFrame(bbox, x_domain, y_domain)` so bars, scatter points, residual stems, and ticks align mathematically to the same axis scale.
+- **Pre-Compile Style Calibration ([scripts/calibrate_visual_style.py](./scripts/calibrate_visual_style.py))**:
+  - Parallel to `calibrate_text_scale.py`; supports `--dry-run`, sampling source fills, strokes, and dash density and updating only significant mismatches (`ΔE > 12`, skipping gradients, hatches, and translucent layers).
+
+## Smart Gated Independent Visual Audit Loop
+
+To eliminate author confirmation bias on complex or unseen figures:
+- Whenever any `l4_warnings` trigger (`LOW_SSIM < 0.78`, `LOW_EDGE_F1 < 0.75`, `HIGH_DELTA_E > 8.0`, `WHITE_HOLES`, `OVERFILL`) or for publication-grade multi-panel figures, dispatch an **independent read-only Visual Auditor subagent** to inspect `Original + preview + qa_diff` at `high` resolution and emit `[严重]` / `[中度]` / `[轻微]` findings.
+- Apply at most 2 targeted patch rounds until zero `[严重]` defects remain. Simple high-scoring figures skip this step automatically.
 
 ## User Progress Reporting
 

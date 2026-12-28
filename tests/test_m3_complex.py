@@ -27,11 +27,11 @@ from verify_vsdx import audit_vsdx_static, compute_visual_metrics
 
 
 COMPLEX_CASES = [
-    ("complex_01_fig_01.json", "fig_01_piecewise_mechanism.png", "seg_hdr", 0.50, 0.70, 0.75),
-    ("complex_02_fig_02.json", "fig_02_predictive_mechanism.png", "ct_root", 0.58, 0.63, 0.60),
-    ("complex_03_fig_03.json", "fig_03_transform_mechanism.png", "st_exp", 0.58, 0.68, 0.66),
-    ("complex_04_fig_05.json", "fig_05_numeric_coding_mechanism.png", "b_dict", 0.58, 0.70, 0.82),
-    ("complex_05_fig_07.json", "fig_07_symbol_dictionary_mechanism.png", "bit_exact_pill", 0.48, 0.65, 0.78),
+    ("complex_01_fig_01.json", "fig_01_piecewise_mechanism.png", "seg_hdr", 0.50, 0.72, 0.75),
+    ("complex_02_fig_02.json", "fig_02_predictive_mechanism.png", "ct_root", 0.62, 0.63, 0.60),
+    ("complex_03_fig_03.json", "fig_03_transform_mechanism.png", "st_exp", 0.64, 0.68, 0.66),
+    ("complex_04_fig_05.json", "fig_05_numeric_coding_mechanism.png", "b_dict", 0.66, 0.71, 0.82),
+    ("complex_05_fig_07.json", "fig_07_symbol_dictionary_mechanism.png", "bit_exact_pill", 0.77, 0.74, 0.78),
     ("complex_06_snipaste_16_44_30.json", "Snipaste_2026-12-28_16-44-30.png", "box_5b", 0.66, 0.62, 0.88),
     ("complex_07_snipaste_16_44_40.json", "Snipaste_2026-12-28_16-44-40.png", "b_l1", 0.54, 0.59, 0.58),
     ("complex_08_snipaste_16_45_00.json", "Snipaste_2026-12-28_16-45-00.png", "f_c1", 0.65, 0.65, 0.65),

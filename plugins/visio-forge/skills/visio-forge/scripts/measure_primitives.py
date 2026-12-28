@@ -127,6 +127,191 @@ def calibrate_ir(
     return out
 
 
+def detect_structural_lines_and_frames(
+    image_path: Path,
+    *,
+    min_span_frac: float = 0.22,
+    dark_thr: int = 120,
+) -> dict:
+    """Detect horizontal dividers, vertical dividers, and closed rectangular panel frames."""
+    arr = np.asarray(Image.open(image_path).convert("RGB"), dtype=np.uint8)
+    h, w = arr.shape[:2]
+    dark = arr.max(axis=2) < int(dark_thr)
+    # Also catch light-gray panel divider lines (neutral low-sat pixels distinctly darker than white)
+    sat = arr.max(axis=2) - arr.min(axis=2)
+    lum = arr.mean(axis=2)
+    line_mask = dark | ((lum < 225) & (sat < 16))
+
+    min_h = max(40, int(w * min_span_frac))
+    min_v = max(40, int(h * min_span_frac))
+
+    def _cluster_runs(mask: np.ndarray, axis: str, min_len: int) -> list[list[int]]:
+        raw: list[tuple[int, int, int]] = []
+        length = mask.shape[0] if axis == "h" else mask.shape[1]
+        for idx in range(length):
+            vec = mask[idx, :] if axis == "h" else mask[:, idx]
+            coords = np.where(vec)[0]
+            if coords.size < min_len:
+                continue
+            splits = np.where(np.diff(coords) > 3)[0] + 1
+            for run in np.split(coords, splits):
+                if len(run) >= min_len:
+                    raw.append((idx, int(run[0]), int(run[-1])))
+        # Merge adjacent pixel rows/cols belonging to the same stroke
+        merged: list[list[int]] = []
+        raw.sort()
+        for pos, s, e in raw:
+            if merged and abs(pos - merged[-1][0]) <= 3 and min(e, merged[-1][2]) - max(s, merged[-1][1]) >= min_len // 2:
+                merged[-1][1] = min(merged[-1][1], s)
+                merged[-1][2] = max(merged[-1][2], e)
+            else:
+                merged.append([pos, s, e])
+        return merged
+
+    h_runs = _cluster_runs(line_mask, "h", min_h)
+    v_runs = _cluster_runs(line_mask, "v", min_v)
+
+    frames: list[list[int]] = []
+    # Match pairs of horizontal & vertical runs forming closed rectangles
+    tol = 8
+    for i in range(len(h_runs)):
+        y0, hx0, hx1 = h_runs[i]
+        for j in range(i + 1, len(h_runs)):
+            y1, h2x0, h2x1 = h_runs[j]
+            if y1 - y0 < 30:
+                continue
+            if abs(hx0 - h2x0) > tol or abs(hx1 - h2x1) > tol:
+                continue
+            lx0 = min(hx0, h2x0)
+            lx1 = max(hx1, h2x1)
+            has_l = any(abs(vx - lx0) <= tol and vy0 <= y0 + tol and vy1 >= y1 - tol for vx, vy0, vy1 in v_runs)
+            has_r = any(abs(vx - lx1) <= tol and vy0 <= y0 + tol and vy1 >= y1 - tol for vx, vy0, vy1 in v_runs)
+            if has_l and has_r:
+                frames.append([int(lx0), int(y0), int(lx1 - lx0), int(y1 - y0)])
+
+    return {
+        "width_px": int(w),
+        "height_px": int(h),
+        "h_lines": [{"y": r[0], "x0": r[1], "x1": r[2]} for r in h_runs],
+        "v_lines": [{"x": r[0], "y0": r[1], "y1": r[2]} for r in v_runs],
+        "frames": frames,
+    }
+
+
+def trace_curve_roi_centerline(
+    image_path: Path,
+    roi_bbox: list[int],
+    *,
+    target_rgb: tuple[int, int, int] | None = None,
+    color_tol: float = 65.0,
+    axis: str = "x",
+    samples: int = 48,
+    smooth_sigma: float = 1.0,
+    dark_thr: int = 95,
+    largest_component_only: bool = True,
+) -> list[list[float]]:
+    """Trace a curve's true pixel centerline inside `roi_bbox=[x,y,w,h]` in global canvas coordinates."""
+    from scipy.ndimage import gaussian_filter1d, label as nd_label, median_filter
+
+    arr = np.asarray(Image.open(image_path).convert("RGB"), dtype=np.uint8)
+    ih, iw = arr.shape[:2]
+    rx, ry, rw, rh = (int(round(float(v))) for v in roi_bbox)
+    x0, y0 = max(0, rx), max(0, ry)
+    x1, y1 = min(iw, rx + max(1, rw)), min(ih, ry + max(1, rh))
+    sub = arr[y0:y1, x0:x1]
+    if sub.size == 0:
+        return []
+
+    if target_rgb is not None:
+        t_arr = np.array(target_rgb, dtype=np.float32)
+        mask = np.linalg.norm(sub.astype(np.float32) - t_arr, axis=2) <= float(color_tol)
+    else:
+        mask = sub.max(axis=2) < int(dark_thr)
+
+    if largest_component_only and mask.any():
+        labeled, num_features = nd_label(mask)
+        if num_features > 1:
+            sizes = np.bincount(labeled.ravel())
+            sizes[0] = 0
+            largest_id = int(np.argmax(sizes))
+            mask = labeled == largest_id
+
+    pts_pos: list[float] = []
+    pts_val: list[float] = []
+    if axis == "x":
+        for cx in range(mask.shape[1]):
+            ys = np.where(mask[:, cx])[0]
+            if ys.size > 0:
+                pts_pos.append(float(x0 + cx))
+                pts_val.append(float(y0 + np.median(ys)))
+    else:
+        for cy in range(mask.shape[0]):
+            xs = np.where(mask[cy, :])[0]
+            if xs.size > 0:
+                pts_pos.append(float(y0 + cy))
+                pts_val.append(float(x0 + np.median(xs)))
+
+    if len(pts_pos) < 2:
+        return []
+
+    p_arr = np.array(pts_pos, dtype=np.float64)
+    v_arr = np.array(pts_val, dtype=np.float64)
+    if len(v_arr) >= 5:
+        v_arr = median_filter(v_arr, size=5)
+    if smooth_sigma > 0.0 and len(v_arr) >= 5:
+        v_arr = gaussian_filter1d(v_arr, sigma=float(smooth_sigma))
+
+    n_out = max(2, min(int(samples), len(p_arr)))
+    grid = np.linspace(p_arr[0], p_arr[-1], n_out)
+    interp = np.interp(grid, p_arr, v_arr)
+    if axis == "x":
+        return [[round(float(gx), 2), round(float(gy), 2)] for gx, gy in zip(grid, interp)]
+    return [[round(float(gx), 2), round(float(gy), 2)] for gx, gy in zip(interp, grid)]
+
+
+def measure_text_span_highlight_bbox(
+    full_text: str,
+    target_substring: str,
+    box_bbox: list[float],
+    font_family: str,
+    font_size_px: float,
+    *,
+    h_align: str = "center",
+    pad_x: float = 2.0,
+    pad_y: float = 2.0,
+) -> list[float]:
+    """Compute exact highlight rectangle [x, y, w, h] for `target_substring` inside `full_text`."""
+    import sys
+    script_dir = str(Path(__file__).resolve().parent)
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    from normalize_ir import estimate_text_width_px
+
+    bx, by, bw, bh = (float(v) for v in box_bbox)
+    idx = full_text.find(target_substring)
+    if idx < 0:
+        return [round(bx, 2), round(by, 2), round(bw, 2), round(bh, 2)]
+
+    prefix = full_text[:idx]
+    w_full = estimate_text_width_px(full_text, font_family, font_size_px, safety_margin=1.0)
+    w_pre = estimate_text_width_px(prefix, font_family, font_size_px, safety_margin=1.0) if prefix else 0.0
+    w_sub = estimate_text_width_px(target_substring, font_family, font_size_px, safety_margin=1.0)
+
+    al = str(h_align).lower()
+    if al in ("left", "start"):
+        x_start = bx
+    elif al in ("right", "end"):
+        x_start = bx + bw - w_full
+    else:
+        x_start = bx + (bw - w_full) * 0.5
+
+    hx = x_start + w_pre - pad_x
+    hw = w_sub + pad_x * 2.0
+    hy = by + max(0.0, (bh - font_size_px * 1.18) * 0.5) - pad_y
+    hh = min(bh, font_size_px * 1.18 + pad_y * 2.0)
+    return [round(hx, 2), round(hy, 2), round(max(4.0, hw), 2), round(max(4.0, hh), 2)]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Calibrate IR bboxes and sample exact Hex colors.")
     parser.add_argument("--image", required=True, type=Path)

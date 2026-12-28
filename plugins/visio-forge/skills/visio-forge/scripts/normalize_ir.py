@@ -616,6 +616,183 @@ def normalize_style(style: dict[str, Any], warnings: list[str], elem_id: str) ->
     return out
 
 
+MATH_GLYPHS = frozenset("≤≥≈≠⊥⌈⌉⌊⌋⊕⊖⊗∈∉⊂⊃∪∩∞√∑∏∫∂∇✓✗✕")
+RAW_UNDERSCORE_SUB_RE = re.compile(r"[A-Za-zΔα-ω]_[A-Za-z0-9]{1,4}\b")
+
+
+def split_math_glyph_runs(runs: list[dict[str, Any]], math_font: str = "Cambria Math") -> list[dict[str, Any]]:
+    """Auto-split math operator glyphs and combining-circumflex pairs (e.g. x̂, v̂) into math_font runs
+    so Visio/PowerPoint never fall back to wide CJK glyphs while keeping normal text in its requested font.
+    """
+    out: list[dict[str, Any]] = []
+    for run in runs:
+        txt = str(run.get("text", ""))
+        if not txt:
+            out.append(dict(run))
+            continue
+        cur_is_math: bool | None = None
+        buf: list[str] = []
+        i = 0
+        n = len(txt)
+        while i < n:
+            ch = txt[i]
+            if i + 1 < n and txt[i + 1] in ("\u0302", "\u0303", "\u0304", "\u0305"):
+                token = ch + txt[i + 1]
+                tok_math = True
+                i += 2
+            else:
+                token = ch
+                tok_math = ch in MATH_GLYPHS
+                i += 1
+            if cur_is_math is None:
+                cur_is_math = tok_math
+                buf.append(token)
+            elif tok_math == cur_is_math:
+                buf.append(token)
+            else:
+                nr = dict(run)
+                nr["text"] = "".join(buf)
+                if cur_is_math:
+                    nr["font_family"] = math_font
+                out.append(nr)
+                cur_is_math = tok_math
+                buf = [token]
+        if buf:
+            nr = dict(run)
+            nr["text"] = "".join(buf)
+            if cur_is_math:
+                nr["font_family"] = math_font
+            out.append(nr)
+    return out
+
+
+def _seg_intersects_rect(
+    x1: float, y1: float, x2: float, y2: float,
+    rx0: float, ry0: float, rx1: float, ry1: float,
+) -> bool:
+    """Return True if segment (x1,y1)-(x2,y2) intersects the interior of rectangle [rx0,ry0,rx1,ry1]."""
+    if rx0 < x1 < rx1 and ry0 < y1 < ry1:
+        return True
+    if rx0 < x2 < rx1 and ry0 < y2 < ry1:
+        return True
+    dist = math.hypot(x2 - x1, y2 - y1)
+    steps = max(2, min(64, int(math.ceil(dist / 3.0))))
+    for k in range(1, steps):
+        t = k / float(steps)
+        px = x1 + (x2 - x1) * t
+        py = y1 + (y2 - y1) * t
+        if rx0 < px < rx1 and ry0 < py < ry1:
+            return True
+    return False
+
+
+def detect_text_connector_collisions(
+    elements: list[dict[str, Any]],
+    text_elements: list[dict[str, Any]],
+) -> list[str]:
+    """Detect standalone non-opaque-background text bboxes intersected by connector segments."""
+    conns: list[tuple[str, list[tuple[float, float]]]] = []
+
+    def _gather(els: list[dict[str, Any]]) -> None:
+        for el in els:
+            if el.get("kind") == "connector":
+                wps = el.get("waypoints") or []
+                if len(wps) >= 2:
+                    conns.append((str(el.get("id", "?")), [(float(p[0]), float(p[1])) for p in wps]))
+            elif el.get("kind") == "group":
+                _gather(el.get("children") or [])
+
+    _gather(elements)
+    if not conns:
+        return []
+
+    hits: list[str] = []
+    for te in text_elements:
+        binding = te.get("binding") or {}
+        if binding.get("mode", "standalone") != "standalone":
+            continue
+        if (te.get("box_style") or {}).get("fill"):
+            continue
+        sb = te.get("source_bbox")
+        if not sb or len(sb) != 4:
+            continue
+        bx, by, bw, bh = (float(v) for v in sb)
+        if bw <= 2.0 or bh <= 2.0:
+            continue
+        rx0, ry0, rx1, ry1 = bx + 1.0, by + 1.0, bx + bw - 1.0, by + bh - 1.0
+        if rx1 <= rx0 or ry1 <= ry0:
+            continue
+        tid = str(te.get("id", "?"))
+        for cid, pts in conns:
+            for i in range(len(pts) - 1):
+                if _seg_intersects_rect(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], rx0, ry0, rx1, ry1):
+                    hits.append(f"TEXT_CONNECTOR_COLLISION: text={tid} overlaps connector={cid}")
+                    break
+    return hits
+
+
+def detect_container_truncated_connectors(elements: list[dict[str, Any]]) -> list[str]:
+    """Warn when a connector ends on a dashed container boundary while a node lies directly behind it."""
+    containers: list[tuple[str, float, float, float, float]] = []
+    nodes: list[tuple[str, float, float, float, float]] = []
+
+    def _gather(els: list[dict[str, Any]]) -> None:
+        for el in els:
+            b = el.get("bbox")
+            if b and len(b) == 4:
+                x, y, w, h = (float(v) for v in b)
+                if el.get("qa_role") == "container" and str((el.get("style") or {}).get("dash", "solid")).lower() in ("dashed", "dash", "short_dash", "fine_dash"):
+                    containers.append((str(el.get("id", "?")), x, y, x + w, y + h))
+                elif el.get("qa_role") == "node" and el.get("kind") == "shape":
+                    nodes.append((str(el.get("id", "?")), x, y, x + w, y + h))
+            if el.get("kind") == "group":
+                _gather(el.get("children") or [])
+
+    _gather(elements)
+    if not containers or not nodes:
+        return []
+
+    warns: list[str] = []
+
+    def _check(els: list[dict[str, Any]]) -> None:
+        for el in els:
+            if el.get("kind") == "connector":
+                wps = el.get("waypoints") or []
+                if len(wps) >= 2:
+                    p_prev, p_end = wps[-2], wps[-1]
+                    ex, ey = float(p_end[0]), float(p_end[1])
+                    dx, dy = ex - float(p_prev[0]), ey - float(p_prev[1])
+                    dlen = math.hypot(dx, dy)
+                    if dlen > 1e-3:
+                        ux, uy = dx / dlen, dy / dlen
+                        on_cont = any(
+                            (abs(ex - cx0) <= 5.0 or abs(ex - cx1) <= 5.0) and cy0 - 3 <= ey <= cy1 + 3
+                            or (abs(ey - cy0) <= 5.0 or abs(ey - cy1) <= 5.0) and cx0 - 3 <= ex <= cx1 + 3
+                            for _cid, cx0, cy0, cx1, cy1 in containers
+                        )
+                        if on_cont:
+                            for nid, nx0, ny0, nx1, ny1 in nodes:
+                                for dist in (10.0, 22.0, 34.0, 44.0):
+                                    px, py = ex + ux * dist, ey + uy * dist
+                                    if nx0 <= px <= nx1 and ny0 <= py <= ny1:
+                                        warns.append(f"CONNECTOR_CONTAINER_TRUNCATION: {el.get('id')} stops near container edge ahead of node {nid}")
+                                        break
+            elif el.get("kind") == "group":
+                _check(el.get("children") or [])
+
+    _check(elements)
+    return warns
+
+
+def _normalize_text_runs_and_math(runs: list[dict[str, Any]], warnings: list[str], tid: str) -> list[dict[str, Any]]:
+    math_font = resolve_font_family("Cambria Math", warnings)
+    for r in runs:
+        t = str(r.get("text", ""))
+        if RAW_UNDERSCORE_SUB_RE.search(t):
+            warnings.append(f"RAW_UNDERSCORE_SUBSCRIPT: {tid} contains {t!r}; prefer script='sub' runs")
+    return split_math_glyph_runs(runs, math_font=math_font)
+
+
 def normalize_text_manifest(manifest: dict[str, Any] | None, warnings: list[str]) -> dict[str, Any] | None:
     if manifest is None:
         return None
@@ -684,7 +861,7 @@ def normalize_text_manifest(manifest: dict[str, Any] | None, warnings: list[str]
                     raise ValueError(f"{tid}: invalid run script {script!r}")
                 nr["script"] = script
                 runs.append(nr)
-            item["runs"] = runs
+            item["runs"] = _normalize_text_runs_and_math(runs, warnings, tid)
         item["rotation_deg"] = float(fmt_num(float(item.get("rotation_deg", 0.0))))
         if item.get("box_style") and item["box_style"].get("fill"):
             item["box_style"]["fill"] = normalize_hex_color(item["box_style"]["fill"], allow_none=True)
@@ -879,7 +1056,10 @@ def normalize_ir(
 
     out["elements"] = normalized_elements
     if text_manifest is not None:
-        out["normalized_text_manifest"] = normalize_text_manifest(text_manifest, warnings)
+        norm_tm = normalize_text_manifest(text_manifest, warnings)
+        out["normalized_text_manifest"] = norm_tm
+        warnings.extend(detect_text_connector_collisions(normalized_elements, norm_tm.get("text_elements", [])))
+    warnings.extend(detect_container_truncated_connectors(normalized_elements))
     out["normalization"] = {
         "culled_duplicates": culled_count,
         "warnings": warnings,

@@ -22,6 +22,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import zipfile
@@ -54,12 +55,14 @@ DASH_PATTERN_MAP = {
     "solid": 1,
     "dashed": 2,
     "dash": 2,
-    "dotted": 3,
-    "dot": 3,
+    "dotted": 10,
+    "dot": 10,
+    "sparse_dot": 3,
     "dashdot": 4,
     "dash_dot": 4,
-    "long_dash": 9,
-    "short_dash": 10,
+    "long_dash": 16,
+    "short_dash": 9,
+    "fine_dash": 23,
 }
 
 ARROW_MAP = {
@@ -478,10 +481,19 @@ def _attach_rich_text(shape: etree._Element, text_item: dict, scale_in_per_px: f
     text_el.append(_el("pp", {"IX": "0"}))
     last_tail_node = text_el[-1]
 
+    _cjk_re = re.compile(r"[\u3400-\u9FFF\uF900-\uFAFF\u3000-\u303F\uFF00-\uFFEF]")
     for ix, run in enumerate(runs):
         crow = _el("Row", {"IX": str(ix)})
+        r_text = str(run.get("text", ""))
+        has_cjk = bool(_cjk_re.search(r_text))
         font_name = str(run.get("font_family", "Arial")).replace('"', '""')
         _cell(crow, "Font", font_name, formula=f'FONT("{font_name}")')
+        if not has_cjk:
+            # Prevent Windows Visio GDI+ from falling back to full-width SimSun for Greek/prime/±/math!
+            _cell(crow, "LangID", "1033")
+            _cell(crow, "AsianFont", font_name, formula=f'FONT("{font_name}")')
+        else:
+            _cell(crow, "LangID", "2052")
         fs_pt = max(4.0, float(run.get("font_size_px", 12.0)) * scale_in_per_px * 72.0)
         _cell(crow, "Size", fmt_num(fs_pt / 72.0), unit="PT")
         col = str(run.get("fill", "#000000"))
@@ -717,8 +729,19 @@ def compile_ir_to_vsdx(
         full_text = "".join(str(r.get("text", "")) for r in runs)
         lines = full_text.splitlines() or [""]
         max_fs_px = max(float(r.get("font_size_px", 12.0)) for r in runs)
-        primary_font = str(runs[0].get("font_family", "Arial"))
-        est_w_px = max(estimate_text_width_px(ln, primary_font, max_fs_px, safety_margin=1.10) for ln in lines)
+        if len(lines) == 1:
+            sum_w = 0.0
+            for r in runs:
+                rtxt = str(r.get("text", ""))
+                rfnt = str(r.get("font_family", "Arial"))
+                rfs = float(r.get("font_size_px", max_fs_px))
+                sum_w += estimate_text_width_px(rtxt, rfnt, rfs, safety_margin=1.22)
+            if len(full_text) <= 12:
+                sum_w += 6.0
+            est_w_px = max(sum_w, 8.0)
+        else:
+            primary_font = str(runs[0].get("font_family", "Arial"))
+            est_w_px = max(estimate_text_width_px(ln, primary_font, max_fs_px, safety_margin=1.12) for ln in lines)
         est_h_px = max_fs_px * float(t_item.get("line_height", 1.25)) * len(lines)
         rot_deg = float(t_item.get("rotation_deg", 0.0))
         angle_rad = -math.radians(rot_deg)
@@ -1251,20 +1274,29 @@ def compile_ir_to_vsdx(
         sec = _geom_section(0, no_fill=True)
         _row_xy(sec, "MoveTo", 1, 0.0, 0.0, 0.0, 0.0, use_formula=False)
         rix = 2
-        if routing == "curved" and abs(cw) > 1e-4 and abs(ch) > 1e-4:
-            # Smooth horizontal-tangent cubic Bezier S-curve (or curved arc via control points)
+        if routing == "curved":
             ctrl = el.get("control_points")
             if ctrl and len(ctrl) == 2:
                 c1 = (float(ctrl[0][0]) * scale - bx, (page_h - float(ctrl[0][1]) * scale) - by)
                 c2 = (float(ctrl[1][0]) * scale - bx, (page_h - float(ctrl[1][1]) * scale) - by)
-            else:
+                if abs(cw) > 1e-4 and abs(ch) > 1e-4 and not polyline_fallback:
+                    _row_nurbs(sec, rix, c1, c2, (cw, ch), cw, ch)
+                else:
+                    # Horizontal/vertical curved arch (cw==0 or ch==0): avoid NURBS 0-division
+                    # and align arrows cleanly along curve end-tangents
+                    for qx, qy in _sample_cubic_local((0.0, 0.0), c1, c2, (cw, ch), tol_in=0.001):
+                        _row_xy(sec, "LineTo", rix, qx, qy, 0.0, 0.0, use_formula=False)
+                        rix += 1
+            elif abs(cw) > 1e-4 and abs(ch) > 1e-4 and not polyline_fallback:
                 c1 = (cw * 0.5, 0.0)
                 c2 = (cw * 0.5, ch)
-            _row_nurbs(sec, rix, c1, c2, (cw, ch), cw, ch)
-        elif routing == "curved" and polyline_fallback:
-            for qx, qy in _sample_cubic_local((0.0, 0.0), (cw * 0.5, 0.0), (cw * 0.5, ch), (cw, ch)):
-                _row_xy(sec, "LineTo", rix, qx, qy, 0.0, 0.0, use_formula=False)
-                rix += 1
+                _row_nurbs(sec, rix, c1, c2, (cw, ch), cw, ch)
+            elif abs(cw) > 1e-4 and abs(ch) > 1e-4:
+                for qx, qy in _sample_cubic_local((0.0, 0.0), (cw * 0.5, 0.0), (cw * 0.5, ch), (cw, ch)):
+                    _row_xy(sec, "LineTo", rix, qx, qy, 0.0, 0.0, use_formula=False)
+                    rix += 1
+            else:
+                _row_xy(sec, "LineTo", rix, cw, ch, 0.0, 0.0, use_formula=False)
         else:
             interior: list[tuple[float, float]] = []
             if len(waypoints_px) >= 3:
@@ -1307,8 +1339,19 @@ def compile_ir_to_vsdx(
         full_text = "".join(str(r.get("text", "")) for r in runs)
         lines = full_text.splitlines() or [""]
         max_fs_px = max(float(r.get("font_size_px", 12.0)) for r in runs)
-        primary_font = str(runs[0].get("font_family", "Arial"))
-        est_w_px = max(estimate_text_width_px(ln, primary_font, max_fs_px, safety_margin=1.10) for ln in lines)
+        if len(lines) == 1:
+            sum_w = 0.0
+            for r in runs:
+                rtxt = str(r.get("text", ""))
+                rfnt = str(r.get("font_family", "Arial"))
+                rfs = float(r.get("font_size_px", max_fs_px))
+                sum_w += estimate_text_width_px(rtxt, rfnt, rfs, safety_margin=1.22)
+            if len(full_text) <= 12:
+                sum_w += 6.0
+            est_w_px = max(sum_w, 8.0)
+        else:
+            primary_font = str(runs[0].get("font_family", "Arial"))
+            est_w_px = max(estimate_text_width_px(ln, primary_font, max_fs_px, safety_margin=1.12) for ln in lines)
         est_h_px = max_fs_px * float(t_item.get("line_height", 1.25)) * len(lines)
 
         rot_deg = float(t_item.get("rotation_deg", 0.0))

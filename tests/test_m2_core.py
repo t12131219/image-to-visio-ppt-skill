@@ -63,10 +63,10 @@ def test_remove_text_local_and_vectorize_backends(tmp_path: Path):
 @pytest.mark.parametrize(
     ("fixture_name", "image_name", "edit_shape_id", "min_edge_f1", "min_ssim", "min_ink_recall"),
     [
-        ("core_01_fig_arch_01.json", "fig_arch_01_tscb_macro_architecture.png", "c3_met", 0.80, 0.68, 0.82),
+        ("core_01_fig_arch_01.json", "fig_arch_01_tscb_macro_architecture.png", "c3_met", 0.84, 0.68, 0.82),
         ("core_02_snipaste_16_45_14.json", "Snipaste_2026-12-28_16-45-14.png", "c_final", 0.50, 0.65, 0.92),
         ("core_03_snipaste_16_44_50.json", "Snipaste_2026-12-28_16-44-50.png", "lb1_box", 0.62, 0.78, 0.55),
-        ("core_04_fig_06.json", "fig_06_point_selection_mechanism.png", "bot_hdr", 0.62, 0.74, 0.62),
+        ("core_04_fig_06.json", "fig_06_point_selection_mechanism.png", "bot_hdr", 0.63, 0.74, 0.62),
     ],
 )
 def test_m2_core_e2e_visio(

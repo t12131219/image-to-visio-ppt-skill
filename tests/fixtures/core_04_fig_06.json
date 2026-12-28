@@ -406,70 +406,6 @@
         }
       },
       {
-        "id": "pa_tri",
-        "kind": "freeform_path",
-        "qa_role": "curve",
-        "origin": "roi_freeform",
-        "layer": "layer-curves",
-        "z_index": 30,
-        "style": {
-          "fill": "#FCE9CF",
-          "fill_opacity": 0.65,
-          "stroke": "#C68437",
-          "stroke_width": 1.5,
-          "dash": "dashed"
-        },
-        "subpaths": [
-          {
-            "closed": true,
-            "points": [
-              {
-                "a": [
-                  180,
-                  160.0
-                ],
-                "l": [
-                  180,
-                  160.0
-                ],
-                "r": [
-                  180,
-                  160.0
-                ]
-              },
-              {
-                "a": [
-                  268,
-                  133.6
-                ],
-                "l": [
-                  268,
-                  133.6
-                ],
-                "r": [
-                  268,
-                  133.6
-                ]
-              },
-              {
-                "a": [
-                  356,
-                  94.0
-                ],
-                "l": [
-                  356,
-                  94.0
-                ],
-                "r": [
-                  356,
-                  94.0
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "id": "pa_line",
         "kind": "freeform_path",
         "qa_role": "curve",
@@ -623,29 +559,6 @@
         "bbox": [
           174,
           154.0,
-          12,
-          12
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": "#000000",
-          "stroke_width": 1,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pa_pt2",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 70,
-        "bbox": [
-          262,
-          127.6,
           12,
           12
         ],
@@ -1169,7 +1082,7 @@
         "style": {
           "stroke": "#306394",
           "stroke_width": 1.8,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "none"
         }
       },
@@ -1194,7 +1107,7 @@
         "style": {
           "stroke": "#306394",
           "stroke_width": 1.8,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "none"
         }
       },
@@ -1417,19 +1330,19 @@
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 74,
+        "z_index": 205,
         "bbox": [
-          1010,
-          90.0,
-          8,
-          8
+          1009.4,
+          89.4,
+          9.2,
+          9.2
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
@@ -2039,7 +1952,7 @@
           "fill": "#FFFFFF",
           "fill_opacity": 1.0,
           "stroke": "#2E8B57",
-          "stroke_width": 2.8,
+          "stroke_width": 2.0,
           "dash": "solid"
         }
       },
@@ -2050,19 +1963,19 @@
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 74,
+        "z_index": 205,
         "bbox": [
-          88,
-          555.0,
-          8,
-          8
+          87.4,
+          554.4,
+          9.2,
+          9.2
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
@@ -2131,7 +2044,7 @@
           "fill": "#FFFFFF",
           "fill_opacity": 1.0,
           "stroke": "#2E8B57",
-          "stroke_width": 2.8,
+          "stroke_width": 2.0,
           "dash": "solid"
         }
       },
@@ -2142,19 +2055,19 @@
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 74,
+        "z_index": 205,
         "bbox": [
-          352,
-          423.0,
-          8,
-          8
+          351.4,
+          422.4,
+          9.2,
+          9.2
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
@@ -2200,7 +2113,7 @@
           "fill": "#FFFFFF",
           "fill_opacity": 1.0,
           "stroke": "#2E8B57",
-          "stroke_width": 2.8,
+          "stroke_width": 2.0,
           "dash": "solid"
         }
       },
@@ -2211,19 +2124,19 @@
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 74,
+        "z_index": 205,
         "bbox": [
-          528,
-          591.3,
-          8,
-          8
+          527.4,
+          590.7,
+          9.2,
+          9.2
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
@@ -2246,7 +2159,7 @@
           "fill": "#FFFFFF",
           "fill_opacity": 1.0,
           "stroke": "#2E8B57",
-          "stroke_width": 2.8,
+          "stroke_width": 2.0,
           "dash": "solid"
         }
       },
@@ -2257,19 +2170,19 @@
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 74,
+        "z_index": 205,
         "bbox": [
-          616,
-          555.0,
-          8,
-          8
+          615.4,
+          554.4,
+          9.2,
+          9.2
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
@@ -2430,9 +2343,10 @@
         ],
         "style": {
           "stroke": "#C0392B",
-          "stroke_width": 2.2,
+          "stroke_width": 1.8,
           "dash": "solid",
-          "end_arrow": "filled_triangle"
+          "end_arrow": "filled_triangle",
+          "end_arrow_size": 0
         }
       },
       {
@@ -2552,335 +2466,6 @@
         "corner_radius": 6
       },
       {
-        "id": "pd_sw_win",
-        "kind": "shape",
-        "shape_type": "rect",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 40,
-        "bbox": [
-          1118,
-          471,
-          101,
-          130
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#FFF3C9",
-          "fill_opacity": 0.68,
-          "stroke": "#BF8644",
-          "stroke_width": 2.0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sw_line",
-        "kind": "freeform_path",
-        "qa_role": "curve",
-        "origin": "roi_freeform",
-        "layer": "layer-curves",
-        "z_index": 55,
-        "style": {
-          "fill": null,
-          "fill_opacity": 1.0,
-          "stroke": "#000000",
-          "stroke_width": 2.2,
-          "dash": "solid"
-        },
-        "subpaths": [
-          {
-            "closed": false,
-            "points": [
-              {
-                "a": [
-                  1046,
-                  568
-                ],
-                "l": [
-                  1046,
-                  568
-                ],
-                "r": [
-                  1046,
-                  568
-                ]
-              },
-              {
-                "a": [
-                  1094,
-                  528
-                ],
-                "l": [
-                  1094,
-                  528
-                ],
-                "r": [
-                  1094,
-                  528
-                ]
-              },
-              {
-                "a": [
-                  1132,
-                  504
-                ],
-                "l": [
-                  1132,
-                  504
-                ],
-                "r": [
-                  1132,
-                  504
-                ]
-              },
-              {
-                "a": [
-                  1168,
-                  502
-                ],
-                "l": [
-                  1168,
-                  502
-                ],
-                "r": [
-                  1168,
-                  502
-                ]
-              },
-              {
-                "a": [
-                  1222,
-                  558
-                ],
-                "l": [
-                  1222,
-                  558
-                ],
-                "r": [
-                  1222,
-                  558
-                ]
-              },
-              {
-                "a": [
-                  1266,
-                  594
-                ],
-                "l": [
-                  1266,
-                  594
-                ],
-                "r": [
-                  1266,
-                  594
-                ]
-              },
-              {
-                "a": [
-                  1298,
-                  570
-                ],
-                "l": [
-                  1298,
-                  570
-                ],
-                "r": [
-                  1298,
-                  570
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "pd_sw_arr",
-        "kind": "connector",
-        "qa_role": "connector",
-        "origin": "semantic_native",
-        "layer": "layer-connectors",
-        "z_index": 68,
-        "routing": "straight",
-        "waypoints": [
-          [
-            1132,
-            504
-          ],
-          [
-            1222,
-            558
-          ]
-        ],
-        "style": {
-          "stroke": "#2E8B57",
-          "stroke_width": 2.4,
-          "dash": "solid",
-          "end_arrow": "filled_triangle"
-        }
-      },
-      {
-        "id": "pd_sp0",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1041,
-          563,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sp1",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1089,
-          523,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sp2",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1127,
-          499,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#2E8B57",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sp3",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1163,
-          497,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sp4",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1217,
-          553,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sp5",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1261,
-          589,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
-        "id": "pd_sp6",
-        "kind": "shape",
-        "shape_type": "ellipse",
-        "qa_role": "node",
-        "origin": "semantic_native",
-        "layer": "layer-shapes",
-        "z_index": 72,
-        "bbox": [
-          1293,
-          565,
-          10,
-          10
-        ],
-        "rotation_deg": 0.0,
-        "style": {
-          "fill": "#000000",
-          "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
-          "dash": "solid"
-        }
-      },
-      {
         "id": "bot_hdr",
         "kind": "shape",
         "shape_type": "rect",
@@ -2947,12 +2532,12 @@
         "style": {
           "stroke": "#24303F",
           "stroke_width": 2.0,
-          "dash": "dashed",
+          "dash": "short_dash",
           "end_arrow": "filled_triangle"
         }
       },
       {
-        "id": "mini_ax_x",
+        "id": "pa_p2x_1",
         "kind": "connector",
         "qa_role": "connector",
         "origin": "semantic_native",
@@ -2961,23 +2546,24 @@
         "routing": "straight",
         "waypoints": [
           [
-            776,
-            730
+            260.5,
+            126.1
           ],
           [
-            1110,
-            730
+            275.5,
+            141.1
           ]
         ],
         "style": {
-          "stroke": "#222222",
-          "stroke_width": 1.6,
+          "stroke": "#C83030",
+          "stroke_width": 2.6,
           "dash": "solid",
+          "begin_arrow": "none",
           "end_arrow": "none"
         }
       },
       {
-        "id": "mini_ax_y",
+        "id": "pa_p2x_2",
         "kind": "connector",
         "qa_role": "connector",
         "origin": "semantic_native",
@@ -2986,18 +2572,952 @@
         "routing": "straight",
         "waypoints": [
           [
-            776,
-            678
+            260.5,
+            141.1
           ],
           [
-            776,
-            730
+            275.5,
+            126.1
+          ]
+        ],
+        "style": {
+          "stroke": "#C83030",
+          "stroke_width": 2.6,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "pb_r_angle",
+        "kind": "freeform_path",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 240,
+        "style": {
+          "fill": null,
+          "fill_opacity": 1.0,
+          "stroke": "#334155",
+          "stroke_width": 1.4,
+          "dash": "solid"
+        },
+        "subpaths": [
+          {
+            "closed": false,
+            "points": [
+              {
+                "a": [
+                  1024.0,
+                  226.0
+                ],
+                "l": [
+                  1024.0,
+                  226.0
+                ],
+                "r": [
+                  1024.0,
+                  226.0
+                ]
+              },
+              {
+                "a": [
+                  1024.0,
+                  216.0
+                ],
+                "l": [
+                  1024.0,
+                  216.0
+                ],
+                "r": [
+                  1024.0,
+                  216.0
+                ]
+              },
+              {
+                "a": [
+                  1014.0,
+                  216.0
+                ],
+                "l": [
+                  1014.0,
+                  216.0
+                ],
+                "r": [
+                  1014.0,
+                  216.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pd_heap_tri",
+        "kind": "freeform_path",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 240,
+        "style": {
+          "fill": "#60A5FA",
+          "stroke": "#1D4ED8",
+          "stroke_width": 1.2
+        },
+        "subpaths": [
+          {
+            "closed": true,
+            "points": [
+              {
+                "a": [
+                  902.0,
+                  560.0
+                ],
+                "l": [
+                  902.0,
+                  560.0
+                ],
+                "r": [
+                  902.0,
+                  560.0
+                ]
+              },
+              {
+                "a": [
+                  893.0,
+                  576.0
+                ],
+                "l": [
+                  893.0,
+                  576.0
+                ],
+                "r": [
+                  893.0,
+                  576.0
+                ]
+              },
+              {
+                "a": [
+                  911.0,
+                  576.0
+                ],
+                "l": [
+                  911.0,
+                  576.0
+                ],
+                "r": [
+                  911.0,
+                  576.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pd_heap_ptr",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 235,
+        "routing": "straight",
+        "waypoints": [
+          [
+            902.0,
+            558.0
+          ],
+          [
+            886.0,
+            522.0
+          ]
+        ],
+        "style": {
+          "stroke": "#334155",
+          "stroke_width": 1.2,
+          "dash": "dashed",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "pa_tri",
+        "kind": "freeform_path",
+        "qa_role": "curve",
+        "origin": "roi_freeform",
+        "layer": "layer-curves",
+        "z_index": 45,
+        "no_fill": false,
+        "style": {
+          "fill": "#F4D7A8",
+          "fill_opacity": 0.6,
+          "stroke": "#C08543",
+          "stroke_width": 1.4,
+          "dash": "short_dash"
+        },
+        "subpaths": [
+          {
+            "closed": true,
+            "points": [
+              {
+                "a": [
+                  180.0,
+                  160.0
+                ],
+                "l": [
+                  180.0,
+                  160.0
+                ],
+                "r": [
+                  180.0,
+                  160.0
+                ]
+              },
+              {
+                "a": [
+                  268.0,
+                  128.0
+                ],
+                "l": [
+                  268.0,
+                  128.0
+                ],
+                "r": [
+                  268.0,
+                  128.0
+                ]
+              },
+              {
+                "a": [
+                  356.0,
+                  94.0
+                ],
+                "l": [
+                  356.0,
+                  94.0
+                ],
+                "r": [
+                  356.0,
+                  94.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pa_min_arr",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 245,
+        "routing": "straight",
+        "waypoints": [
+          [
+            318.0,
+            168.0
+          ],
+          [
+            280.0,
+            142.0
           ]
         ],
         "style": {
           "stroke": "#222222",
-          "stroke_width": 1.6,
+          "stroke_width": 1.5,
           "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "filled_triangle",
+          "end_arrow_size": 1
+        }
+      },
+      {
+        "id": "pd_sw_win",
+        "kind": "shape",
+        "shape_type": "rect",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 100,
+        "bbox": [
+          1114.0,
+          458.0,
+          108.0,
+          128.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#FFF3CD",
+          "fill_opacity": 0.68,
+          "stroke": "#D9822B",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sw_line1",
+        "kind": "freeform_path",
+        "qa_role": "curve",
+        "origin": "roi_freeform",
+        "layer": "layer-curves",
+        "z_index": 140,
+        "no_fill": true,
+        "style": {
+          "fill": null,
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "subpaths": [
+          {
+            "closed": false,
+            "points": [
+              {
+                "a": [
+                  1046.0,
+                  574.0
+                ],
+                "l": [
+                  1046.0,
+                  574.0
+                ],
+                "r": [
+                  1046.0,
+                  574.0
+                ]
+              },
+              {
+                "a": [
+                  1084.0,
+                  526.0
+                ],
+                "l": [
+                  1084.0,
+                  526.0
+                ],
+                "r": [
+                  1084.0,
+                  526.0
+                ]
+              },
+              {
+                "a": [
+                  1126.0,
+                  506.0
+                ],
+                "l": [
+                  1126.0,
+                  506.0
+                ],
+                "r": [
+                  1126.0,
+                  506.0
+                ]
+              },
+              {
+                "a": [
+                  1136.0,
+                  498.0
+                ],
+                "l": [
+                  1136.0,
+                  498.0
+                ],
+                "r": [
+                  1136.0,
+                  498.0
+                ]
+              },
+              {
+                "a": [
+                  1168.0,
+                  474.0
+                ],
+                "l": [
+                  1168.0,
+                  474.0
+                ],
+                "r": [
+                  1168.0,
+                  474.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pd_sw_line2",
+        "kind": "freeform_path",
+        "qa_role": "curve",
+        "origin": "roi_freeform",
+        "layer": "layer-curves",
+        "z_index": 140,
+        "no_fill": true,
+        "style": {
+          "fill": null,
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 1.8,
+          "dash": "solid"
+        },
+        "subpaths": [
+          {
+            "closed": false,
+            "points": [
+              {
+                "a": [
+                  1208.0,
+                  558.0
+                ],
+                "l": [
+                  1208.0,
+                  558.0
+                ],
+                "r": [
+                  1208.0,
+                  558.0
+                ]
+              },
+              {
+                "a": [
+                  1248.0,
+                  594.0
+                ],
+                "l": [
+                  1248.0,
+                  594.0
+                ],
+                "r": [
+                  1248.0,
+                  594.0
+                ]
+              },
+              {
+                "a": [
+                  1288.0,
+                  568.0
+                ],
+                "l": [
+                  1288.0,
+                  568.0
+                ],
+                "r": [
+                  1288.0,
+                  568.0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pd_sw_arr",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-connectors",
+        "z_index": 170,
+        "routing": "straight",
+        "waypoints": [
+          [
+            1136,
+            498
+          ],
+          [
+            1208,
+            558
+          ]
+        ],
+        "style": {
+          "stroke": "#2E9E44",
+          "stroke_width": 2.2,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "filled_triangle",
+          "end_arrow_size": 1
+        }
+      },
+      {
+        "id": "pd_sp0",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1041.5,
+          569.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp1",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1079.5,
+          521.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp2",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1121.5,
+          501.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp3",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1131.5,
+          493.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#2E9E44",
+          "fill_opacity": 1.0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp4",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1163.5,
+          469.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp5",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1203.5,
+          553.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp6",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1243.5,
+          589.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "pd_sp7",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 185,
+        "bbox": [
+          1283.5,
+          563.5,
+          9.0,
+          9.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#111111",
+          "fill_opacity": 1.0,
+          "stroke": "#111111",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "mini_tk_x",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 190,
+        "routing": "straight",
+        "waypoints": [
+          [
+            784.0,
+            732.0
+          ],
+          [
+            1128.0,
+            732.0
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.3,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_y",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 190,
+        "routing": "straight",
+        "waypoints": [
+          [
+            784.0,
+            732.0
+          ],
+          [
+            784.0,
+            672.0
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.3,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt0",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            784.0,
+            732.0
+          ],
+          [
+            784.0,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt1",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            841.33,
+            732.0
+          ],
+          [
+            841.33,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt2",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            898.67,
+            732.0
+          ],
+          [
+            898.67,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt3",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            956.0,
+            732.0
+          ],
+          [
+            956.0,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt4",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            1013.33,
+            732.0
+          ],
+          [
+            1013.33,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt5",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            1070.67,
+            732.0
+          ],
+          [
+            1070.67,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_xt6",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            1128.0,
+            732.0
+          ],
+          [
+            1128.0,
+            735.5
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_yt0",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            780.5,
+            732.0
+          ],
+          [
+            784.0,
+            732.0
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
+          "end_arrow": "none"
+        }
+      },
+      {
+        "id": "mini_tk_yt1",
+        "kind": "connector",
+        "qa_role": "connector",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 191,
+        "routing": "straight",
+        "waypoints": [
+          [
+            780.5,
+            672.0
+          ],
+          [
+            784.0,
+            672.0
+          ]
+        ],
+        "style": {
+          "fill": null,
+          "stroke": "#222222",
+          "stroke_width": 1.04,
+          "dash": "solid",
+          "begin_arrow": "none",
           "end_arrow": "none"
         }
       },
@@ -3007,12 +3527,13 @@
         "qa_role": "curve",
         "origin": "roi_freeform",
         "layer": "layer-curves",
-        "z_index": 60,
+        "z_index": 205,
+        "no_fill": true,
         "style": {
           "fill": null,
           "fill_opacity": 1.0,
-          "stroke": "#2E8B57",
-          "stroke_width": 2.4,
+          "stroke": "#2E9E44",
+          "stroke_width": 2.0,
           "dash": "solid"
         },
         "subpaths": [
@@ -3021,58 +3542,58 @@
             "points": [
               {
                 "a": [
-                  792,
-                  716
+                  784.0,
+                  714.86
                 ],
                 "l": [
-                  792,
-                  716
+                  784.0,
+                  714.86
                 ],
                 "r": [
-                  792,
-                  716
+                  784.0,
+                  714.86
                 ]
               },
               {
                 "a": [
-                  948,
-                  692
+                  956.0,
+                  680.57
                 ],
                 "l": [
-                  948,
-                  692
+                  956.0,
+                  680.57
                 ],
                 "r": [
-                  948,
-                  692
+                  956.0,
+                  680.57
                 ]
               },
               {
                 "a": [
-                  1052,
-                  722
+                  1070.67,
+                  724.29
                 ],
                 "l": [
-                  1052,
-                  722
+                  1070.67,
+                  724.29
                 ],
                 "r": [
-                  1052,
-                  722
+                  1070.67,
+                  724.29
                 ]
               },
               {
                 "a": [
-                  1102,
-                  714
+                  1128.0,
+                  714.86
                 ],
                 "l": [
-                  1102,
-                  714
+                  1128.0,
+                  714.86
                 ],
                 "r": [
-                  1102,
-                  714
+                  1128.0,
+                  714.86
                 ]
               }
             ]
@@ -3080,94 +3601,163 @@
         ]
       },
       {
-        "id": "mini_pt0",
+        "id": "mini_pt_0",
         "kind": "shape",
         "shape_type": "ellipse",
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 70,
+        "z_index": 215,
         "bbox": [
-          787,
-          711,
-          10,
-          10
+          780.0,
+          710.86,
+          8.0,
+          8.0
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
       {
-        "id": "mini_pt1",
+        "id": "mini_pt_1",
         "kind": "shape",
         "shape_type": "ellipse",
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 70,
+        "z_index": 215,
         "bbox": [
-          943,
-          687,
-          10,
-          10
+          837.33,
+          693.71,
+          8.0,
+          8.0
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#94A3B8",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#94A3B8",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
       {
-        "id": "mini_pt2",
+        "id": "mini_pt_2",
         "kind": "shape",
         "shape_type": "ellipse",
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 70,
+        "z_index": 215,
         "bbox": [
-          1047,
-          717,
-          10,
-          10
+          894.67,
+          686.86,
+          8.0,
+          8.0
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#94A3B8",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#94A3B8",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       },
       {
-        "id": "mini_pt3",
+        "id": "mini_pt_3",
         "kind": "shape",
         "shape_type": "ellipse",
         "qa_role": "node",
         "origin": "semantic_native",
         "layer": "layer-shapes",
-        "z_index": 70,
+        "z_index": 215,
         "bbox": [
-          1097,
-          709,
-          10,
-          10
+          952.0,
+          676.57,
+          8.0,
+          8.0
         ],
         "rotation_deg": 0.0,
         "style": {
-          "fill": "#2E8B57",
+          "fill": "#2E9E44",
           "fill_opacity": 1.0,
-          "stroke": null,
-          "stroke_width": 0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "mini_pt_4",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 215,
+        "bbox": [
+          1009.33,
+          706.57,
+          8.0,
+          8.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#94A3B8",
+          "fill_opacity": 1.0,
+          "stroke": "#94A3B8",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "mini_pt_5",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 215,
+        "bbox": [
+          1066.67,
+          720.29,
+          8.0,
+          8.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#2E9E44",
+          "fill_opacity": 1.0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
+          "dash": "solid"
+        }
+      },
+      {
+        "id": "mini_pt_6",
+        "kind": "shape",
+        "shape_type": "ellipse",
+        "qa_role": "node",
+        "origin": "semantic_native",
+        "layer": "layer-shapes",
+        "z_index": 215,
+        "bbox": [
+          1124.0,
+          710.86,
+          8.0,
+          8.0
+        ],
+        "rotation_deg": 0.0,
+        "style": {
+          "fill": "#2E9E44",
+          "fill_opacity": 1.0,
+          "stroke": "#2E9E44",
+          "stroke_width": 0.5,
           "dash": "solid"
         }
       }
@@ -3740,13 +4330,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P0",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "0",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -3770,13 +4373,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P1",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "1",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -3800,13 +4416,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P2",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "2",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -3830,13 +4459,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P3",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -3846,10 +4488,10 @@
           "mode": "standalone"
         },
         "source_bbox": [
-          428,
-          219.5,
-          32,
-          22
+          450.0,
+          194.0,
+          32.0,
+          22.0
         ],
         "anchor": {
           "h_align": "center",
@@ -3860,13 +4502,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P4",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "4",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -3890,13 +4545,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P5",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "5",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -3920,13 +4588,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P6",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "6",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4520,13 +5201,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P0",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "0",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4550,13 +5244,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P1",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "1",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4580,13 +5287,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P2",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "2",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4610,13 +5330,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P3",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4626,10 +5359,10 @@
           "mode": "standalone"
         },
         "source_bbox": [
-          1086,
-          219.5,
-          32,
-          22
+          1108.0,
+          194.0,
+          32.0,
+          22.0
         ],
         "anchor": {
           "h_align": "center",
@@ -4640,13 +5373,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P4",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "4",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4670,13 +5416,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P5",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "5",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4700,13 +5459,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P6",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "6",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -4730,12 +5502,47 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "✓ max d⊥ = 4.0",
+            "text": "✓ max ",
             "font_family": "Times New Roman",
-            "font_size_px": 16,
-            "fill": "#2E8B57",
+            "font_size_px": 15,
+            "fill": "#2E9E44",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "d",
+            "font_family": "Times New Roman",
+            "font_size_px": 15,
+            "fill": "#2E9E44",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "⊥",
+            "font_family": "Times New Roman",
+            "font_size_px": 11,
+            "fill": "#2E9E44",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          },
+          {
+            "text": " = 4.0",
+            "font_family": "Times New Roman",
+            "font_size_px": 15,
+            "fill": "#2E9E44",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
           }
         ]
@@ -4760,13 +5567,26 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "d⊥",
+            "text": "d",
             "font_family": "Times New Roman",
             "font_size_px": 15,
-            "fill": "#306394",
+            "fill": "#3B6EA5",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "⊥",
+            "font_family": "Times New Roman",
+            "font_size_px": 11,
+            "fill": "#3B6EA5",
             "bold": false,
             "italic": false,
-            "script": "normal"
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -5330,12 +6150,36 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P₀ (start)",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
-            "fill": "#2E8B57",
+            "font_size_px": 14.5,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "0",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#1E7E34",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          },
+          {
+            "text": " (start)",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
           }
         ]
@@ -5360,12 +6204,36 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P₃ (peak)",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
-            "fill": "#2E8B57",
+            "font_size_px": 14.5,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#1E7E34",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          },
+          {
+            "text": " (peak)",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
           }
         ]
@@ -5390,12 +6258,36 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P₅ (trough)",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
-            "fill": "#2E8B57",
+            "font_size_px": 14.5,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "5",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#1E7E34",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          },
+          {
+            "text": " (trough)",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
           }
         ]
@@ -5420,12 +6312,36 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "P₆ (end)",
+            "text": "P",
             "font_family": "Times New Roman",
-            "font_size_px": 15,
-            "fill": "#2E8B57",
+            "font_size_px": 14.5,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "6",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#1E7E34",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          },
+          {
+            "text": " (end)",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
           }
         ]
@@ -5481,7 +6397,7 @@
         "runs": [
           {
             "text": "CAMEO",
-            "font_family": "Times New Roman",
+            "font_family": "Arial",
             "font_size_px": 17,
             "fill": "#111111",
             "bold": true,
@@ -5511,7 +6427,7 @@
         "runs": [
           {
             "text": "SWAB",
-            "font_family": "Times New Roman",
+            "font_family": "Arial",
             "font_size_px": 17,
             "fill": "#111111",
             "bold": true,
@@ -5540,13 +6456,37 @@
         "z_index": 400,
         "runs": [
           {
-            "text": "Δx₃",
+            "text": "Δ",
             "font_family": "Times New Roman",
             "font_size_px": 15,
-            "fill": "#C0392B",
+            "fill": "#C83030",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
+          },
+          {
+            "text": "x",
+            "font_family": "Times New Roman",
+            "font_size_px": 15,
+            "fill": "#C83030",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#C83030",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       },
@@ -5736,10 +6676,10 @@
           "mode": "standalone"
         },
         "source_bbox": [
-          920,
-          654,
-          52,
-          24
+          920.0,
+          648.0,
+          52.0,
+          24.0
         ],
         "anchor": {
           "h_align": "center",
@@ -5752,11 +6692,876 @@
           {
             "text": "x̂(t)",
             "font_family": "Times New Roman",
-            "font_size_px": 16,
+            "font_size_px": 17.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_pc_p1_g",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          164.0,
+          467.0,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "1",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_pc_p2_g",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          252.0,
+          440.6,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "2",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_pc_p4_g",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          428.0,
+          516.5,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 14.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "4",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_pd_pd_cp0",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          731.0,
+          537.0,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "x",
+            "font_family": "Times New Roman",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "2",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_pd_pd_cp1",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          849.0,
+          427.0,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "x",
+            "font_family": "Times New Roman",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
             "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#111111",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_pd_pd_cp2",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          975.0,
+          501.0,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "x",
+            "font_family": "Times New Roman",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "4",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#111111",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_pd_pd_chat",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          849.0,
+          533.0,
+          32.0,
+          22.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "x̂",
+            "font_family": "Times New Roman",
+            "font_size_px": 15.0,
+            "fill": "#111111",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 10.5,
+            "fill": "#111111",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl0",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          775.0,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 390,
+        "runs": [
+          {
+            "text": "0",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl1",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          832.33,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 391,
+        "runs": [
+          {
+            "text": "1",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl2",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          889.67,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 392,
+        "runs": [
+          {
+            "text": "2",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl3",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          947.0,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 393,
+        "runs": [
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl4",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          1004.33,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 394,
+        "runs": [
+          {
+            "text": "4",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl5",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          1061.67,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 395,
+        "runs": [
+          {
+            "text": "5",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_xl6",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          1119.0,
+          737.0,
+          18.0,
+          14.85
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "top"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 396,
+        "runs": [
+          {
+            "text": "6",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_yl0",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          755.5,
+          724.85,
+          22.0,
+          14.3
+        ],
+        "anchor": {
+          "h_align": "right",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 440,
+        "runs": [
+          {
+            "text": "0",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "mini_tk_yl1",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          755.5,
+          664.85,
+          22.0,
+          14.3
+        ],
+        "anchor": {
+          "h_align": "right",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "z_index": 441,
+        "runs": [
+          {
+            "text": "7",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#222222",
+            "bold": false,
+            "italic": false,
+            "script": "normal"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p0",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          772.0,
+          696.86,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "0",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p1",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          829.33,
+          679.71,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "1",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p2",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          886.67,
+          672.86,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "2",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p3",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          944.0,
+          687.57,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "3",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p4",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          1001.33,
+          692.57,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "4",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#64748B",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p5",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          1058.67,
+          706.29,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "5",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
+          }
+        ]
+      },
+      {
+        "id": "t_mini_p6",
+        "binding": {
+          "mode": "standalone"
+        },
+        "source_bbox": [
+          1116.0,
+          696.86,
+          24.0,
+          14.0
+        ],
+        "anchor": {
+          "h_align": "center",
+          "v_align": "middle"
+        },
+        "rotation_deg": 0.0,
+        "line_height": 1.12,
+        "z_index": 450,
+        "runs": [
+          {
+            "text": "P",
+            "font_family": "Times New Roman",
+            "font_size_px": 11.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "strikethrough": false,
+            "script": "normal"
+          },
+          {
+            "text": "6",
+            "font_family": "Times New Roman",
+            "font_size_px": 8.0,
+            "fill": "#1E7E34",
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "strikethrough": false,
+            "script": "sub"
           }
         ]
       }

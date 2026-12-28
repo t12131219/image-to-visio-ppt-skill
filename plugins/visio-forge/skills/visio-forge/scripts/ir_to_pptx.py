@@ -25,6 +25,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import zipfile
@@ -78,7 +79,8 @@ DASH_PRST_MAP = {
     "dashdot": "dashDot",
     "dash_dot": "dashDot",
     "long_dash": "lgDash",
-    "short_dash": "dash",
+    "short_dash": "sysDash",
+    "fine_dash": "sysDash",
 }
 
 ARROW_PRST_MAP = {
@@ -485,12 +487,14 @@ def _build_tx_body(
         ppr.append(ln_spc)
         p_el.append(ppr)
         if not pruns:
-            p_el.append(_a("endParaRPr", {"lang": "zh-CN", "sz": "1000"}))
+            p_el.append(_a("endParaRPr", {"lang": "en-US", "sz": "1000"}))
         for run in pruns:
             r_el = _a("r")
+            r_txt = str(run.get("text", ""))
+            has_cjk = bool(re.search(r"[\u3400-\u9FFF\uF900-\uFAFF\u3000-\u303F\uFF00-\uFFEF]", r_txt))
             fs_pt = max(1.0, float(run.get("font_size_px", 12.0)) * (scale_emu_per_px / EMU_PER_PT))
             rpr_attrib: dict[str, str] = {
-                "lang": "zh-CN",
+                "lang": "zh-CN" if has_cjk else "en-US",
                 "sz": str(max(100, int(round(fs_pt * 100.0)))),
             }
             if run.get("bold"):
@@ -1431,8 +1435,10 @@ def compile_ir_to_pptx(
             ex, ey, tgt_sid, tgt_idx = resolve_port(tgt_ref, wps[-1] if wps else None)
 
             routing = str(el.get("routing", "orthogonal")).lower()
+            ctrl_pts = el.get("control_points")
+            has_ctrl = (routing == "curved" and isinstance(ctrl_pts, list) and len(ctrl_pts) == 2)
             is_glued = (src_sid is not None) or (tgt_sid is not None)
-            use_cxn_sp = (profile == "editability_first" and is_glued) or (is_glued and len(wps) <= 4 and not el.get("lock_waypoints", False))
+            use_cxn_sp = (not has_ctrl) and ((profile == "editability_first" and is_glued) or (is_glued and len(wps) <= 4 and not el.get("lock_waypoints", False)))
             if len(wps) == 2 and is_glued and routing == "straight":
                 use_cxn_sp = True
 
@@ -1479,10 +1485,15 @@ def compile_ir_to_pptx(
                     pts_emu[0] = (bx, by)
                 if tgt_sid is not None:
                     pts_emu[-1] = (ex, ey)
-                min_x = min(p[0] for p in pts_emu)
-                max_x = max(p[0] for p in pts_emu)
-                min_y = min(p[1] for p in pts_emu)
-                max_y = max(p[1] for p in pts_emu)
+                ctrl_emu: list[tuple[int, int]] | None = None
+                bbox_pts = list(pts_emu)
+                if has_ctrl:
+                    ctrl_emu = [(px_to_x(ctrl_pts[0][0]), px_to_y(ctrl_pts[0][1])), (px_to_x(ctrl_pts[1][0]), px_to_y(ctrl_pts[1][1]))]
+                    bbox_pts.extend(ctrl_emu)
+                min_x = min(p[0] for p in bbox_pts)
+                max_x = max(p[0] for p in bbox_pts)
+                min_y = min(p[1] for p in bbox_pts)
+                max_y = max(p[1] for p in bbox_pts)
                 ecx = max(0, max_x - min_x)
                 ecy = max(0, max_y - min_y)
                 pw_c = max(1, ecx)
@@ -1499,11 +1510,10 @@ def compile_ir_to_pptx(
                 mv = _a("moveTo")
                 mv.append(_a("pt", {"x": str(p0x), "y": str(p0y)}))
                 path_el.append(mv)
-                if routing == "curved" and len(pts_emu) == 2 and ecx > 0 and ecy > 0:
-                    ctrl = el.get("control_points")
-                    if ctrl and len(ctrl) == 2:
-                        c1 = pt_loc((px_to_x(ctrl[0][0]), px_to_y(ctrl[0][1])))
-                        c2 = pt_loc((px_to_x(ctrl[1][0]), px_to_y(ctrl[1][1])))
+                if routing == "curved" and len(pts_emu) == 2 and (has_ctrl or (ecx > 0 and ecy > 0)):
+                    if ctrl_emu is not None:
+                        c1 = pt_loc(ctrl_emu[0])
+                        c2 = pt_loc(ctrl_emu[1])
                     else:
                         c1 = (coord // 2, 0)
                         c2 = (coord // 2, coord)

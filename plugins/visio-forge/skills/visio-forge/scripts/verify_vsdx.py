@@ -467,6 +467,18 @@ def compute_visual_metrics(
         diff_panel_path.parent.mkdir(parents=True, exist_ok=True)
         panel.save(diff_panel_path)
 
+    l4_warnings: list[str] = []
+    if ssim_val < 0.78:
+        l4_warnings.append(f"LOW_SSIM: {ssim_val:.4f} < 0.78")
+    if edge_f1 < 0.75:
+        l4_warnings.append(f"LOW_EDGE_F1: {edge_f1:.4f} < 0.75")
+    if de_median > 8.0:
+        l4_warnings.append(f"HIGH_DELTA_E: {de_median:.2f} > 8.0")
+    if white_hole_cells:
+        l4_warnings.append(f"WHITE_HOLES: {len(white_hole_cells)} cells")
+    if overfill_cells:
+        l4_warnings.append(f"OVERFILL: {len(overfill_cells)} cells")
+
     return {
         "ssim": round(ssim_val, 4),
         "gauss15_ssim": round(gauss15_ssim_val, 4),
@@ -478,6 +490,7 @@ def compute_visual_metrics(
         "ink_recall": round(ink_recall, 4),
         "white_hole_cells": white_hole_cells,
         "overfill_cells": overfill_cells,
+        "l4_warnings": l4_warnings,
     }
 
 
