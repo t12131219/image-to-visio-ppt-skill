@@ -8115,7 +8115,7 @@
           {
             "text": "Routing",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 27.25,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -8145,7 +8145,7 @@
           {
             "text": "Distribution Characterization",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 25.9,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -8176,7 +8176,7 @@
           {
             "text": "Routing Weights\nGeneration",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 25.83,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8238,7 +8238,7 @@
           {
             "text": "z",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8247,7 +8247,7 @@
           {
             "text": "1",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8278,7 +8278,7 @@
           {
             "text": "z",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8287,7 +8287,7 @@
           {
             "text": "2",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8318,7 +8318,7 @@
           {
             "text": "z",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8327,7 +8327,7 @@
           {
             "text": "3",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8357,7 +8357,7 @@
           {
             "text": "···",
             "font_family": "Arial",
-            "font_size_px": 22.0,
+            "font_size_px": 24.44,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -8388,7 +8388,7 @@
           {
             "text": "z",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 20.92,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8397,7 +8397,7 @@
           {
             "text": "M",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 13.21,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8427,7 +8427,7 @@
           {
             "text": "ε",
             "font_family": "Times New Roman",
-            "font_size_px": 14.0,
+            "font_size_px": 18.29,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8436,7 +8436,7 @@
           {
             "text": "1",
             "font_family": "Times New Roman",
-            "font_size_px": 10.0,
+            "font_size_px": 13.06,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8445,7 +8445,7 @@
           {
             "text": "…ε",
             "font_family": "Times New Roman",
-            "font_size_px": 15.5,
+            "font_size_px": 20.25,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8454,7 +8454,7 @@
           {
             "text": "M",
             "font_family": "Times New Roman",
-            "font_size_px": 10.0,
+            "font_size_px": 13.06,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8463,7 +8463,7 @@
           {
             "text": " ~ N(0,1)",
             "font_family": "Times New Roman",
-            "font_size_px": 15.5,
+            "font_size_px": 20.25,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8494,7 +8494,7 @@
           {
             "text": "μ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8503,7 +8503,7 @@
           {
             "text": "1",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8534,7 +8534,7 @@
           {
             "text": "μ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8543,7 +8543,7 @@
           {
             "text": "2",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8574,7 +8574,7 @@
           {
             "text": "μ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8583,7 +8583,7 @@
           {
             "text": "3",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8613,7 +8613,7 @@
           {
             "text": "···",
             "font_family": "Arial",
-            "font_size_px": 22.0,
+            "font_size_px": 24.44,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -8684,7 +8684,7 @@
           {
             "text": "σ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 19.87,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8693,7 +8693,7 @@
           {
             "text": "M",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 12.55,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8723,7 +8723,7 @@
           {
             "text": "···",
             "font_family": "Arial",
-            "font_size_px": 22.0,
+            "font_size_px": 27.81,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -8754,7 +8754,7 @@
           {
             "text": "σ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8763,7 +8763,7 @@
           {
             "text": "3",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8794,7 +8794,7 @@
           {
             "text": "σ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8803,7 +8803,7 @@
           {
             "text": "2",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8834,7 +8834,7 @@
           {
             "text": "σ",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 23.68,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8843,7 +8843,7 @@
           {
             "text": "1",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 16.2,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8873,7 +8873,7 @@
           {
             "text": "Encoder",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 21.36,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8882,7 +8882,7 @@
           {
             "text": "μ",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 14.61,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8912,7 +8912,7 @@
           {
             "text": "Encoder",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 29.19,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8921,7 +8921,7 @@
           {
             "text": "σ",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 19.97,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -8952,7 +8952,7 @@
           {
             "text": "Linear",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.61,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -8983,7 +8983,7 @@
           {
             "text": "Relu",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.61,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9014,7 +9014,7 @@
           {
             "text": "Linear",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.61,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9045,7 +9045,7 @@
           {
             "text": "Linear",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.61,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9076,7 +9076,7 @@
           {
             "text": "Relu",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.61,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9107,7 +9107,7 @@
           {
             "text": "Linear",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.61,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9137,7 +9137,7 @@
           {
             "text": "X",
             "font_family": "Times New Roman",
-            "font_size_px": 20.0,
+            "font_size_px": 16.93,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9146,7 +9146,7 @@
           {
             "text": "n,:",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 11.0,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9176,7 +9176,7 @@
           {
             "text": "(a) Distribution Router",
             "font_family": "Times New Roman",
-            "font_size_px": 27.0,
+            "font_size_px": 33.79,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -9207,7 +9207,7 @@
           {
             "text": "Temporal Feature ",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 20.85,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9216,7 +9216,7 @@
           {
             "text": "X",
             "font_family": "Times New Roman",
-            "font_size_px": 22.0,
+            "font_size_px": 22.93,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9225,7 +9225,7 @@
           {
             "text": "temp",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 13.55,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9234,7 +9234,7 @@
           {
             "text": "n,:",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 13.55,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9265,7 +9265,7 @@
           {
             "text": "Linear",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 24.58,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9296,7 +9296,7 @@
           {
             "text": "Linear",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 24.58,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9327,7 +9327,7 @@
           {
             "text": "Seasonal\nComp ",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 21.8,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9336,7 +9336,7 @@
           {
             "text": "X",
             "font_family": "Times New Roman",
-            "font_size_px": 22.0,
+            "font_size_px": 25.25,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9345,7 +9345,7 @@
           {
             "text": "s",
             "font_family": "Times New Roman",
-            "font_size_px": 14.0,
+            "font_size_px": 16.07,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9354,7 +9354,7 @@
           {
             "text": "n,:",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 14.92,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9385,7 +9385,7 @@
           {
             "text": "Trend\nComp ",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 21.8,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9394,7 +9394,7 @@
           {
             "text": "X",
             "font_family": "Times New Roman",
-            "font_size_px": 22.0,
+            "font_size_px": 25.25,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9403,7 +9403,7 @@
           {
             "text": "t",
             "font_family": "Times New Roman",
-            "font_size_px": 14.0,
+            "font_size_px": 16.07,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9412,7 +9412,7 @@
           {
             "text": "n,:",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 14.92,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9443,7 +9443,7 @@
           {
             "text": "Series Decomp",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 23.23,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9473,7 +9473,7 @@
           {
             "text": "X",
             "font_family": "Times New Roman",
-            "font_size_px": 22.0,
+            "font_size_px": 32.57,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9482,7 +9482,7 @@
           {
             "text": "n,:",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 19.25,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9512,7 +9512,7 @@
           {
             "text": "(b) Linear Pattern Extractor",
             "font_family": "Times New Roman",
-            "font_size_px": 27.0,
+            "font_size_px": 33.33,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -9542,7 +9542,7 @@
           {
             "text": "Distance between ",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.88,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9551,7 +9551,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 20.0,
+            "font_size_px": 26.19,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9560,7 +9560,7 @@
           {
             "text": "i",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9569,7 +9569,7 @@
           {
             "text": " and ",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.88,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9578,7 +9578,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 20.0,
+            "font_size_px": 26.19,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9587,7 +9587,7 @@
           {
             "text": "j",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9596,7 +9596,7 @@
           {
             "text": ":\n",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 24.88,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9605,7 +9605,7 @@
           {
             "text": "d(c",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9614,7 +9614,7 @@
           {
             "text": "i",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9623,7 +9623,7 @@
           {
             "text": ", c",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9632,7 +9632,7 @@
           {
             "text": "j",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9641,7 +9641,7 @@
           {
             "text": ") = (c",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9650,7 +9650,7 @@
           {
             "text": "i",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9659,7 +9659,7 @@
           {
             "text": " - c",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9668,7 +9668,7 @@
           {
             "text": "j",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9677,7 +9677,7 @@
           {
             "text": ")",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9686,7 +9686,7 @@
           {
             "text": "T",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9695,7 +9695,7 @@
           {
             "text": "Q(c",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9704,7 +9704,7 @@
           {
             "text": "i",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9713,7 +9713,7 @@
           {
             "text": " - c",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9722,7 +9722,7 @@
           {
             "text": "j",
             "font_family": "Times New Roman",
-            "font_size_px": 13.0,
+            "font_size_px": 17.03,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9731,7 +9731,7 @@
           {
             "text": ")",
             "font_family": "Times New Roman",
-            "font_size_px": 21.0,
+            "font_size_px": 27.5,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9761,7 +9761,7 @@
           {
             "text": "2D Visualization",
             "font_family": "Arial",
-            "font_size_px": 18.0,
+            "font_size_px": 25.56,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -9791,7 +9791,7 @@
           {
             "text": "Amplitude",
             "font_family": "Arial",
-            "font_size_px": 14.0,
+            "font_size_px": 14.11,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -9821,7 +9821,7 @@
           {
             "text": "Frequency",
             "font_family": "Arial",
-            "font_size_px": 14.0,
+            "font_size_px": 13.74,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -9851,7 +9851,7 @@
           {
             "text": "A point in the high-dimensional frequency space",
             "font_family": "Arial",
-            "font_size_px": 15.5,
+            "font_size_px": 18.28,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9881,7 +9881,7 @@
           {
             "text": "(c) Learnable Distance Metric",
             "font_family": "Times New Roman",
-            "font_size_px": 27.0,
+            "font_size_px": 33.39,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -9911,7 +9911,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 31.22,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9920,7 +9920,7 @@
           {
             "text": "9",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 19.72,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9950,7 +9950,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 26.98,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9959,7 +9959,7 @@
           {
             "text": "2",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 17.04,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -9989,7 +9989,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 31.54,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -9998,7 +9998,7 @@
           {
             "text": "1",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 19.92,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10028,7 +10028,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 26.98,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -10037,7 +10037,7 @@
           {
             "text": "3",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 17.04,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10067,7 +10067,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 30.1,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -10076,7 +10076,7 @@
           {
             "text": "6",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 19.01,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10106,7 +10106,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 26.98,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -10115,7 +10115,7 @@
           {
             "text": "7",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 17.04,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10145,7 +10145,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 24.86,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -10154,7 +10154,7 @@
           {
             "text": "4",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 15.7,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10184,7 +10184,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 30.53,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -10193,7 +10193,7 @@
           {
             "text": "5",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 19.28,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10223,7 +10223,7 @@
           {
             "text": "c",
             "font_family": "Times New Roman",
-            "font_size_px": 19.0,
+            "font_size_px": 30.1,
             "fill": "#111111",
             "bold": false,
             "italic": true,
@@ -10232,7 +10232,7 @@
           {
             "text": "8",
             "font_family": "Times New Roman",
-            "font_size_px": 12.0,
+            "font_size_px": 19.01,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10263,7 +10263,7 @@
           {
             "text": "LayerNorm",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 22.96,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10294,7 +10294,7 @@
           {
             "text": "Feed-forward",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 23.9,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10325,7 +10325,7 @@
           {
             "text": "LayerNorm",
             "font_family": "Arial",
-            "font_size_px": 20.0,
+            "font_size_px": 22.96,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10356,7 +10356,7 @@
           {
             "text": "Masked\nMultivariate Attention",
             "font_family": "Arial",
-            "font_size_px": 19.0,
+            "font_size_px": 20.62,
             "fill": "#111111",
             "bold": false,
             "italic": false,
@@ -10475,7 +10475,7 @@
           {
             "text": "Q",
             "font_family": "Arial",
-            "font_size_px": 14.0,
+            "font_size_px": 23.46,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -10505,7 +10505,7 @@
           {
             "text": "K",
             "font_family": "Arial",
-            "font_size_px": 14.0,
+            "font_size_px": 22.0,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -10535,7 +10535,7 @@
           {
             "text": "V",
             "font_family": "Arial",
-            "font_size_px": 14.0,
+            "font_size_px": 23.46,
             "fill": "#111111",
             "bold": true,
             "italic": false,
@@ -10565,7 +10565,7 @@
           {
             "text": "(d) Fusion Module",
             "font_family": "Times New Roman",
-            "font_size_px": 27.0,
+            "font_size_px": 33.56,
             "fill": "#111111",
             "bold": true,
             "italic": false,

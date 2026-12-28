@@ -179,7 +179,7 @@ def extract_anchors(image_path: Path, *, min_score: float = 0.5) -> dict:
                     "bbox": [round(x1, 2), round(y1, 2), round(bw, 2), round(bh, 2)],
                     "rotation_deg": rot,
                     "confidence": round(score, 4),
-                    "font_size_px_est": round(max(6.0, edge_h * 0.78), 1),
+                    "font_size_px_est": round(max(6.0, edge_h * 0.96), 1),
                     "fg_hex": fg_hex,
                     "bg_hex": bg_hex,
                 }

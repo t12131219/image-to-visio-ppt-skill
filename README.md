@@ -18,8 +18,11 @@ Repository: [https://github.com/t12131219/image-to-visio-ppt-skill](https://gith
   - **重叠去重与跨区连线融合 (`stitch_tiles_ir.py`)**：按 `IoU` 与文本相似度合并相邻分区重叠带内的重复图形与文字（优先保留远离裁切边的完整副本并维护 `id_remap`），并自动融合在重叠区相遇的跨分区连接线。
   - **局部放大质检 (`render_zoomed_qa_tiles`)**：复用同一分区清单生成 `Source | Rendered | Diff` 局部放大对比图，按最差 SSIM 排序，配合 `apply_ir_patch.py` 定向修补。
 - **Zero-Dep OCR & Border-Safe Inpainting (`extract_anchors.py` / `remove_text_local.py`)**
-  - 采用盒内 4-bit 众数桶估计背景色并加对比度保护，避免窄框紧邻粗黑边框导致的**浅色字隐身/取色反转**与抹字黑斑；对低分辨率图（`min(w, h) < 1100`）自动 `2×` Lanczos 上采样 OCR。
+  - 采用盒内 4-bit 众数桶估计背景色并加对比度保护，避免窄框紧邻粗黑边框导致的**浅色字隐身/取色反转**与抹字黑斑；对低分辨率图（`min(w, h) < 1100`）自动 `2×` Lanczos 上采样 OCR，并基于 TrueType `cap-height`（`0.96` 换算）修正默认字号估算。
   - 纯色框内直接干净平填，仅真渐变区域启用紧边距 `biharmonic` 修补；`vectorize.py` 按图幅自适应调整 `filter_speckle` 保留细线与符号，并按 `estimate_text_width_px` 约束字号防溢出。
+- **Two-Stage Text-Scale Calibration (`calibrate_text_scale.py`)**
+  - Stage 1（`--stage pre`）：基于本机真实 TrueType 字体度量（`Arial`/`Times New Roman`/`Cambria Math` 等），逐框独立 1:1 拟合原图文字墨迹宽高（等比例缩放同框多 `runs` 与上下标，带 `shape_interior` 防溢出上限）。
+  - Stage 2（`--stage audit`）：同时核对 Visio 与 PPTX 渲染预览的真实字高/字宽占比，对偏差超出 `±8%` 的文字做阻尼微调并配合 `< 5s` `--text-only-rebuild` 写回共享 `text-manifest.json`。
 - **Dual Quality Profiles**
   - `fidelity_first` *(default)*：1:1 视觉对齐优先。Visio 锁定密集折线航点（`ConFixedCode=2`）并经 `office_aux_bridge.py` 导入矢量公式/特效；PPTX 将 `> 4` 航点线束锁定为 `<a:custGeom>` 折线并优先输出原生 OMML 公式。
   - `editability_first`：可编辑性优先。全部文本与公式保持原生可编辑，Visio 启用动态正交重路由（`ConFixedCode=1`），PPTX 输出带连接点的 `<p:cxnSp>` 粘附连接线。
@@ -97,6 +100,10 @@ python plugins/visio-forge/skills/visio-forge/scripts/partition_diagram.py --ima
 # 将各分区 IR 与文字清单去重并融合跨区连接线
 python plugins/visio-forge/skills/visio-forge/scripts/stitch_tiles_ir.py --manifest tiles/tiles_manifest.json --tile-dir tiles --out-ir diagram-ir.json --out-manifest text-manifest.json
 
+# 两阶段字号比例校准（Stage 1 编译前 TrueType 墨迹 1:1 拟合；Stage 2 双端渲染复核微调）
+python plugins/visio-forge/skills/visio-forge/scripts/calibrate_text_scale.py --stage pre --source input.png --manifest text-manifest.json --out-manifest text-manifest.json --report text_scale_pre.json
+python plugins/visio-forge/skills/visio-forge/scripts/calibrate_text_scale.py --stage audit --source input.png --vsdx-preview preview_vsdx.png --pptx final.pptx --pptx-preview preview_pptx.png --manifest text-manifest.json --out-manifest text-manifest.json --report text_scale_audit.json
+
 # 自动 trace 模式（仅用于插画/不规则图：局部去字 + vtracer 矢量化 -> IR + text manifest）
 python plugins/visio-forge/skills/visio-forge/scripts/vectorize.py --image input.png --anchors anchors.json --backend local_vtracer --build-trace-ir trace_bundle.json
 
@@ -151,8 +158,9 @@ pytest tests -v --timeout=60
 │           │   ├── pptx-mapping-rules.md
 │           │   └── text-manifest-v2.md
 │           ├── resources/                  # base_template.vsdx & base_template.pptx (+ sha256)
-│           └── scripts/                    # 20 scripts: Shared IR/OCR/Partition/Stitch + VSDX & PPTX
+│           └── scripts/                    # 21 scripts: Shared IR/OCR/Partition/Stitch/TextScale + VSDX & PPTX
 │               ├── apply_ir_patch.py
+│               ├── calibrate_text_scale.py
 │               ├── com_utils.py
 │               ├── export_pptx_seed.py
 │               ├── export_visio_seed.py
@@ -184,6 +192,7 @@ pytest tests -v --timeout=60
 │   ├── test_pptx_benchmark.py
 │   ├── test_pptx_com_golden.py
 │   ├── test_pptx_fault_injection.py
+│   ├── test_text_scale_calibration.py
 │   ├── test_unit_geometry.py
 │   ├── test_unit_pptx.py
 │   ├── test_visio_com_golden.py

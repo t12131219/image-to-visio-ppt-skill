@@ -347,7 +347,7 @@ def build_trace_ir(
                 bw, bh = long_edge, short_edge
                 bx, by = cx - bw * 0.5, cy - bh * 0.5
                 rot = -90.0 if abs(rot) < 15.0 else rot
-            fs_px = max(10, min(42, int(round(short_edge * 0.78))))
+            fs_px = max(10, min(42, int(round(short_edge * 0.96))))
         else:
             fs_px = max(10, min(42, int(round(float(tb.get("font_size_px_est") or (min(bw, bh) * 0.72))))))
         # Constrain font size horizontally so OCR text never overflows box bounds
